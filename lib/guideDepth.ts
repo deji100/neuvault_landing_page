@@ -27,8 +27,8 @@ export const guideDepth: Record<string, GuideDepth> = {
         ],
         inApp: [
           "On iPhone or Android, tap Open scanner. NeuVault finds the page edges, straightens each page and crops it for you.",
-          "Add every page of a document before you finish, and use Scan batch to capture several documents in one session.",
-          "On Mac or Windows, choose Add files or scans to bring in scans and PDFs you already have.",
+          "Add every page of a document before you finish, then tap Scan another document to add more, up to 15 documents in one session.",
+          "On Mac or Windows, choose Import files or scans to bring in scans and PDFs you already have.",
           "NeuVault recognizes files that are already in your vault, so the same letter is not stored twice.",
         ],
       },
@@ -47,7 +47,7 @@ export const guideDepth: Record<string, GuideDepth> = {
         ],
         inApp: [
           "NeuVault files each scan into a group and subgroup for you, such as Identity, Insurance or Property & Housing.",
-          "Anything it is not sure about waits in your Inbox. Open the Inbox and choose Organize with AI, or move the item yourself.",
+          "Anything you save without AI waits in your Inbox. Open the Inbox and choose Organize with AI, or move the item yourself.",
           "Use Link documents to connect the scan to related records. They then appear together under Related documents.",
         ],
       },
@@ -70,12 +70,12 @@ export const guideDepth: Record<string, GuideDepth> = {
       {
         question: "Can I scan several documents at once?",
         answer:
-          "Yes. On iPhone and Android, Scan batch lets you capture several documents in one session, and each document can have as many pages as it needs.",
+          "Yes. On iPhone and Android, tap Scan another document to capture up to 15 documents in one session, and each document can have many pages.",
       },
       {
         question: "Can I scan documents on my computer?",
         answer:
-          "The camera scanner is on iPhone and Android. On Mac and Windows, use Add files or scans to bring in scans and PDFs you already have, and NeuVault organizes them the same way.",
+          "The camera scanner is on iPhone and Android. On Mac and Windows, use Import files or scans to bring in scans and PDFs you already have, and NeuVault organizes them the same way.",
       },
     ],
   },
@@ -106,7 +106,7 @@ export const guideDepth: Record<string, GuideDepth> = {
         ],
         inApp: [
           "For work you need to do, use Plan from reminders in Planner and keep the document attached. Add a date and priority to the task.",
-          "Give active items a reminder, or set Resurfacing to Recurring so they come back on a schedule.",
+          "Give active items a reminder, or under Resurface this later? pick how often and set it to Recurring so they come back on a schedule.",
           "Pin the documents you open often so they stay one tap away in your pinned documents.",
           "Reference items need nothing more. They stay in their group and in search.",
         ],
@@ -145,7 +145,7 @@ export const guideDepth: Record<string, GuideDepth> = {
     steps: {
       "Store the document where it can be resurfaced later": {
         inApp: [
-          "Scan the passport, visa, permit or ID with Open scanner on your phone, or add the file you already have with Add files or scans.",
+          "Scan the passport, visa, permit or ID with Open scanner on your phone, or add the file you already have with Import files or scans on Mac or Windows.",
           "NeuVault files it with your other identity and travel documents and reads the expiration date from the page.",
         ],
       },
@@ -155,22 +155,22 @@ export const guideDepth: Record<string, GuideDepth> = {
         ],
         inApp: [
           "Use Plan from reminders in Planner to schedule the renewal work with the document attached. Allow enough time before the expiration date.",
-          "Dates NeuVault finds when you organize with AI appear in Reminders, sorted into Overdue, Due today, Due soon, Upcoming and Monitor.",
-          "You are reminded a month before, two weeks before and on the day.",
+          "Dates NeuVault finds when you organize with AI appear in Reminders, labelled Past due, Due today, Due soon, Urgent, Upcoming or Monitor.",
+          "You are reminded shortly before the date and on the day.",
           "If your renewal takes longer, open the document, go to Resurface this later? and set an earlier date of your own.",
         ],
       },
       "Attach context for the follow-up": {
         inApp: [
           "Use Link documents to connect the passport to the photos, forms, receipts and past applications you will need.",
-          "Write down what the renewal needs in a note, and use Connect files to attach it to the document.",
+          "Write down what the renewal needs in a note, and in the note use Connect files to link it to the passport.",
         ],
       },
       "Use recurring resurfacing for critical IDs": {
         inApp: [
-          "Set Resurfacing to Recurring and choose Yearly for passports and IDs, or Monthly while an application is in progress.",
-          "When a reminder comes up and you have dealt with it, choose Mark reviewed.",
-          "On Mac and Windows, you can also Add to calendar.",
+          "Under Resurface this later? choose Yearly for passports and IDs, or Monthly while an application is in progress, then set How often? to Recurring.",
+          "When a reminder comes up and you have dealt with it, choose Mark done.",
+          "You can also send the date to your calendar: Add to calendar on Mac and Windows, Calendar on iPhone and Android.",
         ],
       },
     },
@@ -185,10 +185,10 @@ export const guideDepth: Record<string, GuideDepth> = {
       {
         question: "When will NeuVault remind me about an expiration date?",
         answer:
-          "For dates it finds in your documents, NeuVault reminds you a month before, two weeks before and on the day, and the item stays in Reminders until you mark it reviewed.",
+          "For dates it finds in your documents, NeuVault reminds you shortly before the date and on the day, and the item stays in Reminders until you mark it done.",
       },
       {
-        question: "Can I be reminded earlier than a month before?",
+        question: "Can I be reminded earlier?",
         answer:
           "Yes. Open the document and set your own date under Resurface this later?, or make it recurring. Your own reminder comes up alongside the automatic ones.",
       },
@@ -252,7 +252,7 @@ export const guideDepth: Record<string, GuideDepth> = {
     steps: {
       "Choose a backup format built for recovery": {
         inApp: [
-          "NeuVault packs your vault, including documents, notes and recordings, into one backup file you can restore later.",
+          "NeuVault packs your documents and notes into one backup file, and your recordings and videos into a second Media Backup file. Keep both, and restore the vault backup first.",
         ],
       },
       "Encrypt before the backup leaves your device": {
@@ -317,14 +317,14 @@ export const guideDepth: Record<string, GuideDepth> = {
       },
       "Link the voice note to the document issue": {
         inApp: [
-          "Review the note's action items and choose Plan action items from this note to turn them into tasks with the source attached.",
+          "Review the note's action items and choose Plan action items from this note (on the phone, Plan items from this note) to turn them into tasks with the source attached.",
           "Use Connect files in the note to attach the documents it talks about, such as the contract you were discussing.",
         ],
       },
       "Keep voice-derived notes searchable and exportable": {
         inApp: [
           "Voice notes are searchable like the rest of your vault, and can carry reminders like any document.",
-          "Convert a note to PDF or Word to share it. On iPhone and Android you can also export it as Markdown.",
+          "Share a note as PDF, Word or Markdown on any device.",
         ],
       },
     },

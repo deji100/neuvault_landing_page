@@ -122,10 +122,10 @@ export default function MeetingNotesWithoutABotPage() {
         </Bullets>
         <p>
           Transcription works in many languages, so you can record in the language you speak. The recording stays with
-          the note, and a single recording can run for about 2 to 3 hours. Then the meeting joins the rest of your
-          vault: Nova gives it a title, tags and a group, connects it to related files and links, and any date mentioned
-          in it, like a deadline agreed on the call, becomes a reminder a month before, two weeks before and on the
-          day.
+          the note, and a single recording can run for up to two hours. Then the meeting joins the rest of your
+          vault: organize it with AI and Nova gives it a title, tags and a group, and any date mentioned
+          in it, like a deadline agreed on the call, becomes a reminder two days before, the day before and on
+          the day.
         </p>
       </Section>
 
@@ -142,8 +142,8 @@ export default function MeetingNotesWithoutABotPage() {
             <Link href="/privacy-policy">privacy policy</Link>.
           </li>
           <li>
-            <strong>Backups are yours alone.</strong> One encrypted backup, opened only by your Recovery Key, moves your
-            vault, recordings included, to any of your devices.
+            <strong>Backups are yours alone.</strong> An encrypted backup, opened only by your Recovery Key, with your
+            recordings in a second file beside it, moves your vault to any of your devices.
           </li>
           <li>
             <strong>Getting a meeting out:</strong> export the note as PDF, Word or Markdown, share the audio file as it

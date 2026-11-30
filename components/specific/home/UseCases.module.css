@@ -1,0 +1,38 @@
+/* Home: the use-case chooser. Inherits the Apple-system tokens from LandingPage .page. */
+.section{scroll-margin-top:100px;width:min(1168px,100%);margin:0 auto;padding:72px 24px 56px;color:var(--ink)}
+.heading{max-width:780px;margin:0 auto 26px;text-align:center}
+.eyebrow{margin-bottom:18px;color:var(--teal);font-size:11px;font-weight:700;letter-spacing:.19em;text-transform:uppercase}
+.heading h2{font-family:var(--font-bricolage),system-ui,sans-serif;font-size:clamp(28px,3.6vw,44px);font-weight:650;letter-spacing:-.045em;line-height:1.1;text-wrap:balance}
+.heading h2 span{color:var(--soft)}
+
+/* Eight choices in two even rows of four; on a phone, two columns of four. */
+.chips{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;max-width:900px;margin:0 auto 16px;padding:0;list-style:none}
+.chips button{display:flex;width:100%;align-items:center;justify-content:center;gap:8px;min-height:42px;border:1px solid var(--line);border-radius:999px;background:var(--surface);padding:0 15px;color:var(--soft);font-size:.9rem;font-weight:600;white-space:nowrap;cursor:pointer;transition:color .18s ease,border-color .18s ease,background-color .18s ease}
+.chips button:hover{color:var(--ink)}
+.chips button[aria-pressed="true"]{border-color:var(--teal);background:color-mix(in srgb,var(--teal) 15%,var(--surface));color:var(--ink)}
+.chips button[aria-pressed="true"] svg{color:var(--teal)}
+.chips button:focus-visible,.more:focus-visible,.all a:focus-visible{outline:2px solid var(--teal);outline-offset:3px}
+
+.panel{display:grid;grid-template-columns:minmax(0,.78fr) minmax(0,1.22fr);align-items:center;gap:30px;border:1px solid var(--line);border-radius:24px;background:var(--surface);padding:28px 30px}
+.audience{margin-bottom:10px;color:var(--teal);font-size:.72rem;font-weight:700;letter-spacing:.09em;text-transform:uppercase}
+.copy h3{font-family:var(--font-bricolage),system-ui,sans-serif;font-size:clamp(1.35rem,2.2vw,1.75rem);font-weight:700;letter-spacing:-.03em;line-height:1.15;text-wrap:balance}
+.copy>p:not(.audience){margin-top:12px;color:var(--soft);font-size:.98rem;line-height:1.6}
+.more{display:inline-flex;align-items:center;gap:6px;margin-top:16px;color:var(--deep);font-size:.92rem;font-weight:650}
+.more:hover svg,.all a:hover svg{transform:translateX(3px)}
+.more svg,.all svg{transition:transform .2s ease}
+.all{margin-top:16px;text-align:center}
+.all a{display:inline-flex;align-items:center;gap:6px;color:var(--soft);font-size:.88rem;font-weight:600}
+.all a:hover{color:var(--ink)}
+
+@media(max-width:980px){
+  .panel{grid-template-columns:1fr;gap:20px;padding:22px}
+}
+@media(max-width:760px){
+  .section{padding:52px 16px 40px}
+  .heading{margin-bottom:20px}
+  .chips{grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}
+  .chips button{min-height:40px;padding:0 10px;font-size:.84rem}
+  .panel{padding:18px;border-radius:20px;gap:16px}
+  .copy>p:not(.audience){font-size:.94rem}
+}
+@media(prefers-reduced-motion:reduce){.chips button,.more svg,.all svg{transition:none}}

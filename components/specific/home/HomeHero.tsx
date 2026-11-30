@@ -1,10 +1,11 @@
 "use client";
 
-import { ArrowRight, Laptop, LockKeyhole, ServerOff, WifiOff, type LucideIcon } from "lucide-react";
+import { ArrowRight, BellRing, Laptop, LockKeyhole, ServerOff, WifiOff, type LucideIcon } from "lucide-react";
 import styles from "./HomeHero.module.css";
 import { useStoreUrl } from "./useStoreUrl";
 
 const trust: { label: string; icon: LucideIcon }[] = [
+  { label: "Reminders before documents expire", icon: BellRing },
   { label: "Local-first storage", icon: ServerOff },
   { label: "Works offline", icon: WifiOff },
   { label: "Encrypted backups you control", icon: LockKeyhole },
@@ -36,7 +37,7 @@ export default function HomeHero() {
             Your smarter Finder for macOS and File Explorer for Windows — one that organizes itself.
             <br />
             No setup, no templates to build. Just add your files, or point it at a folder, and it keeps itself
-            organized.
+            organized. It finds the expiry, renewal and due dates inside them and reminds you before they pass.
           </p>
           <p className={styles.lede}>
             An intelligent, local-first personal information workspace that makes your files actionable without taking

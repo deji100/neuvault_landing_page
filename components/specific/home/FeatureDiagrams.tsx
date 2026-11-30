@@ -129,8 +129,8 @@ export function CaptureFlow() {
 }
 
 const STEPS = [
-  { label: "A month before", when: "Push" },
-  { label: "Two weeks before", when: "Push" },
+  { label: "Two days before", when: "Push" },
+  { label: "The day before", when: "Push" },
   { label: "On the day", when: "Push" },
   { label: "If it slips past", when: "Email" },
 ];
@@ -143,7 +143,7 @@ export function ReminderTimeline() {
         className={styles.svg}
         viewBox="0 0 480 300"
         role="img"
-        aria-label="NeuVault reminds you a month before, two weeks before and on the day, and emails you if the date slips past."
+        aria-label="NeuVault reminds you two days before, the day before and on the day, and emails you if the date slips past."
       >
         <g className={`${styles.chip} ${styles.chipAmber}`}>
           <rect x="16" y="16" width="232" height="60" rx="14" />

@@ -42,7 +42,7 @@ const baseGuides: GuidePage[] = [
   {
     slug: "plan-tasks-from-notes-and-documents",
     title: "How to plan tasks from notes and documents in NeuVault",
-    metaTitle: "Local-First Planner: Turn Notes and Documents Into Tasks",
+    metaTitle: "How to Plan Tasks From Notes and Documents",
     metaDescription: "Plan tasks from notes, documents, and reminders in NeuVault’s local-first Planner. Work offline and sync task changes when connected.",
     description: "Turn notes, documents, and reminders into tasks with their sources attached. Use NeuVault's local-first Planner offline and sync when connected.",
     intro: "A meeting note, a renewal letter, and a project brief all contain work to do. NeuVault Planner keeps that work connected to its source, so you can see what is next and open the information behind it. This guide walks through capturing tasks, choosing a view, and working offline.",
@@ -124,7 +124,7 @@ const baseGuides: GuidePage[] = [
   {
     slug: "how-to-scan-and-organize-documents",
     title: "How to scan and organize documents without losing them later",
-    metaTitle: "Scan and Organize Documents in a Local-First Vault",
+    metaTitle: "How to Scan and Organize Documents",
     metaDescription: "Learn to scan, group, and find documents in NeuVault’s local-first vault, with optional online AI organization, reminders, and encrypted backups.",
     description:
       "Learn how to scan and organize documents so paperwork becomes searchable, grouped, remembered, and ready for reminders or private backup later.",
@@ -188,7 +188,7 @@ const baseGuides: GuidePage[] = [
   {
     slug: "organize-important-documents-digitally",
     title: "How to organize important documents digitally at home or work",
-    metaTitle: "Organize Important Documents With a Local-First Vault",
+    metaTitle: "How to Organize Important Documents Digitally",
     metaDescription: "Organize files and notes in a local-first workspace. Keep related records together, plan follow-ups, and find important documents when you need them.",
     description:
       "A practical guide to organizing important documents digitally without relying on endless folder cleanup, perfect filenames, or memory-heavy systems.",
@@ -252,7 +252,7 @@ const baseGuides: GuidePage[] = [
   {
     slug: "track-passport-visa-and-id-expiry-dates",
     title: "How to track passport, visa, and ID expiration dates without missing them",
-    metaTitle: "Track ID and Passport Dates With a Local-First Vault",
+    metaTitle: "How to Track Passport, Visa and ID Expiry Dates",
     metaDescription: "Keep travel records in NeuVault’s local-first vault. Track passport, visa, and ID dates and plan renewal tasks with supporting documents attached.",
     description:
       "Use a document-based reminder workflow to track passport, visa, ID, permit, and renewal dates so the alert stays attached to the paperwork you need.",
@@ -316,7 +316,7 @@ const baseGuides: GuidePage[] = [
   {
     slug: "search-old-documents-without-folder-chaos",
     title: "How to search old documents without digging through folder chaos",
-    metaTitle: "Find Old Documents in Your Local-First Vault",
+    metaTitle: "How to Find Old Documents Without Folder Chaos",
     metaDescription: "Find saved documents in NeuVault’s local-first vault using titles, tags, summaries, and related records. Use online Nova when you need AI assistance.",
     description:
       "A practical workflow for finding old documents faster using summaries, tags, dates, OCR, and related context instead of relying only on exact filenames.",
@@ -379,7 +379,7 @@ const baseGuides: GuidePage[] = [
   {
     slug: "back-up-important-documents-securely",
     title: "How to back up important documents securely without losing control",
-    metaTitle: "Back Up Your Local-First Vault Securely",
+    metaTitle: "How to Back Up Important Documents Securely",
     metaDescription: "Back up NeuVault’s local-first vault with encrypted bundles. Choose where to store your backup and restore files using your Recovery Key.",
     description:
       "Learn how to back up important documents securely using encrypted export bundles and user-controlled storage instead of depending on one cloud provider by default.",
@@ -442,7 +442,7 @@ const baseGuides: GuidePage[] = [
   {
     slug: "turn-voice-notes-into-searchable-records",
     title: "How to turn voice notes into searchable records you can actually use",
-    metaTitle: "Voice Notes to Searchable Records in a Local-First Vault",
+    metaTitle: "How to Turn Voice Notes Into Searchable Notes",
     metaDescription: "Use online transcription to turn recordings into searchable notes in NeuVault’s local-first vault, then connect documents and plan action items.",
     description:
       "Learn how to capture voice notes quickly, transcribe them into structured text, and keep them searchable alongside your documents, notes, reminders, and vault context.",

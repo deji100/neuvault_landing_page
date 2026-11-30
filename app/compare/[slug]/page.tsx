@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { SHOW_VIDEOS } from "@/lib/youtube-videos";
 import { notFound } from "next/navigation";
 import { ArrowRight, CalendarDays, Check, ChevronRight, ExternalLink, Play, Sparkles, Star } from "lucide-react";
 
@@ -123,11 +124,11 @@ export default async function ComparisonPage({ params }: ComparePageProps) {
           <p className={styles.intro}>{page.intro}</p>
           <div className={styles.heroActions}>
             <DownloadLink className={styles.primary}>Download NeuVault free</DownloadLink>
-            <Link href="/#videos" className={styles.secondary}>
+            <Link href={SHOW_VIDEOS ? "/#videos" : "/#capture"} className={styles.secondary}>
               <span className={styles.playDot} aria-hidden="true">
                 <Play size={12} fill="currentColor" strokeWidth={0} />
               </span>
-              Watch the 3-minute tour
+              {SHOW_VIDEOS ? "Watch the 3-minute tour" : "See it in action"}
             </Link>
           </div>
           <div className={styles.meta}>
@@ -276,8 +277,8 @@ export default async function ComparisonPage({ params }: ComparePageProps) {
                 <DownloadLink className={styles.ctaPrimary}>
                   Download NeuVault free <ArrowRight size={15} aria-hidden="true" />
                 </DownloadLink>
-                <Link href="/#videos" className={styles.ctaSecondary}>
-                  <Play size={13} fill="currentColor" strokeWidth={0} aria-hidden="true" /> Watch the 3-minute tour
+                <Link href={SHOW_VIDEOS ? "/#videos" : "/#capture"} className={styles.ctaSecondary}>
+                  <Play size={13} fill="currentColor" strokeWidth={0} aria-hidden="true" /> {SHOW_VIDEOS ? "Watch the 3-minute tour" : "See it in action"}
                 </Link>
               </div>
             </section>
@@ -301,7 +302,7 @@ export default async function ComparisonPage({ params }: ComparePageProps) {
                   {others.map((other) => (
                     <li key={other.slug}>
                       <Link href={comparisonPath(other)} className={styles.card}>
-                        <h2>{other.headline}</h2>
+                        <h3>{other.headline}</h3>
                         <p>{other.subheadline}</p>
                         <span className={styles.cardFoot}>
                           <span />

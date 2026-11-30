@@ -29,6 +29,12 @@ const nextConfig: NextConfig = {
       { source: "/product", destination: "/#features", permanent: true },
       { source: "/product/:feature", destination: "/#features", permanent: true },
       { source: "/press", destination: "/", permanent: true },
+      // Use cases replaced on 2026-11-30: each old page points at the closest new one.
+      { source: "/use-cases/organize-my-life", destination: "/use-cases/track-expiry-dates", permanent: true },
+      { source: "/use-cases/manage-work", destination: "/use-cases/meeting-notes", permanent: true },
+      { source: "/use-cases/develop-ideas", destination: "/use-cases", permanent: true },
+      { source: "/use-cases/build-projects", destination: "/use-cases", permanent: true },
+      { source: "/use-cases/keep-learning", destination: "/use-cases", permanent: true },
     ];
   },
 };

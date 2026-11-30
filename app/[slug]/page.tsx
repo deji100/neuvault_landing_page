@@ -1,13 +1,15 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound, permanentRedirect } from "next/navigation";
+import { ArrowRight, Check, ChevronRight, Laptop, LockKeyhole, ServerOff, WifiOff, type LucideIcon } from "lucide-react";
+
+import DownloadLink from "@/components/specific/compare/DownloadLink";
+import styles from "@/components/specific/solutions/Solution.module.css";
 
 import { LOGO_URL } from "@/lib/brand";
 import { getGuidesForSolution } from "@/lib/guides";
 
 import {
-  ANDROID_PLAY_STORE_URL,
-  IOS_APP_STORE_URL,
   SITE_URL,
   buildBreadcrumbJsonLd,
   buildFaqJsonLd,
@@ -17,6 +19,14 @@ import {
   getSolutionPagesBySlugs,
   solutionPages,
 } from "@/lib/seo";
+
+// The same four promises the home page hero makes.
+const trust: { label: string; icon: LucideIcon }[] = [
+  { label: "Local-first storage", icon: ServerOff },
+  { label: "Works offline", icon: WifiOff },
+  { label: "Encrypted backups you control", icon: LockKeyhole },
+  { label: "Mac, Windows, iPhone & Android", icon: Laptop },
+];
 
 type SolutionPageProps = {
   params: Promise<{
@@ -221,7 +231,7 @@ const supplementalContentBySlug: Record<string, SupplementalContent> = {
       {
         question: "Why is NeuVault stronger than a standard search bar?",
         answer:
-          "Because standard search usually depends on exact text matches. NeuVault adds document context, grouping, Nova, and linked records so you can retrieve what you need with less precision.",
+          "Search matches your words against each item’s title, summary, tags and group, not only the filename. When you only remember the situation, ask Nova, which needs internet and uses credits.",
       },
     ],
   },
@@ -241,7 +251,7 @@ const supplementalContentBySlug: Record<string, SupplementalContent> = {
       {
         title: "Backup discipline without guesswork",
         description:
-          "Use reminder settings so secure backup becomes a repeatable routine instead of something you remember only after a problem.",
+          "NeuVault can remind you to update your backup, so it is not something you remember only after a problem. You can turn the reminder on or off in Settings.",
       },
     ],
     comparisons: [
@@ -250,7 +260,7 @@ const supplementalContentBySlug: Record<string, SupplementalContent> = {
         limitation:
           "Single-device storage is simple until loss, corruption, or replacement turns a local vault into a permanent gap.",
         neuvaultAdvantage:
-          "NeuVault supports encrypted export bundles and reminder flows so backup becomes part of the product, not an afterthought.",
+          "NeuVault makes encrypted backup files and reminds you to update them, so backup is part of the app, not an afterthought.",
       },
       {
         title: "Compared with automatic cloud-only backup",
@@ -264,7 +274,7 @@ const supplementalContentBySlug: Record<string, SupplementalContent> = {
         limitation:
           "Manual copying is easy to postpone and hard to audit, especially when the vault changes over time.",
         neuvaultAdvantage:
-          "NeuVault adds backup reminders and explicit recovery-oriented settings to make the process more reliable.",
+          "NeuVault reminds you to back up and restores from the backup file with your Recovery Key.",
       },
     ],
     extraFaqs: [
@@ -326,7 +336,7 @@ const supplementalContentBySlug: Record<string, SupplementalContent> = {
       {
         question: "Which export formats does NeuVault support for notes?",
         answer:
-          "NeuVault includes dedicated note export flows for PDF, Word, and CSV output.",
+          "You can export a note as PDF, Word or Markdown.",
       },
       {
         question: "Can Nova responses become notes?",
@@ -374,19 +384,19 @@ const supplementalContentBySlug: Record<string, SupplementalContent> = {
         limitation:
           "Waiting to type later usually means details are lost, delayed, or never captured at all.",
         neuvaultAdvantage:
-          "NeuVault preserves the speed of voice capture while still moving the result into a searchable text workflow.",
+          "NeuVault keeps the speed of voice capture and still gives you readable text you can find later.",
       },
     ],
     extraFaqs: [
       {
-        question: "Does the transcript become searchable in the vault?",
+        question: "Can I search for a voice note later?",
         answer:
-          "Yes. The transcribed and structured result becomes part of the vault workflow so it can be revisited and searched later.",
+          "After a recording is transcribed and organized, you can find it by its title, summary and tags. While it is still in your Inbox, search also reads the words in the transcript.",
       },
       {
         question: "Why use NeuVault instead of a standard recorder app?",
         answer:
-          "Because NeuVault is built to turn the spoken note into structured, searchable text that lives beside the related document workflow instead of staying an isolated audio clip.",
+          "Because NeuVault turns the spoken note into structured text that sits beside your related documents, instead of staying an isolated audio clip.",
       },
     ],
   },
@@ -404,9 +414,9 @@ const supplementalContentBySlug: Record<string, SupplementalContent> = {
           "Move important scans out of a generic photo stream and into a system designed for retrieval, reminders, and linked context.",
       },
       {
-        title: "Searchable records from physical paperwork",
+        title: "Paper you can find again",
         description:
-          "Use OCR-backed scan intake when the goal is not just keeping an image, but turning paper into a usable digital record.",
+          "When you organize a scan with AI, NeuVault reads the text and writes a title, summary and tags you can search by.",
       },
     ],
     comparisons: [
@@ -523,418 +533,174 @@ export default async function SolutionPage({ params }: SolutionPageProps) {
   };
 
   return (
-    <main className="legacy-light-page relative overflow-hidden px-6 pb-24 pt-28">
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={jsonLdScript(breadcrumbJsonLd)}
-      />
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={jsonLdScript(faqJsonLd)}
-      />
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={jsonLdScript(softwareJsonLd)}
-      />
+    <main className={styles.page}>
+      <script type="application/ld+json" dangerouslySetInnerHTML={jsonLdScript(breadcrumbJsonLd)} />
+      <script type="application/ld+json" dangerouslySetInnerHTML={jsonLdScript(faqJsonLd)} />
+      <script type="application/ld+json" dangerouslySetInnerHTML={jsonLdScript(softwareJsonLd)} />
+      <div className={styles.glow} aria-hidden="true" />
 
-      <div className="pointer-events-none absolute inset-0">
-        <div className="absolute left-[10%] top-10 h-64 w-64 rounded-full bg-[#3F8CFF]/14 blur-[130px]" />
-        <div className="absolute bottom-0 right-[8%] h-72 w-72 rounded-full bg-[#6DD1FF]/10 blur-[140px]" />
-      </div>
-
-      <div className="relative mx-auto max-w-6xl">
-        <nav className="text-sm text-white/55" aria-label="Breadcrumb">
-          <Link href="/" className="hover:text-white">
-            Home
-          </Link>
-          <span className="px-2 text-white/30">/</span>
-          <span>{page.metaTitle}</span>
+      <div className={styles.wrap}>
+        <nav className={styles.crumbs} aria-label="Breadcrumb">
+          <Link href="/">Home</Link>
+          <ChevronRight size={14} aria-hidden="true" />
+          <span aria-current="page">{page.metaTitle}</span>
         </nav>
 
-        <section className="relative mt-8 overflow-hidden rounded-[2rem] border border-white/10 bg-white/5 p-8 backdrop-blur-sm md:p-10">
-          <div
-            className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_top_right,rgba(63,140,255,0.18),transparent_34%)]"
-            aria-hidden="true"
-          />
-
-          <div className="relative">
-            <p className="inline-flex rounded-full border border-[#6DD1FF]/15 bg-[#6DD1FF]/8 px-3 py-1 text-xs font-semibold uppercase tracking-[0.14em] text-[#9dd9ff]">
-              {page.eyebrow}
-            </p>
-
-            <h1 className="mt-5 max-w-4xl text-4xl font-bold leading-tight md:text-6xl">
-              {page.title}
-            </h1>
-
-            <p className="mt-6 max-w-3xl text-base leading-8 text-white/72 md:text-lg">
-              {page.intro}
-            </p>
-
-            <div className="mt-8 flex flex-wrap gap-3 text-sm">
-              <a
-                href={IOS_APP_STORE_URL}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="rounded-full bg-[#3F8CFF] px-5 py-3 font-semibold text-white hover:bg-[#60aaff]"
-              >
-                Get NeuVault on the App Store
-              </a>
-
-              <a
-                href={ANDROID_PLAY_STORE_URL}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="rounded-full border border-white/14 bg-white/5 px-5 py-3 font-semibold text-white hover:bg-white/10"
-              >
-                Get NeuVault on Google Play
-              </a>
-
-            </div>
+        <header className={styles.hero}>
+          <p className={styles.eyebrow}>{page.eyebrow}</p>
+          <h1>{page.title}</h1>
+          <p className={styles.lede}>{page.description}</p>
+          <p className={styles.lede}>{page.intro}</p>
+          <div className={styles.actions}>
+            <DownloadLink className={styles.primary} location="solution_hero">
+              Download free
+            </DownloadLink>
+            <Link className={styles.secondary} href="/pricing">
+              See plans
+            </Link>
           </div>
-        </section>
-
-        <section className="mt-14 grid gap-6 lg:grid-cols-3">
-          {page.benefits.map((benefit, index) => (
-            <article
-              key={benefit.title}
-              className="rounded-[1.6rem] border border-white/10 bg-white/5 p-6 backdrop-blur-sm"
-            >
-              <span className="mb-4 inline-flex h-8 w-8 items-center justify-center rounded-full border border-[#6DD1FF]/20 bg-[#6DD1FF]/10 text-sm font-semibold text-[#9dd9ff]">
-                {index + 1}
-              </span>
-
-              <h2 className="text-xl font-semibold text-white">
-                {benefit.title}
-              </h2>
-
-              <p className="mt-3 text-sm leading-7 text-white/68">
-                {benefit.description}
-              </p>
-            </article>
-          ))}
-        </section>
-
-        <section className="mt-14 rounded-[1.8rem] border border-white/10 bg-white/5 p-7 backdrop-blur-sm">
-          <div className="max-w-3xl">
-            <p className="text-sm font-semibold uppercase tracking-[0.18em] text-[#9dd9ff]">
-              Best fit
-            </p>
-
-            <h2 className="mt-3 text-2xl font-semibold text-white">
-              Where this workflow helps most
-            </h2>
-
-            <p className="mt-4 text-sm leading-7 text-white/68">
-              These are the moments where this part of NeuVault becomes useful
-              in everyday life, not just in a polished demo.
-            </p>
-          </div>
-
-          <div className="mt-6 grid gap-4 md:grid-cols-3">
-            {supplemental.useCases.map((item) => (
-              <article
-                key={item.title}
-                className="rounded-2xl border border-white/10 bg-black/20 p-5"
-              >
-                <h3 className="text-base font-semibold text-white">
-                  {item.title}
-                </h3>
-
-                <p className="mt-3 text-sm leading-7 text-white/68">
-                  {item.description}
-                </p>
-              </article>
+          <ul className={styles.trust}>
+            {trust.map(({ label, icon: Icon }) => (
+              <li key={label}>
+                <Icon size={15} strokeWidth={2} aria-hidden="true" />
+                {label}
+              </li>
             ))}
+          </ul>
+        </header>
+
+        <section className={styles.section} aria-labelledby="benefits-title">
+          <div className={styles.head}>
+            <p className={styles.kicker}><span>01</span> What you get</p>
+            <h2 id="benefits-title">Here is what you get.</h2>
           </div>
+          <ul className={styles.grid3}>
+            {page.benefits.map((benefit, index) => (
+              <li key={benefit.title} className={styles.card}>
+                <span className={styles.number} aria-hidden="true">{index + 1}</span>
+                <h3>{benefit.title}</h3>
+                <p>{benefit.description}</p>
+              </li>
+            ))}
+          </ul>
         </section>
 
-        <section className="mt-14 grid gap-6 lg:grid-cols-[1.1fr_0.9fr]">
-          <div className="rounded-[1.8rem] border border-white/10 bg-white/5 p-7 backdrop-blur-sm">
-            <p className="text-sm font-semibold uppercase tracking-[0.18em] text-[#9dd9ff]">
-              Product support
-            </p>
-
-            <h2 className="mt-3 text-2xl font-semibold text-white">
-              How NeuVault supports this
-            </h2>
-
-            <div className="mt-5 space-y-4">
-              {page.appProof.map((proof) => (
-                <div
-                  key={proof}
-                  className="rounded-2xl border border-white/10 bg-black/20 p-4"
-                >
-                  <p className="text-sm leading-7 text-white/72">{proof}</p>
-                </div>
-              ))}
-            </div>
+        <section className={styles.section} aria-labelledby="fit-title">
+          <div className={styles.head}>
+            <p className={styles.kicker}><span>02</span> Where it helps</p>
+            <h2 id="fit-title">Made for everyday paperwork.</h2>
           </div>
-
-          <div className="rounded-[1.8rem] border border-blue-100 bg-white p-7 shadow-[0_24px_70px_-52px_rgba(37,99,235,0.45)]">
-            <p className="text-sm font-semibold uppercase tracking-[0.18em] text-blue-500">
-              Why it matters
-            </p>
-
-            <h2 className="mt-3 text-2xl font-semibold text-slate-950">
-              Useful records need more than storage.
-            </h2>
-
-            <p className="mt-4 text-sm leading-7 text-slate-600">
-              NeuVault is strongest when a record is not just saved, but
-              retrievable, understandable, connected, remembered, and
-              recoverable. That is why the product combines intake, summaries,
-              reminders, linked context, Nova, and private backup instead of
-              solving only one narrow part of the workflow.
-            </p>
-
-            <div className="mt-6 rounded-2xl border border-blue-100 bg-blue-50 p-5">
-              <p className="text-sm font-semibold uppercase tracking-[0.14em] text-blue-700">
-                Also useful with
-              </p>
-
-              <div className="mt-4 flex flex-wrap gap-2">
-                {relatedPages.map((item) => (
-                  <Link
-                    key={item.slug}
-                    href={`/${item.slug}`}
-                    className="rounded-full border border-blue-200 bg-white px-3 py-2 text-xs font-semibold text-slate-700 hover:border-blue-300 hover:text-blue-700"
-                  >
-                    {item.metaTitle}
-                  </Link>
+          <div className={styles.split}>
+            <div className={styles.panel}>
+              <h3>In NeuVault</h3>
+              <ul className={styles.checks}>
+                {page.appProof.map((proof) => (
+                  <li key={proof}>
+                    <span aria-hidden="true"><Check size={13} strokeWidth={3} /></span>
+                    {proof}
+                  </li>
                 ))}
-              </div>
+              </ul>
             </div>
+            <ul className={styles.stack}>
+              {supplemental.useCases.map((item) => (
+                <li key={item.title} className={styles.card}>
+                  <h3>{item.title}</h3>
+                  <p>{item.description}</p>
+                </li>
+              ))}
+            </ul>
           </div>
         </section>
 
-        <section className="mt-14 rounded-[1.8rem] border border-white/10 bg-white/5 p-7 backdrop-blur-sm">
-          <div className="max-w-3xl">
-            <p className="text-sm font-semibold uppercase tracking-[0.18em] text-[#9dd9ff]">
-              Comparison
-            </p>
-
-            <h2 className="mt-3 text-2xl font-semibold text-white">
-              How NeuVault compares
-            </h2>
-
-            <p className="mt-4 text-sm leading-7 text-white/68">
-              NeuVault avoids competing as a generic cloud drive, scanner, note
-              app, or chatbot. It focuses on the document memory layer around
-              important records.
-            </p>
+        <section className={styles.section} aria-labelledby="compare-title">
+          <div className={styles.head}>
+            <p className={styles.kicker}><span>03</span> Compare</p>
+            <h2 id="compare-title">How it compares with what you use now.</h2>
           </div>
-
-          <div className="mt-6 grid gap-4 md:grid-cols-3">
+          <ul className={styles.grid3}>
             {supplemental.comparisons.map((item) => (
-              <article
-                key={item.title}
-                className="rounded-2xl border border-white/10 bg-black/20 p-5"
-              >
-                <h3 className="text-base font-semibold text-white">
-                  {item.title}
-                </h3>
-
-                <p className="mt-3 text-sm leading-7 text-white/62">
-                  {item.limitation}
-                </p>
-
-                <div className="mt-4 rounded-2xl border border-[#6DD1FF]/16 bg-[#6DD1FF]/8 p-4">
-                  <p className="text-xs font-semibold uppercase tracking-[0.14em] text-[#cce8ff]">
-                    NeuVault advantage
-                  </p>
-
-                  <p className="mt-2 text-sm leading-7 text-white/78">
-                    {item.neuvaultAdvantage}
-                  </p>
+              <li key={item.title} className={styles.card}>
+                <h3>{item.title}</h3>
+                <p>{item.limitation}</p>
+                <div className={styles.versus}>
+                  <div>
+                    <strong><Check size={13} strokeWidth={3} aria-hidden="true" /> With NeuVault</strong>
+                    <p>{item.neuvaultAdvantage}</p>
+                  </div>
                 </div>
-              </article>
+              </li>
             ))}
-          </div>
+          </ul>
         </section>
 
         {relatedGuides.length ? (
-          <section className="mt-14 rounded-[1.8rem] border border-white/10 bg-white/5 p-7 backdrop-blur-sm">
-            <div className="flex items-end justify-between gap-5">
-              <div>
-                <p className="text-sm font-semibold uppercase tracking-[0.18em] text-[#9dd9ff]">
-                  Learn more
-                </p>
-
-                <h2 className="mt-3 text-2xl font-semibold text-white">
-                  Helpful guides for this workflow
-                </h2>
-
-                <p className="mt-3 max-w-2xl text-sm leading-7 text-white/68">
-                  These guides go deeper into the real document problems behind
-                  this workflow.
-                </p>
-              </div>
-
-              <Link
-                href="/guides"
-                className="hidden text-sm font-semibold text-[#9dd9ff] hover:text-white md:inline-flex"
-              >
-                View all guides →
-              </Link>
+          <section className={styles.section} aria-labelledby="guides-title">
+            <div className={styles.head}>
+              <p className={styles.kicker}><span>04</span> Guides</p>
+              <h2 id="guides-title">Step-by-step guides.</h2>
             </div>
-
-            <div className="mt-6 grid gap-5 md:grid-cols-2">
+            <ul className={styles.grid2}>
               {relatedGuides.map((guide) => (
-                <Link
-                  key={guide.slug}
-                  href={`/guides/${guide.slug}`}
-                  className="group relative overflow-hidden rounded-[1.4rem] border border-white/10 bg-black/20 p-5 transition hover:-translate-y-1 hover:border-[#6DD1FF]/28 hover:bg-white/8"
-                >
-                  <div
-                    className="absolute inset-0 bg-[radial-gradient(circle_at_top_right,rgba(63,140,255,0.12),transparent_34%)] opacity-0 transition group-hover:opacity-100"
-                    aria-hidden="true"
-                  />
-
-                  <div className="relative">
-                    <p className="inline-flex rounded-full border border-[#6DD1FF]/15 bg-[#6DD1FF]/8 px-3 py-1 text-xs font-semibold uppercase tracking-[0.14em] text-[#9dd9ff]">
-                      {guide.primaryKeyword}
-                    </p>
-
-                    <h3 className="mt-4 text-lg font-semibold text-white">
-                      {guide.title}
-                    </h3>
-
-                    <p className="mt-3 text-sm leading-7 text-white/66">
-                      {guide.description}
-                    </p>
-
-                    <span className="mt-5 inline-flex text-sm font-semibold text-[#8ec0ff] transition group-hover:text-white">
-                      Read guide →
-                    </span>
-                  </div>
-                </Link>
+                <li key={guide.slug}>
+                  <Link href={`/guides/${guide.slug}`} className={`${styles.card} ${styles.linkCard}`}>
+                    <p className={styles.label}>{guide.primaryKeyword}</p>
+                    <h3>{guide.title}</h3>
+                    <p>{guide.description}</p>
+                    <span className={styles.more}>Read the guide <ArrowRight size={14} aria-hidden="true" /></span>
+                  </Link>
+                </li>
               ))}
-            </div>
+            </ul>
           </section>
         ) : null}
 
-        <section className="mt-14 rounded-[1.8rem] border border-white/10 bg-white/5 p-7 backdrop-blur-sm">
-          <p className="text-sm font-semibold uppercase tracking-[0.18em] text-[#9dd9ff]">
-            Questions
-          </p>
-
-          <h2 className="mt-3 text-2xl font-semibold text-white">
-            Frequently asked questions
-          </h2>
-
-          <div className="mt-6 grid gap-4 md:grid-cols-2">
-            {pageFaqs.map((faq) => (
-              <article
-                key={faq.question}
-                className="rounded-2xl border border-white/10 bg-black/20 p-5"
-              >
-                <h3 className="text-base font-semibold text-white">
-                  {faq.question}
-                </h3>
-
-                <p className="mt-3 text-sm leading-7 text-white/68">
-                  {faq.answer}
-                </p>
-              </article>
+        <section className={styles.section} aria-labelledby="questions-title">
+          <div className={styles.head}>
+            <p className={styles.kicker}><span>{relatedGuides.length ? "05" : "04"}</span> Questions</p>
+            <h2 id="questions-title">Frequently asked questions.</h2>
+          </div>
+          <div className={styles.faqList}>
+            {pageFaqs.map((faq, index) => (
+              <details key={faq.question} className={styles.faqItem} open={index === 0}>
+                <summary>{faq.question}</summary>
+                <p>{faq.answer}</p>
+              </details>
             ))}
           </div>
         </section>
 
-        <section className="mt-14 rounded-[1.8rem] border border-blue-100 bg-white p-7 shadow-[0_24px_70px_-52px_rgba(37,99,235,0.45)]">
-          <div className="grid gap-6 lg:grid-cols-[1.1fr_0.9fr] lg:items-center">
-            <div>
-              <p className="text-sm font-semibold uppercase tracking-[0.18em] text-blue-500">
-                Take the next step
-              </p>
-
-              <h2 className="mt-4 text-2xl font-semibold text-slate-950">
-                {page.ctaTitle}
-              </h2>
-
-              <p className="mt-4 max-w-3xl text-sm leading-7 text-slate-600">
-                {page.ctaDescription}
-              </p>
-            </div>
-
-            <div className="flex flex-wrap gap-3 lg:justify-end">
-              <a
-                href={IOS_APP_STORE_URL}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="rounded-full bg-[#3F8CFF] px-5 py-3 text-sm font-semibold text-white hover:bg-[#60aaff]"
-              >
-                Get NeuVault on the App Store
-              </a>
-
-              <a
-                href={ANDROID_PLAY_STORE_URL}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="rounded-full border border-slate-300 bg-white px-5 py-3 text-sm font-semibold text-slate-800 hover:border-blue-300 hover:text-blue-700"
-              >
-                Get NeuVault on Google Play
-              </a>
-            </div>
-          </div>
-        </section>
-
-        <section className="mt-14">
-          <div className="flex items-end justify-between gap-5">
-            <div>
-              <p className="text-sm font-semibold uppercase tracking-[0.18em] text-[#9dd9ff]">
-                Related workflows
-              </p>
-
-              <h2 className="mt-3 text-2xl font-semibold text-white">
-                More ways NeuVault helps important records
-              </h2>
-
-              <p className="mt-3 max-w-2xl text-sm leading-7 text-white/68">
-                Explore nearby NeuVault workflows without going back to a
-                generic overview page.
-              </p>
-            </div>
-
-            <Link
-              href="/"
-              className="hidden text-sm font-semibold text-[#9dd9ff] hover:text-white md:inline-flex"
-            >
-              Back to homepage →
+        <section className={styles.cta} aria-labelledby="cta-title">
+          <h2 id="cta-title">{page.ctaTitle}</h2>
+          <p>{page.ctaDescription}</p>
+          <div className={styles.actions}>
+            <DownloadLink className={styles.ctaPrimary} location="solution_cta">
+              Download NeuVault free
+            </DownloadLink>
+            <Link className={styles.ctaSecondary} href="/pricing">
+              See plans
             </Link>
           </div>
+          <small>Mac, Windows, iPhone and Android. No payment method needed to start.</small>
+        </section>
 
-          <div className="mt-6 grid gap-5 md:grid-cols-3">
-            {relatedPages.map((item) => (
-              <Link
-                key={item.slug}
-                href={`/${item.slug}`}
-                className="group relative overflow-hidden rounded-[1.4rem] border border-white/10 bg-white/5 p-5 transition hover:-translate-y-1 hover:border-[#6DD1FF]/28 hover:bg-white/8"
-              >
-                <div
-                  className="absolute inset-0 bg-[radial-gradient(circle_at_top_right,rgba(63,140,255,0.12),transparent_34%)] opacity-0 transition group-hover:opacity-100"
-                  aria-hidden="true"
-                />
-
-                <div className="relative">
-                  <p className="inline-flex rounded-full border border-[#6DD1FF]/15 bg-[#6DD1FF]/8 px-3 py-1 text-xs font-semibold uppercase tracking-[0.14em] text-[#9dd9ff]">
-                    {item.eyebrow}
-                  </p>
-
-                  <h3 className="mt-4 text-lg font-semibold text-white">
-                    {item.metaTitle}
-                  </h3>
-
-                  <p className="mt-3 text-sm leading-7 text-white/66">
-                    {item.description}
-                  </p>
-
-                  <span className="mt-5 inline-flex text-sm font-semibold text-[#8ec0ff] transition group-hover:text-white">
-                    View workflow →
-                  </span>
-                </div>
-              </Link>
-            ))}
+        <section className={styles.section} aria-labelledby="related-title">
+          <div className={styles.head}>
+            <p className={styles.kicker}>Keep exploring</p>
+            <h2 id="related-title">More that NeuVault does.</h2>
           </div>
+          <ul className={styles.grid3}>
+            {relatedPages.map((item) => (
+              <li key={item.slug}>
+                <Link href={`/${item.slug}`} className={`${styles.card} ${styles.linkCard}`}>
+                  <p className={styles.label}>{item.eyebrow}</p>
+                  <h3>{item.metaTitle}</h3>
+                  <p>{item.metaDescription ?? item.description}</p>
+                  <span className={styles.more}>Learn more <ArrowRight size={14} aria-hidden="true" /></span>
+                </Link>
+              </li>
+            ))}
+          </ul>
         </section>
       </div>
     </main>

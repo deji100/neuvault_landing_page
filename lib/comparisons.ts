@@ -83,8 +83,7 @@ export const comparisonPages: ComparisonPage[] = [
     competitor: "Notion",
     competitorSummary: "A flexible workspace you build yourself, in Notion's cloud.",
     tone: "#1d1d1f",
-    metaTitle: "NeuVault vs Notion: Local-First Notes & Plans",
-    metaDescription: "Compare NeuVault with Notion. Explore NeuVault’s local-first notes, files, and Planner, with offline editing, task sync, and online AI assistance.",
+    metaTitle: "NeuVault vs Notion: A Local-First Notion Alternative",
     description:
       "Notion gives you building blocks. NeuVault organizes your notes for you, finds the dates inside them, and keeps everything on your device.",
     headline: "NeuVault vs Notion",
@@ -101,7 +100,7 @@ export const comparisonPages: ComparisonPage[] = [
       },
       {
         label: "Where your notes live",
-        them: "Notion's cloud, hosted on Amazon Web Services",
+        them: "Notion's cloud",
         us: "On your device; your files aren't kept on NeuVault's servers",
       },
       {
@@ -116,7 +115,7 @@ export const comparisonPages: ComparisonPage[] = [
       },
       {
         label: "AI output",
-        them: "Notion AI writing, summaries and answers across your workspace; full access on Business and Enterprise",
+        them: "Notion AI writing, summaries and answers across your workspace; included on Business and Enterprise with a monthly credit allowance",
         us: "A summary, title, tags and group for everything you save; recordings also get an overview, key points, action items and a transcript",
       },
       {
@@ -131,7 +130,7 @@ export const comparisonPages: ComparisonPage[] = [
       },
       {
         label: "Meeting notes",
-        them: "AI Meeting Notes on Business and Enterprise plans",
+        them: "AI Meeting Notes on Business and Enterprise plans, and mobile subscriptions that include Notion AI",
         us: "Record or upload: overview, key points, action items and full transcript, on every paid plan and the free trial (uses credits)",
       },
       {
@@ -151,7 +150,7 @@ export const comparisonPages: ComparisonPage[] = [
       },
       {
         label: "Price",
-        them: "Free; Plus $10; Business $20 with full Notion AI (per member, per month, billed annually)",
+        them: "Free; Plus $10; Business $20 with Notion AI included (per seat, per month, billed annually)",
         us: "Free to start with 500 credits; paid plans from $4.99 a month",
       },
     ],
@@ -190,7 +189,7 @@ export const comparisonPages: ComparisonPage[] = [
         },
         {
           title: "It finds the dates for you",
-          body: "Notion reminds you when you set a reminder yourself. NeuVault reads the notes, documents, scans and recordings you organize and finds the dates inside them, like a lease renewal, a payment deadline or an exam. You can be reminded a month before, two weeks before and on the day, or set your own reminder on anything.",
+          body: "Notion reminds you when you set a reminder yourself. NeuVault reads the notes, documents, scans and recordings you organize and finds the dates inside them, like a lease renewal, a payment deadline or an exam. You can be reminded two days before, the day before and on the day, or set your own reminder on anything.",
         },
         {
           title: "Everything for one project, on one canvas",
@@ -202,7 +201,7 @@ export const comparisonPages: ComparisonPage[] = [
         },
         {
           title: "Voice and meetings become notes",
-          body: "Record a meeting or voice note, or upload one, and get back an overview, key points, action items and the full transcript, with speakers labeled. The transcript scrolls along as the audio plays.",
+          body: "Record a meeting or voice note, or upload one, and get back an overview, key points, action items and the full transcript. Record it as a Meeting and each speaker is labeled. The transcript scrolls along as the audio plays.",
         },
       ],
     },
@@ -212,7 +211,7 @@ export const comparisonPages: ComparisonPage[] = [
         title: "Privacy, offline and where your notes live",
         lede: "The biggest difference is where your notes live: in Notion's cloud, or on your own device.",
         paragraphs: [
-          "Notion stores your workspace in its cloud, hosted on Amazon Web Services, encrypted at rest with AES-256 and in transit with TLS 1.2 or higher ([Notion security practices](https://www.notion.com/help/security-and-privacy)). That's what makes real-time collaboration possible. Notion also works offline, but you mark each page \"Available offline\" on each device, and sub-pages need marking individually; paid plans also download your recent and favorited pages automatically ([Notion offline guide](https://www.notion.com/help/use-pages-offline)).",
+          "Notion stores your workspace in its cloud. That's what makes real-time collaboration possible. Notion also works offline, but you mark each page \"Available offline\" on each device, and sub-pages need marking individually; paid plans also download your recent and favorited pages automatically ([Notion offline guide](https://www.notion.com/help/use-pages-offline)).",
           "NeuVault keeps your vault on your device, so your files aren't kept on our servers and the whole vault opens without internet: notes, files, scans, recordings, search and backup. AI features (organizing, transcription and Nova) and signing in need a connection. When you use AI, the content you choose is sent to our AI provider to be processed; NeuVault doesn't store it, and it's never used to train AI models. Our provider may keep processing logs for up to 30 days for safety monitoring, then deletes them ([NeuVault privacy policy](/privacy-policy)).",
           "Your backup is one encrypted file, saved wherever you choose: Google Drive, iCloud, OneDrive, Dropbox, a USB drive or your own device. Only your Recovery Key opens it, and it restores on any of your devices. NeuVault's servers aren't involved.",
         ],
@@ -222,14 +221,14 @@ export const comparisonPages: ComparisonPage[] = [
         title: "AI and meeting notes",
         lede: "Both apps can turn meetings into notes; the difference is which plan you need and what happens to the note afterwards.",
         paragraphs: [
-          "Notion: full Notion AI, including Notion Agent and AI Meeting Notes, is included on the Business plan ($20 per member per month, billed annually) and Enterprise; Free and Plus get a trial of Notion AI ([Notion pricing](https://www.notion.com/pricing)). AI Meeting Notes needs the Business or Enterprise plan; you start it by typing /meet on a page, and the desktop app can label speakers ([Notion AI Meeting Notes](https://www.notion.com/help/ai-meeting-notes)).",
+          "Notion: Notion AI, including Notion Agent and AI Meeting Notes, is included on the Business plan ($20 per seat per month, billed annually) and Enterprise, with a monthly credit allowance (1,500 Standard and 500 Select credits per seat on Business); Free and Plus get a limited trial of Notion AI ([Notion pricing](https://www.notion.com/pricing)). AI Meeting Notes is on Business and Enterprise, and on mobile subscriptions that include Notion AI; you start it by typing /meet on a page, and the desktop app can label speakers ([Notion AI Meeting Notes](https://www.notion.com/help/ai-meeting-notes)).",
           "NeuVault: every paid plan includes every feature, including meeting and voice transcription, Nova and AI organizing. AI use draws on credits: you start with 500 free credits for 14 days, and paid plans add 2,000 to 8,000 each month. A recording becomes an overview, key points, action items and a full transcript with speakers labeled, then sits in your vault next to the files, links and reminders it relates to. Transcription works in many languages, so you can record in the language you speak.",
           "Asking questions: Notion Agent answers across your workspace on Business and Enterprise. Nova answers from your own vault, and can read a whole Vault Map, then summarize, compare or draft a document, adding it only when you confirm.",
         ],
       },
     ],
     pricing: {
-      lede: "For one person who wants full AI, NeuVault starts at $4.99 a month; Notion's full AI starts at $20 per member a month on the Business plan.",
+      lede: "For one person who wants AI included, NeuVault starts at $4.99 a month; Notion includes Notion AI from $20 per seat a month on the Business plan.",
       rows: [
         {
           label: "Free",
@@ -238,17 +237,17 @@ export const comparisonPages: ComparisonPage[] = [
         },
         {
           label: "Entry paid plan",
-          them: "Plus: $10 per member per month, with a trial of Notion AI",
+          them: "Plus: $10 per seat per month, with a limited trial of Notion AI",
           us: "Starter: $4.99 a month, 2,000 credits a month, every feature",
         },
         {
           label: "Plan with full AI",
-          them: "Business: $20 per member per month",
+          them: "Business: $20 per seat per month, with a monthly Notion AI credit allowance",
           us: "Every paid plan: $4.99 to $19.99 a month, or $200 a year for Premium Annual",
         },
         {
           label: "How you pay",
-          them: "Per member, per month (annual billing prices shown)",
+          them: "Per seat, per month (annual billing prices shown)",
           us: "Per person; credits refresh monthly and storage never uses credits",
         },
         {
@@ -258,7 +257,7 @@ export const comparisonPages: ComparisonPage[] = [
         },
       ],
       footnote:
-        "Notion's prices are per member on annual billing; monthly billing costs more. NeuVault's prices are in US dollars and app-store pricing may vary by region.",
+        "Notion's prices are per seat on annual billing; monthly billing costs more. NeuVault's prices are in US dollars and app-store pricing may vary by region.",
     },
     choose: {
       lede: "Pick by how you work: alone and private, or together in the cloud.",
@@ -316,22 +315,20 @@ export const comparisonPages: ComparisonPage[] = [
     ],
     sources: [
       { label: "Notion pricing", url: "https://www.notion.com/pricing" },
-      { label: "Notion security practices", url: "https://www.notion.com/help/security-and-privacy" },
       { label: "Notion offline guide", url: "https://www.notion.com/help/use-pages-offline" },
       { label: "Notion AI Meeting Notes", url: "https://www.notion.com/help/ai-meeting-notes" },
       { label: "Notion reminders", url: "https://www.notion.com/help/reminders" },
       { label: "NeuVault pricing", url: "/pricing" },
       { label: "NeuVault privacy policy", url: "/privacy-policy" },
     ],
-    factsCheckedOn: "2026-10-27",
+    factsCheckedOn: "2026-11-30",
   },
   {
     slug: "hynote",
     competitor: "HyNote",
     competitorSummary: "Turns recordings and files into summaries, synced through HyNote's cloud.",
     tone: "#1d1d1f",
-    metaTitle: "NeuVault vs HyNote: Local-First Notes & Plans",
-    metaDescription: "Compare NeuVault with HyNote. Explore NeuVault’s local-first notes, files, and Planner, with offline editing, task sync, and online AI assistance.",
+    metaTitle: "NeuVault vs HyNote: Connected Notes vs AI Summaries",
     description:
       "HyNote turns recordings and files into summaries. NeuVault connects your notes to everything around them, finds the dates inside, and keeps it on your device.",
     headline: "NeuVault vs HyNote",
@@ -418,7 +415,7 @@ export const comparisonPages: ComparisonPage[] = [
         },
         {
           title: "A free plan and a team plan",
-          body: "The free plan includes recording and transcription, up to 120 minutes per session, and there's a Teams plan for groups.",
+          body: "The free plan includes recording and transcription, up to 3 hours per session, and there's a Teams plan for groups.",
         },
       ],
       closing: "If those matter most to you, HyNote is a strong choice.",
@@ -436,7 +433,7 @@ export const comparisonPages: ComparisonPage[] = [
         },
         {
           title: "It finds the dates for you",
-          body: "Organize a document, scan, note or recording with AI, and NeuVault finds the dates inside, like a lease renewal, payment deadline or exam. Get reminded a month before, two weeks before and on the day, or set your own reminder on anything, including a whole Vault Map group.",
+          body: "Organize a document, scan, note or recording with AI, and NeuVault finds the dates inside, like a lease renewal, payment deadline or exam. Get reminded two days before, the day before and on the day, or set your own reminder on anything, including a whole Vault Map group.",
         },
         {
           title: "Built for what you save, not just what you record",
@@ -465,16 +462,16 @@ export const comparisonPages: ComparisonPage[] = [
         lede: "Both record meetings without a bot joining the call and turn them into structured notes; HyNote offers more output formats, NeuVault keeps each meeting connected to the rest of your work.",
         paragraphs: [
           "HyNote records Zoom, Google Meet, Teams and Webex from your device, with speaker identification for up to 10 people, timestamps and 50+ languages. It turns the result into summaries, key points, action items or meeting minutes, with templates and follow-up emails ([HyNote](https://hynote.ai)). Paid plans include a monthly allowance of transcription minutes; Pro includes 1,200 a month ([HyNote pricing](https://hynote.ai/pricing)).",
-          "NeuVault records a meeting or voice note, or takes one you upload, and returns an overview, key points, action items and the full transcript, with speakers labeled. The transcript scrolls along as the audio plays, and you can write notes with the recording alongside. The note then sits in your vault next to the files, links and reminders it relates to, and can go on a Vault Map. Nova answers questions from your own vault, including that note. Transcription uses credits from your plan.",
+          "NeuVault records a meeting or voice note, or takes one you upload, and returns an overview, key points, action items and the full transcript. Record it as a Meeting and each speaker is labeled. The transcript scrolls along as the audio plays, and you can write notes with the recording alongside. The note then sits in your vault next to the files, links and reminders it relates to, and can go on a Vault Map. Nova answers questions from your own vault, including that note. Transcription uses credits from your plan.",
         ],
       },
     ],
     pricing: {
-      lede: "On monthly billing, NeuVault's entry plan costs less ($4.99 vs $11.99); on yearly billing, HyNote Pro is cheaper per month ($6.66) than NeuVault Starter.",
+      lede: "NeuVault's entry plan costs less either way: $4.99 a month, against HyNote Pro at $11.99 a month or $79.99 a year ($6.66 a month).",
       rows: [
         {
           label: "Free",
-          them: "Free forever: recording and transcription, up to 120 minutes per session",
+          them: "Free forever: recording and transcription, up to 3 hours per session",
           us: "Explorer: 500 credits for 14 days, with every feature; your vault stays usable afterwards",
         },
         {
@@ -504,7 +501,7 @@ export const comparisonPages: ComparisonPage[] = [
         },
       ],
       footnote:
-        "HyNote's app-store prices can differ from its website, and NeuVault's app-store prices may vary by region. Usage units aren't directly comparable: HyNote meters transcription in minutes, NeuVault meters AI work in credits.",
+        "NeuVault's app-store prices may vary by region. Usage units aren't directly comparable: HyNote meters transcription in minutes, NeuVault meters AI work in credits.",
     },
     choose: {
       lede: "Pick by what you need afterwards: a summary to use now, or a connected system you'll come back to.",
@@ -539,7 +536,7 @@ export const comparisonPages: ComparisonPage[] = [
       {
         question: "Can NeuVault record my meetings?",
         answer:
-          "Yes. Record a meeting or voice note, or upload one, and get an overview, key points, action items and a full transcript with speakers labeled.",
+          "Yes. Record a meeting or voice note, or upload one, and get an overview, key points, action items and a full transcript. Recordings saved as a Meeting get speaker labels.",
       },
       {
         question: "Does NeuVault work offline?",
@@ -568,15 +565,14 @@ export const comparisonPages: ComparisonPage[] = [
       { label: "NeuVault pricing", url: "/pricing" },
       { label: "NeuVault privacy policy", url: "/privacy-policy" },
     ],
-    factsCheckedOn: "2026-10-27",
+    factsCheckedOn: "2026-11-30",
   },
   {
     slug: "obsidian",
     competitor: "Obsidian",
     competitorSummary: "Local Markdown notes with a system you build yourself.",
     tone: "#1d1d1f",
-    metaTitle: "NeuVault vs Obsidian: Local-First Notes & Plans",
-    metaDescription: "Compare NeuVault with Obsidian. Explore NeuVault’s local-first notes, files, and Planner, with offline editing, task sync, and online AI assistance.",
+    metaTitle: "NeuVault vs Obsidian: Local-First Notes, With AI Built In",
     description:
       "Both keep your notes on your device. Obsidian lets you build your own system; NeuVault organizes it for you and finds the dates inside.",
     headline: "NeuVault vs Obsidian",
@@ -686,11 +682,11 @@ export const comparisonPages: ComparisonPage[] = [
         },
         {
           title: "Voice and meetings become notes, no plugins needed",
-          body: "Record a meeting or voice note, or upload one, and get back an overview, key points, action items and the full transcript, with speakers labeled. The transcript scrolls along as the audio plays.",
+          body: "Record a meeting or voice note, or upload one, and get back an overview, key points, action items and the full transcript. Record it as a Meeting and each speaker is labeled. The transcript scrolls along as the audio plays.",
         },
         {
           title: "It finds the dates for you",
-          body: "NeuVault reads the notes, documents, scans and recordings you organize and finds the dates inside, like a lease renewal, payment deadline or exam. Get reminded a month before, two weeks before and on the day, or set your own reminder on anything.",
+          body: "NeuVault reads the notes, documents, scans and recordings you organize and finds the dates inside, like a lease renewal, payment deadline or exam. Get reminded two days before, the day before and on the day, or set your own reminder on anything.",
         },
         {
           title: "Vault Map: a canvas that works for you",
@@ -715,7 +711,7 @@ export const comparisonPages: ComparisonPage[] = [
         lede: "Obsidian leaves AI to plugins you choose and set up; NeuVault builds it in.",
         paragraphs: [
           "Obsidian has no built-in AI. Its core Audio recorder plugin records audio and saves it into a note ([Obsidian core plugins](https://obsidian.md/help/plugins)). Transcription, summaries and AI chat come from community plugins, some of which need your own key from an AI service, such as Deepgram for transcription ([Audio Notes plugin](https://community.obsidian.md/plugins/obsidian-audio-notes)). That gives you choice and control, but you set it up and maintain it yourself.",
-          "NeuVault includes AI in every paid plan and the free trial, using credits; storage never uses credits. Record or upload a meeting or voice note and get an overview, key points, action items and a full transcript with speakers labeled. Transcription works in many languages, so you can record in the language you speak. Nova organizes what you save, answers questions from your own vault, and can read a whole Vault Map, adding a summary or comparison only when you confirm.",
+          "NeuVault includes AI in every paid plan and the free trial, using credits; storage never uses credits. Record or upload a meeting or voice note and get an overview, key points, action items and a full transcript. Recordings saved as a Meeting get speaker labels. Transcription works in many languages, so you can record in the language you speak. Nova organizes what you save, answers questions from your own vault, and can read a whole Vault Map, adding a summary or comparison only when you confirm.",
         ],
       },
     ],
@@ -819,15 +815,15 @@ export const comparisonPages: ComparisonPage[] = [
       { label: "NeuVault pricing", url: "/pricing" },
       { label: "NeuVault privacy policy", url: "/privacy-policy" },
     ],
-    factsCheckedOn: "2026-10-27",
+    factsCheckedOn: "2026-11-30",
   },
   {
     slug: "octarine",
     competitor: "Octarine",
     competitorSummary: "A fast, local-first Markdown notebook with bring-your-own-key AI and a one-time price.",
     tone: "#1d1d1f",
-    metaTitle: "NeuVault vs Octarine: Local-First Notes & Plans",
-    metaDescription: "Compare NeuVault with Octarine. Explore NeuVault’s local-first notes, files, and Planner, with offline editing, task sync, and online AI assistance.",
+    metaTitle: "NeuVault vs Octarine: Local-First Notes, Two Takes on AI",
+    metaDescription: "Both keep notes on your device. Octarine is a lean Markdown workspace with your own AI key; NeuVault organizes files, scans and recordings with AI included.",
     description:
       "Both keep your notes on your device. Octarine is a lean Markdown workspace where you bring your own AI key; NeuVault organizes files, scans and recordings for you, with AI included.",
     headline: "NeuVault vs Octarine",
@@ -855,12 +851,12 @@ export const comparisonPages: ComparisonPage[] = [
       },
       {
         label: "AI",
-        them: "Built in on Pro, with your own API key, a ChatGPT or Claude subscription, or a local model",
+        them: "Built in on Pro, with your own API key, a connected assistant account, or a local model",
         us: "Built in and included: organizing, transcription, Nova answers from your vault",
       },
       {
         label: "Voice and meetings",
-        them: "Minutes, recordings with transcription, announced for the iOS beta; none on desktop",
+        them: "Minutes records and transcribes on the iPhone, in the TestFlight beta for Pro users; none on desktop",
         us: "Recordings become an overview, key points, action items and a transcript, on desktop and phone",
       },
       {
@@ -875,7 +871,7 @@ export const comparisonPages: ComparisonPage[] = [
       },
       {
         label: "Capture",
-        them: "Open-source Web Clipper for Chrome and Firefox, a bookmarklet, Inbox and Quick Capture, a CLI",
+        them: "Open-source Web Clipper for Chrome, Firefox and Safari, a bookmarklet, Inbox and Quick Capture, a CLI",
         us: "Share from any app, including social apps and WhatsApp; browser extension for Chrome, Edge and Firefox; Gmail and Microsoft 365; watched folders; batch scanner",
       },
       {
@@ -907,7 +903,7 @@ export const comparisonPages: ComparisonPage[] = [
         },
         {
           title: "AI on your own terms",
-          body: "On Pro, Ask Octarine and the Writing Assistant work with your own key for Claude, OpenAI, Gemini and others, a ChatGPT or Claude subscription, or a local model through Ollama or LM Studio.",
+          body: "On Pro, Ask Octarine and the Writing Assistant work with your own key for Claude, OpenAI, Gemini and others, a connected assistant account such as Codex, or a local model through Ollama or LM Studio.",
         },
         {
           title: "Sync the way you already do",
@@ -945,7 +941,7 @@ export const comparisonPages: ComparisonPage[] = [
         },
         {
           title: "It finds the dates for you",
-          body: "NeuVault reads the notes, documents, scans and recordings you organize and finds the dates inside, like a lease renewal, payment deadline or exam. Get reminded a month before, two weeks before and on the day, or set your own reminder on anything.",
+          body: "NeuVault reads the notes, documents, scans and recordings you organize and finds the dates inside, like a lease renewal, payment deadline or exam. Get reminded two days before, the day before and on the day, or set your own reminder on anything.",
         },
         {
           title: "Vault Map, today",
@@ -959,7 +955,7 @@ export const comparisonPages: ComparisonPage[] = [
         title: "Privacy, offline, sync and backup",
         lede: "Both are local-first and work offline; the difference is what AI sees and how you move between devices.",
         paragraphs: [
-          "Octarine stores your notes as Markdown files in a workspace folder you choose, works fully offline, and says it does not upload note content to its servers; its network use is limited to update checks, an anonymous install count, license activation, sharing you ask for, and the AI providers you choose ([Octarine FAQ](https://octarine.app/faq)). To use notes on several devices, you sync the folder with iCloud, Dropbox, OneDrive, Google Drive or Syncthing, or use the built-in Git sync. The iPhone app is a TestFlight beta for Pro users; Android is on the roadmap ([Octarine roadmap](https://octarine.app/roadmap)).",
+          "Octarine stores your notes as Markdown files in a workspace folder you choose, works fully offline, and says it does not upload note content to its servers; its network use is limited to update checks, an anonymous install count, license activation, sharing you ask for, and the AI providers you choose ([Octarine FAQ](https://octarine.app/faq)). To use notes on several devices, you sync the folder with iCloud, Dropbox, OneDrive, Google Drive or Syncthing, or use the built-in Git sync. The iPhone app is a TestFlight beta for Pro users ([Octarine for iOS](https://octarine.app/testflight)); Android is on the roadmap ([Octarine roadmap](https://octarine.app/roadmap)).",
           "NeuVault keeps your vault on your device, and notes, files, scans, recordings, search and backup all work without internet. AI features (organizing, transcription and Nova) and signing in need a connection. When you use AI, the content you choose is sent to our AI provider to be processed; NeuVault doesn't store it, and it's never used to train AI models. Our provider may keep processing logs for up to 30 days for safety monitoring, then deletes them ([NeuVault privacy policy](/privacy-policy)). There's no cloud sync: to move your vault, you make one encrypted backup file, save it where you choose, and restore it on any of your devices with your Recovery Key.",
           "In short: if you want files you can sync any way you like, Octarine does that today. If you mainly use one device at a time and want backups only you can open, NeuVault fits.",
         ],
@@ -969,8 +965,8 @@ export const comparisonPages: ComparisonPage[] = [
         title: "AI, voice and meeting notes",
         lede: "Octarine lets you plug in the AI you trust; NeuVault includes it and uses it for more than writing.",
         paragraphs: [
-          "On Pro, Octarine's Writing Assistant and Ask Octarine chat with your notes, create and move notes, run reusable skills and connect to MCP servers. You choose the model: your own API key for Claude, OpenAI, Gemini, Groq or xAI, a ChatGPT or Claude Code subscription, or a local model through Ollama or LM Studio ([Octarine pricing](https://octarine.app/pricing)). A Weekly AI Recap summarizes your daily notes. Recordings with transcription, called Minutes, are announced for the iOS beta ([Octarine for iOS](https://octarine.app/testflight)).",
-          "NeuVault includes AI in every paid plan and the free trial, using credits; storage never uses credits. Record or upload a meeting or voice note on Mac, Windows, iPhone or Android and get an overview, key points, action items and a full transcript with speakers labeled. Transcription works in many languages, so you can record in the language you speak. Nova organizes what you save, answers questions from your own vault, and can read a whole Vault Map, adding a summary or comparison only when you confirm.",
+          "On Pro, Octarine's Writing Assistant and Ask Octarine chat with your notes, create and move notes, run reusable skills and connect to MCP servers. You choose the model: your own API key for Claude, OpenAI, Gemini, Groq, xAI and others, a connected assistant account such as Codex, or a local model through Ollama or LM Studio ([Octarine AI guide](https://octarine.app/guides/how-byok-ai-works-in-octarine)). A Weekly AI Recap summarizes your daily notes. Minutes records and transcribes meetings and voice memos on the iPhone, in the TestFlight beta ([Octarine for iOS](https://octarine.app/testflight)).",
+          "NeuVault includes AI in every paid plan and the free trial, using credits; storage never uses credits. Record or upload a meeting or voice note on Mac, Windows, iPhone or Android and get an overview, key points, action items and a full transcript. Recordings saved as a Meeting get speaker labels. Transcription works in many languages, so you can record in the language you speak. Nova organizes what you save, answers questions from your own vault, and can read a whole Vault Map, adding a summary or comparison only when you confirm.",
         ],
       },
       {
@@ -1003,7 +999,7 @@ export const comparisonPages: ComparisonPage[] = [
         },
         {
           label: "Teams",
-          them: "$129 a seat once, minimum 2 seats, company-owned seats",
+          them: "$129 a seat once; check Octarine's site for availability",
           us: "Not yet; export a Vault Map as a package to share",
         },
         {
@@ -1082,15 +1078,14 @@ export const comparisonPages: ComparisonPage[] = [
       { label: "NeuVault pricing", url: "/pricing" },
       { label: "NeuVault privacy policy", url: "/privacy-policy" },
     ],
-    factsCheckedOn: "2026-10-29",
+    factsCheckedOn: "2026-11-30",
   },
   {
     slug: "evernote",
     competitor: "Evernote",
     competitorSummary: "A mature cloud notebook with strong search, and note limits below its top plan.",
     tone: "#1d1d1f",
-    metaTitle: "NeuVault vs Evernote: Local-First Notes & Plans",
-    metaDescription: "Compare NeuVault with Evernote. Explore NeuVault’s local-first notes, files, and Planner, with offline editing, task sync, and online AI assistance.",
+    metaTitle: "NeuVault vs Evernote: A Local-First Evernote Alternative",
     description:
       "Evernote now limits notes and devices on its cheaper plans. NeuVault keeps your notes on your device, organizes them with AI and finds the dates inside.",
     headline: "NeuVault vs Evernote",
@@ -1153,7 +1148,7 @@ export const comparisonPages: ComparisonPage[] = [
       },
       {
         label: "Price",
-        them: "Free; Starter $99 a year; Advanced $249.99 a year",
+        them: "Free, Starter and Advanced plans; see Evernote's site for current prices",
         us: "Free to start with 500 credits; paid from $4.99 a month",
       },
     ],
@@ -1174,7 +1169,7 @@ export const comparisonPages: ComparisonPage[] = [
         },
         {
           title: "AI features on paid plans",
-          body: "AI Transcribe records and summarizes meetings, and AI Edit writes, summarizes and translates. An AI Assistant that searches and organizes your notes from a chat, and Semantic Search, are announced.",
+          body: "AI Transcribe records and summarizes meetings, and AI Edit writes, summarizes and translates. Evernote also lists an AI Assistant that searches and organizes your notes from a chat, and Semantic Search.",
         },
         {
           title: "Calendar, tasks and sharing",
@@ -1196,7 +1191,7 @@ export const comparisonPages: ComparisonPage[] = [
         },
         {
           title: "It finds the dates for you",
-          body: "Evernote reminds you when you add a reminder to a note. NeuVault reads the notes, documents, scans and recordings you organize and finds the dates inside, like a lease renewal, payment deadline or exam, then reminds you a month before, two weeks before and on the day.",
+          body: "Evernote reminds you when you add a reminder to a note. NeuVault reads the notes, documents, scans and recordings you organize and finds the dates inside, like a lease renewal, payment deadline or exam, then reminds you two days before, the day before and on the day.",
         },
         {
           title: "Everything for one project, on one canvas",
@@ -1214,7 +1209,7 @@ export const comparisonPages: ComparisonPage[] = [
         title: "Privacy, offline and where your notes live",
         lede: "The biggest difference is where your notes live: Evernote syncs everything to its cloud, while NeuVault keeps your vault on your device.",
         paragraphs: [
-          "Evernote stores your notes in its cloud, hosted on Google Cloud ([Evernote security](https://evernote.com/security)). Since version 10, local-only notebooks are no longer supported: new notebooks sync to your Evernote account ([Evernote on legacy versions](https://evernote.com/blog/legacy-decommissioning)). Data is encrypted in transit and at rest, and on desktop you can encrypt selected text inside a note with a passphrase that Evernote never receives.",
+          "Evernote stores your notes in its cloud, hosted on Google Cloud ([Evernote security](https://evernote.com/security)). Since version 10, local-only notebooks are no longer supported: new notebooks sync to your Evernote account ([Evernote on legacy versions](https://evernote.com/blog/legacy-decommissioning)). Data is encrypted in transit and at rest.",
           "NeuVault keeps your vault on your device, so your files aren't kept on our servers, and notes, files, scans, recordings, search and backup all work without internet. AI features (organizing, transcription and Nova) and signing in need a connection. When you use AI, the content you choose is sent to our AI provider to be processed; NeuVault doesn't store it, and it's never used to train AI models. Our provider may keep processing logs for up to 30 days for safety monitoring, then deletes them ([NeuVault privacy policy](/privacy-policy)).",
           "Your backup is one encrypted file, saved where you choose: Google Drive, iCloud, OneDrive, Dropbox, a USB drive or your own device. Only your Recovery Key opens it, and it restores on any of your devices.",
           "The trade-off: Evernote syncs your notes to every device automatically; NeuVault doesn't sync through the cloud, so you move your vault with a backup.",
@@ -1225,13 +1220,13 @@ export const comparisonPages: ComparisonPage[] = [
         title: "AI, voice and meeting notes",
         lede: "Both now offer AI meeting notes; the difference is which plan you need and what the AI does with the rest of your notes.",
         paragraphs: [
-          "Evernote lists AI features including an AI Assistant to search, organize and enrich notes from a chat, Semantic Search, AI Transcribe to record, summarize and transcribe meetings, AI Edit to write, summarize, tidy and translate, and AI Cleanup ([Evernote compare plans](https://evernote.com/compare-plans)). Its help center lists AI Edit, AI Transcribe and the meeting recorder on both Starter and Advanced, and marks the AI Assistant and Semantic Search as coming soon ([Evernote Starter and Advanced FAQ](https://help.evernote.com/hc/en-us/articles/46317642175763-Discontinuing-Evernote-Personal-Professional-Introducing-Starter-Advanced-FAQ)).",
+          "Evernote lists AI features including an AI Assistant to search, organize and enrich notes from a chat, Semantic Search, AI Transcribe to record, summarize and transcribe meetings, AI Edit to write, summarize, tidy and translate, and AI Cleanup ([Evernote compare plans](https://evernote.com/compare-plans)). Check Evernote's plan page for which plan includes each.",
           "NeuVault includes every AI feature on every paid plan, from $4.99 a month, using credits. Record or upload a meeting or voice note and get an overview, key points, action items and a full transcript with speakers labeled; the transcript scrolls along as the audio plays. Transcription works in many languages, so you can record in the language you speak. Nova also organizes everything you save, finds the dates inside it, and answers questions from your own vault.",
         ],
       },
     ],
     pricing: {
-      lede: "For unlimited notes with AI, Evernote Advanced costs $249.99 a year; NeuVault's plans run from $4.99 a month, with no note limits.",
+      lede: "Evernote keeps unlimited notes for its Advanced plan; NeuVault's plans run from $4.99 a month, with no note limits on any of them.",
       rows: [
         {
           label: "Free",
@@ -1240,22 +1235,22 @@ export const comparisonPages: ComparisonPage[] = [
         },
         {
           label: "Entry paid plan",
-          them: "Starter: $99 a year or $14.99 a month; 1,000 notes, 20 notebooks, 3 devices, 5 GB",
+          them: "Starter: 1,000 notes, 20 notebooks, 3 devices, 5 GB",
           us: "Starter: $4.99 a month; 2,000 credits a month, every feature",
         },
         {
           label: "Unlimited notes",
-          them: "Advanced: $249.99 a year or $24.99 a month; unlimited notes, notebooks and devices",
+          them: "Advanced: unlimited notes, notebooks and devices",
           us: "Every plan; storage never uses credits",
         },
         {
-          label: "Top plan",
-          them: "Enterprise: custom pricing",
+          label: "Team plans",
+          them: "Flexible and Unlimited: contact Evernote for pricing",
           us: "Premium: $19.99 a month, or $200 a year",
         },
         {
           label: "Students",
-          them: "40% off one year of Starter for eligible college students",
+          them: "40% off one year of Advanced for eligible college students",
           us: "Same plans for everyone",
         },
       ],
@@ -1267,7 +1262,7 @@ export const comparisonPages: ComparisonPage[] = [
         "Want your notes synced to every device and a web app automatically",
         "Rely on Evernote's search, Web Clipper and email-to-Evernote",
         "Have years of notebooks set up the way you like",
-        "Need team features or an Enterprise plan",
+        "Need team features or a team plan",
       ],
       us: [
         "Have more notes than Evernote's Free or Starter plans allow",
@@ -1302,7 +1297,7 @@ export const comparisonPages: ComparisonPage[] = [
       {
         question: "Can NeuVault record and summarize meetings like Evernote's AI Transcribe?",
         answer:
-          "Yes. Record or upload a meeting or voice note and get an overview, key points, action items and a full transcript with speakers labeled.",
+          "Yes. Record or upload a meeting or voice note and get an overview, key points, action items and a full transcript. Recordings saved as a Meeting get speaker labels.",
       },
       {
         question: "Does NeuVault work offline?",
@@ -1316,32 +1311,20 @@ export const comparisonPages: ComparisonPage[] = [
     ],
     sources: [
       { label: "Evernote compare plans", url: "https://evernote.com/compare-plans" },
-      {
-        label: "Evernote help: Starter and Advanced plans FAQ",
-        url: "https://help.evernote.com/hc/en-us/articles/46317642175763-Discontinuing-Evernote-Personal-Professional-Introducing-Starter-Advanced-FAQ",
-      },
-      {
-        label: "Evernote help: Free and Starter note limits",
-        url: "https://help.evernote.com/hc/en-us/articles/23565231682323-Understanding-Evernote-Free-and-Starter-plans-limits-note-and-notebook-limits-explained",
-      },
-      {
-        label: "Evernote help: AI features overview",
-        url: "https://help.evernote.com/hc/en-us/articles/46594411188371-Evernote-s-AI-Features-Overview",
-      },
       { label: "Evernote on legacy versions and local notebooks", url: "https://evernote.com/blog/legacy-decommissioning" },
       { label: "Evernote security", url: "https://evernote.com/security" },
       { label: "NeuVault pricing", url: "/pricing" },
       { label: "NeuVault privacy policy", url: "/privacy-policy" },
     ],
-    factsCheckedOn: "2026-10-27",
+    factsCheckedOn: "2026-11-30",
   },
   {
     slug: "upnote",
     competitor: "UpNote",
     competitorSummary: "A clean, inexpensive cloud notebook with a lifetime plan, popular with people leaving Evernote.",
     tone: "#1d1d1f",
-    metaTitle: "NeuVault vs UpNote: Local-First Notes & Plans",
-    metaDescription: "Compare NeuVault with UpNote. Explore NeuVault’s local-first notes, files, and Planner, with offline editing, task sync, and online AI assistance.",
+    metaTitle: "NeuVault vs UpNote: A Local-First Notes App With AI Built In",
+    metaDescription: "UpNote is a tidy, low-cost notebook synced through its cloud. NeuVault keeps notes, files and scans on your device, organizes them and finds the dates inside.",
     description:
       "UpNote is a tidy, inexpensive notebook synced through its cloud. NeuVault keeps notes, files and scans on your device, organizes them for you and finds the dates inside.",
     headline: "NeuVault vs UpNote",
@@ -1418,7 +1401,7 @@ export const comparisonPages: ComparisonPage[] = [
       points: [
         {
           title: "A one-time price",
-          body: "Premium is $1.99 a month or $39.99 once, for life, and UpNote has said lifetime users keep every Premium feature even if it ever moves to subscriptions.",
+          body: "Premium is $1.99 a month or $39.99 once, for life, and UpNote has said lifetime users keep all existing Premium features if it ever moves to subscriptions.",
         },
         {
           title: "Clean and quick",
@@ -1456,7 +1439,7 @@ export const comparisonPages: ComparisonPage[] = [
         },
         {
           title: "It finds the dates for you",
-          body: "UpNote has no reminders. NeuVault reads the notes, documents, scans and recordings you organize and finds the dates inside, like a lease renewal, payment deadline or exam, then reminds you a month before, two weeks before and on the day.",
+          body: "UpNote has no reminders. NeuVault reads the notes, documents, scans and recordings you organize and finds the dates inside, like a lease renewal, payment deadline or exam, then reminds you two days before, the day before and on the day.",
         },
         {
           title: "Voice and meetings become notes",
@@ -1474,7 +1457,7 @@ export const comparisonPages: ComparisonPage[] = [
         title: "Privacy, offline and where your notes live",
         lede: "UpNote syncs through its own server; NeuVault keeps your vault on your device.",
         paragraphs: [
-          "UpNote stores your notes on a central server so they can sync across your devices. Its privacy policy says the server is Firebase, located in the United States, that data is encrypted in transit and at rest, and that your notes are never sold or used for advertising or AI training ([UpNote privacy](https://getupnote.com/privacy.html)). Notes are not end-to-end encrypted, so the protection is the server's, not a key only you hold. You can lock notebooks or the app with a password, and the app works offline.",
+          "UpNote stores your notes on a central server so they can sync across your devices. Its privacy policy says the server is Firebase, located in the United States, that data is encrypted in transit and at rest, and that your notes are never sold or used for advertising or AI training ([UpNote privacy](https://getupnote.com/privacy.html)). Notes are not end-to-end encrypted, so the protection is the server's, not a key only you hold. You can lock notebooks or the app with a password.",
           "NeuVault keeps your vault on your device, so your files aren't kept on our servers, and notes, files, scans, recordings, search and backup all work without internet. AI features (organizing, transcription and Nova) and signing in need a connection. When you use AI, the content you choose is sent to our AI provider to be processed; NeuVault doesn't store it, and it's never used to train AI models. Our provider may keep processing logs for up to 30 days for safety monitoring, then deletes them ([NeuVault privacy policy](/privacy-policy)).",
           "Your backup is one encrypted file, saved where you choose: Google Drive, iCloud, OneDrive, Dropbox, a USB drive or your own device. Only your Recovery Key opens it, and it restores on any of your devices.",
           "The trade-off: UpNote syncs your notes to every device automatically; NeuVault doesn't sync through the cloud, so you move your vault with a backup.",
@@ -1515,7 +1498,7 @@ export const comparisonPages: ComparisonPage[] = [
         {
           label: "Where to buy",
           them: "From the iPhone, Android or Mac app; Windows and Linux users buy on one of those, then sign in",
-          us: "App stores, or on the website for the Mac download and Windows",
+          us: "In the app; the options depend on where you downloaded it",
         },
         {
           label: "Top plan",
@@ -1600,15 +1583,14 @@ export const comparisonPages: ComparisonPage[] = [
       { label: "NeuVault pricing", url: "/pricing" },
       { label: "NeuVault privacy policy", url: "/privacy-policy" },
     ],
-    factsCheckedOn: "2026-10-29",
+    factsCheckedOn: "2026-11-30",
   },
   {
     slug: "apple-notes",
     competitor: "Apple Notes",
     competitorSummary: "The quick, free notepad built into iPhone, iPad and Mac.",
     tone: "#1d1d1f",
-    metaTitle: "NeuVault vs Apple Notes: Local-First Notes & Plans",
-    metaDescription: "Compare NeuVault with Apple Notes. Explore NeuVault’s local-first notes, files, and Planner, with offline editing, task sync, and online AI assistance.",
+    metaTitle: "NeuVault vs Apple Notes: Smarter Notes on Any Device",
     description:
       "Apple Notes is great for quick notes on Apple devices. NeuVault organizes your notes and files, finds the dates inside, and works on Windows and Android too.",
     headline: "NeuVault vs Apple Notes",
@@ -1708,7 +1690,7 @@ export const comparisonPages: ComparisonPage[] = [
         },
         {
           title: "It finds the dates for you",
-          body: "With Apple Notes, you set reminders yourself in the separate Reminders app. NeuVault reads the notes, documents, scans and recordings you organize and finds the dates inside, like a lease renewal, payment deadline or exam, then reminds you a month before, two weeks before and on the day.",
+          body: "With Apple Notes, you set reminders yourself in the separate Reminders app. NeuVault reads the notes, documents, scans and recordings you organize and finds the dates inside, like a lease renewal, payment deadline or exam, then reminds you two days before, the day before and on the day.",
         },
         {
           title: "Everything for one project, on one canvas",
@@ -1738,7 +1720,7 @@ export const comparisonPages: ComparisonPage[] = [
         lede: "Both can record and transcribe; Apple Notes gives you a transcript and an optional summary, NeuVault turns the recording into a structured note connected to everything else.",
         paragraphs: [
           "Apple Notes records audio inside a note with a live transcript ([Apple Support](https://support.apple.com/guide/iphone/record-and-transcribe-audio-iphbe11247b5/ios)), and on iPhone can record phone and FaceTime audio calls, with participants notified, saving the recording and transcript in Notes ([Apple Support](https://support.apple.com/en-us/121583)). On devices that support Apple Intelligence, it can generate a summary. Transcription works in a set list of languages and regions, so check Apple's list for yours.",
-          "NeuVault records a meeting or voice note, or takes one you upload, and returns an overview, key points, action items and the full transcript, with speakers labeled. Transcription works in many languages, so you can record in the language you speak. The transcript scrolls along as the audio plays. The note then sits in your vault next to the files, links and reminders it relates to, and Nova answers questions from your own vault, about that note or a whole Vault Map. AI features use credits from your plan.",
+          "NeuVault records a meeting or voice note, or takes one you upload, and returns an overview, key points, action items and the full transcript. Record it as a Meeting and each speaker is labeled. Transcription works in many languages, so you can record in the language you speak. The transcript scrolls along as the audio plays. The note then sits in your vault next to the files, links and reminders it relates to, and Nova answers questions from your own vault, about that note or a whole Vault Map. AI features use credits from your plan.",
         ],
       },
     ],
@@ -1805,7 +1787,7 @@ export const comparisonPages: ComparisonPage[] = [
       {
         question: "Can NeuVault record and transcribe like Apple Notes?",
         answer:
-          "Yes. Record or upload a meeting or voice note and get an overview, key points, action items and a full transcript with speakers labeled.",
+          "Yes. Record or upload a meeting or voice note and get an overview, key points, action items and a full transcript. Recordings saved as a Meeting get speaker labels.",
       },
       {
         question: "Does NeuVault work offline?",
@@ -1828,15 +1810,15 @@ export const comparisonPages: ComparisonPage[] = [
       { label: "NeuVault pricing", url: "/pricing" },
       { label: "NeuVault privacy policy", url: "/privacy-policy" },
     ],
-    factsCheckedOn: "2026-10-27",
+    factsCheckedOn: "2026-11-30",
   },
   {
     slug: "otter",
     competitor: "Otter",
     competitorSummary: "A meeting transcription specialist with live transcripts and team features.",
     tone: "#1d1d1f",
-    metaTitle: "NeuVault vs Otter: Local-First Notes & Plans",
-    metaDescription: "Compare NeuVault with Otter. Explore NeuVault’s local-first notes, files, and Planner, with offline editing, task sync, and online AI assistance.",
+    metaTitle: "NeuVault vs Otter: AI Meeting Notes Without a Bot",
+    metaDescription: "Otter sends a notetaker into your calls and stores transcripts in its cloud. NeuVault records on your device, and nothing joins the call.",
     description:
       "Otter sends a notetaker into your calls and keeps transcripts in its cloud. NeuVault records on your device, nothing joins the call, and each meeting connects to your files and deadlines.",
     headline: "NeuVault vs Otter",
@@ -1885,7 +1867,7 @@ export const comparisonPages: ComparisonPage[] = [
       {
         label: "Limits",
         them: "Free: 300 minutes a month, 30 minutes per conversation. Pro: 1,200 minutes, 90 minutes per conversation",
-        us: "Credits for AI work; no note limits; a single recording can run for about 2 to 3 hours",
+        us: "Credits for AI work; no note limits; a single recording can run for up to two hours",
       },
       {
         label: "Price",
@@ -1944,7 +1926,7 @@ export const comparisonPages: ComparisonPage[] = [
         },
         {
           title: "No minute caps per conversation",
-          body: "Otter caps each conversation at 30 minutes on its free plan and 90 on Pro. NeuVault meters AI work in credits rather than minutes. A single recording can run for about 2 to 3 hours, and the audio stays with the note for playback.",
+          body: "Otter caps each conversation at 30 minutes on its free plan and 90 on Pro. NeuVault meters AI work in credits rather than minutes. A single recording can run for up to two hours, and the audio stays with the note for playback.",
         },
       ],
     },
@@ -1954,7 +1936,7 @@ export const comparisonPages: ComparisonPage[] = [
         title: "Privacy and where your recordings live",
         lede: "Otter keeps your meetings in its cloud; NeuVault keeps them on your device.",
         paragraphs: [
-          "Otter stores your conversations in its cloud so you and your team can access them anywhere. Its privacy policy lists training its proprietary AI on de-identified audio recordings and on transcriptions among the ways it uses your data, and says it keeps de-identified data in that form ([Otter privacy policy](https://otter.ai/privacy-policy)). You can turn off sharing your conversations for training in Otter's account settings ([Otter help](https://help.otter.ai/hc/en-us/articles/25352082563863-Provide-feedback-to-Otter)). When linked to your calendar, Otter's notetaker can join meetings automatically.",
+          "Otter stores your conversations in its cloud so you and your team can access them anywhere. Its privacy policy lists training its proprietary AI on de-identified audio recordings and on transcriptions among the ways it uses your data, and says it keeps de-identified data in that form ([Otter privacy policy](https://otter.ai/privacy-policy)). When linked to your calendar, Otter's notetaker can join meetings automatically.",
           "NeuVault keeps your recordings, transcripts and notes on your device, so your files aren't kept on our servers, and everything opens without internet. Transcription and other AI features need a connection. When you use AI, the content you choose is sent to our AI provider to be processed; NeuVault doesn't store it, and it's never used to train AI models. Our provider may keep processing logs for up to 30 days for safety monitoring, then deletes them ([NeuVault privacy policy](/privacy-policy)).",
           "Your backup is one encrypted file, saved where you choose: Google Drive, iCloud, OneDrive, Dropbox, a USB drive or your own device. Only your Recovery Key opens it, and it restores on any of your devices.",
           "Whichever app you use, recording laws differ by country and state; tell people when you're recording and get consent where required. For how NeuVault records without anything joining the call, on each platform, see [meeting notes without a bot](/meeting-notes-without-a-bot).",
@@ -1966,7 +1948,7 @@ export const comparisonPages: ComparisonPage[] = [
         lede: "Otter is stronger for live and team meetings; NeuVault is stronger at what happens to the meeting afterwards.",
         paragraphs: [
           "Otter can join your scheduled calls automatically, transcribe live, identify speakers, and produce a summary and action items when the meeting ends. Its Mac and Windows app records from your computer without a bot ([Otter desktop app](https://otter.ai/desktop)). You can also import audio and video files, though the free plan allows only 3 imports in total and Pro allows 10 a month ([Otter pricing](https://otter.ai/pricing)).",
-          "NeuVault records a meeting or voice note from your device, or takes one you upload, and returns an overview, key points, action items and the full transcript, with speakers labeled. Transcription works in many languages, so you can record in the language you speak. The transcript scrolls along as the audio plays, and you can write your own notes with the recording alongside. Then the note joins your vault: connected to related files and links, placed on a Vault Map, checked for dates that become reminders, and open to Nova, which answers questions from your own vault.",
+          "NeuVault records a meeting or voice note from your device, or takes one you upload, and returns an overview, key points, action items and the full transcript. Record it as a Meeting and each speaker is labeled. Transcription works in many languages, so you can record in the language you speak. The transcript scrolls along as the audio plays, and you can write your own notes with the recording alongside. Then the note joins your vault: connected to related files and links, placed on a Vault Map, checked for dates that become reminders, and open to Nova, which answers questions from your own vault.",
         ],
       },
     ],
@@ -2034,7 +2016,7 @@ export const comparisonPages: ComparisonPage[] = [
       {
         question: "Can NeuVault transcribe recordings I already have?",
         answer:
-          "Yes. Upload a recording and get an overview, key points, action items and a full transcript with speakers labeled.",
+          "Yes. Upload a recording and get an overview, key points, action items and a full transcript. Recordings saved as a Meeting get speaker labels.",
       },
       {
         question: "Can my team share meeting notes in NeuVault?",
@@ -2054,22 +2036,18 @@ export const comparisonPages: ComparisonPage[] = [
       { label: "Otter pricing", url: "https://otter.ai/pricing" },
       { label: "Otter privacy policy", url: "https://otter.ai/privacy-policy" },
       { label: "Otter desktop app", url: "https://otter.ai/desktop" },
-      {
-        label: "Otter help: feedback and training setting",
-        url: "https://help.otter.ai/hc/en-us/articles/25352082563863-Provide-feedback-to-Otter",
-      },
       { label: "NeuVault pricing", url: "/pricing" },
       { label: "NeuVault privacy policy", url: "/privacy-policy" },
     ],
-    factsCheckedOn: "2026-10-27",
+    factsCheckedOn: "2026-11-30",
   },
   {
     slug: "granola",
     competitor: "Granola",
     competitorSummary: "A bot-free AI notepad for people in back-to-back meetings.",
     tone: "#1d1d1f",
-    metaTitle: "NeuVault vs Granola: Local-First Notes & Plans",
-    metaDescription: "Compare NeuVault with Granola. Explore NeuVault’s local-first notes, files, and Planner, with offline editing, task sync, and online AI assistance.",
+    metaTitle: "NeuVault vs Granola: Meeting Notes That Keep the Recording",
+    metaDescription: "Both take meeting notes without a bot. Granola deletes the audio and keeps notes in its cloud; NeuVault keeps the recording with the note, on your device.",
     description:
       "Both take meeting notes without a bot. Granola deletes the audio and keeps notes in its cloud; NeuVault keeps the recording with the note, on your device, connected to your files and deadlines.",
     headline: "NeuVault vs Granola",
@@ -2156,7 +2134,7 @@ export const comparisonPages: ComparisonPage[] = [
         },
         {
           title: "Built for teams",
-          body: "Shared folders, and on paid plans, integrations with Notion, Slack, HubSpot and Zapier.",
+          body: "Shared folders and a Slack integration on every plan; Notion, HubSpot and Zapier on paid plans.",
         },
       ],
       closing: "If you want the best possible notepad for constant meetings, Granola is a strong pick.",
@@ -2204,7 +2182,7 @@ export const comparisonPages: ComparisonPage[] = [
         lede: "Granola is designed around writing during the meeting; NeuVault around what you do with the meeting afterwards.",
         paragraphs: [
           "Granola transcribes your device's audio during the call while you type rough notes. Afterwards, it merges your notes with the transcript into structured meeting notes, using templates you can customize, and lets you chat with the meeting or run Recipes. Video calls are captured on the Mac and Windows apps; the phone apps cover in-person meetings, plus one-to-one calls through the iPhone dialer ([Granola on phone calls](https://www.granola.ai/blog/best-ai-note-taker-for-phone-calls-on-android-and-iphone)).",
-          "NeuVault records a meeting or voice note on your device, or takes one you upload, and returns an overview, key points, action items and the full transcript, with speakers labeled. Transcription works in many languages, so you can record in the language you speak. On Windows, and on Mac with macOS 14.2 or later, it hears both your microphone and the call's audio; otherwise it records your microphone and tells you so. On phones it records the room, like Granola. The recording stays with the note, and you can write your own notes alongside it. Then the meeting joins your vault: connected to related files and links, placed on a Vault Map, checked for dates that become reminders, and open to Nova, which answers questions from your own vault.",
+          "NeuVault records a meeting or voice note on your device, or takes one you upload, and returns an overview, key points, action items and the full transcript. Record it as a Meeting and each speaker is labeled. Transcription works in many languages, so you can record in the language you speak. On Windows, and on Mac with macOS 14.2 or later, it hears both your microphone and the call's audio; otherwise it records your microphone and tells you so. On phones it records the room, like Granola. The recording stays with the note, and you can write your own notes alongside it. Then the meeting joins your vault: connected to related files and links, placed on a Vault Map, checked for dates that become reminders, and open to Nova, which answers questions from your own vault.",
         ],
       },
     ],
@@ -2301,15 +2279,15 @@ export const comparisonPages: ComparisonPage[] = [
       { label: "NeuVault pricing", url: "/pricing" },
       { label: "NeuVault privacy policy", url: "/privacy-policy" },
     ],
-    factsCheckedOn: "2026-10-27",
+    factsCheckedOn: "2026-11-30",
   },
   {
     slug: "fathom",
     competitor: "Fathom",
     competitorSummary: "A polished AI notetaker for video calls, built for sales and customer teams.",
     tone: "#1d1d1f",
-    metaTitle: "NeuVault vs Fathom: Local-First Notes & Plans",
-    metaDescription: "Compare NeuVault with Fathom. Explore NeuVault’s local-first notes, files, and Planner, with offline editing, task sync, and online AI assistance.",
+    metaTitle: "NeuVault vs Fathom: AI Meeting Notes Without a Bot",
+    metaDescription: "Fathom's bot joins your calls by default and stores video in its cloud. NeuVault records on your device, and nothing joins the call.",
     description:
       "Fathom's bot joins your calls by default and stores video in its cloud. NeuVault records on your device, nothing joins the call, and each meeting connects to your files, links and deadlines.",
     headline: "NeuVault vs Fathom",
@@ -2375,11 +2353,11 @@ export const comparisonPages: ComparisonPage[] = [
         },
         {
           title: "Records video, too",
-          body: "The meeting bot captures video, so shared screens and slides are saved alongside the transcript, and you can share clips.",
+          body: "Fathom records video, with the bot or bot-free on Mac, so shared screens and slides are saved alongside the transcript, and you can share clips.",
         },
         {
           title: "Bot-free on Mac",
-          body: "Fathom 3.0 for Mac can record without a bot, with modes for transcript only or audio as well; Windows support is listed as coming soon.",
+          body: "Fathom 3.0 for Mac (in beta) can record without a bot, as transcript only, audio, or video; on Windows it is in limited testing.",
         },
         {
           title: "Ask Fathom",
@@ -2413,7 +2391,7 @@ export const comparisonPages: ComparisonPage[] = [
         },
         {
           title: "Not just video calls",
-          body: "In-person conversations, voice notes, documents, scans, web pages, social posts, WhatsApp files and email attachments all land in the same vault, from your phone's share sheet, the Save to NeuVault extension for Chrome, Edge and Firefox, Gmail or Microsoft 365, or a watched folder. Organize them with AI on the spot, and Nova summarizes, tags and files each one; or save them to your Inbox for later.",
+          body: "Voice notes, in-person conversations, documents, scans, web pages, social posts, WhatsApp files and email attachments all land in the same vault, from your phone's share sheet, the Save to NeuVault extension for Chrome, Edge and Firefox, Gmail or Microsoft 365, or a watched folder. Organize them with AI on the spot, and Nova summarizes, tags and files each one; or save them to your Inbox for later.",
         },
         {
           title: "Kept on your device",
@@ -2427,7 +2405,7 @@ export const comparisonPages: ComparisonPage[] = [
         title: "Privacy and where your recordings live",
         lede: "Fathom keeps your calls in its cloud; NeuVault keeps them on your device.",
         paragraphs: [
-          "Fathom stores all data in the United States, encrypted in transit and at rest. Its help center says its AI providers (Anthropic, OpenAI and Google) aren't permitted to train on your data, while Fathom uses de-identified customer data to improve its own models; you can opt out in your settings, and Team Edition organizations can opt out everyone at once ([Fathom help: Is Fathom secure?](https://help.fathom.video/en/articles/296512)). When the meeting bot records, it captures video too, so faces, shared screens and slides are stored.",
+          "Fathom stores all data in the United States, encrypted in transit and at rest ([Fathom Trust Center](https://trust.fathom.video/)). Its help center says its AI providers (Anthropic, OpenAI and Google) aren't permitted to train on your data, while Fathom uses de-identified customer data to improve its own models; you can opt out in your settings, and Team Edition organizations can opt out everyone at once ([Fathom help: Is Fathom secure?](https://help.fathom.video/en/articles/296512)). When Fathom records video, with the bot or in its bot-free video mode, faces, shared screens and slides are stored.",
           "NeuVault keeps your recordings, transcripts and notes on your device, so your files aren't kept on our servers, and everything opens without internet. Transcription and other AI features need a connection. When you use AI, the content you choose is sent to our AI provider to be processed; NeuVault doesn't store it, and it's never used to train AI models. Our provider may keep processing logs for up to 30 days for safety monitoring, then deletes them ([NeuVault privacy policy](/privacy-policy)). The copy in your vault stays.",
           "Your backup is one encrypted file, saved where you choose: Google Drive, iCloud, OneDrive, Dropbox, a USB drive or your own device. Only your Recovery Key opens it, and it restores on any of your devices.",
           "Whichever app you use, recording laws differ by country and state; tell people when you're recording and get consent where required. For how NeuVault records without anything joining the call, on each platform, see [meeting notes without a bot](/meeting-notes-without-a-bot).",
@@ -2439,7 +2417,7 @@ export const comparisonPages: ComparisonPage[] = [
         lede: "Fathom is stronger for video calls and sales workflows; NeuVault is stronger at what happens to the meeting afterwards.",
         paragraphs: [
           "Fathom joins Zoom, Google Meet and Microsoft Teams calls as a notetaker bot by default and records video, audio and transcript, or captures bot-free from the Mac app ([Fathom help: supported devices](https://help.fathom.video/en/articles/296576)). After the call, you get a summary, and on paid plans AI action items, follow-up email drafts, custom templates and Ask Fathom across all your calls ([Fathom pricing](https://www.fathom.ai/pricing)). Clips and playlists make it easy to share key moments, and CRM sync pushes notes into Salesforce or HubSpot.",
-          "NeuVault records a meeting or voice note on your device, whether online or in person, or takes one you upload, and returns an overview, key points, action items and the full transcript, with speakers labeled. Transcription works in many languages, so you can record in the language you speak. On Windows, and on Mac with macOS 14.2 or later, it hears both your microphone and the call's audio; otherwise it records your microphone and tells you so. On phones it records the room. The transcript scrolls along as the audio plays, and you can write your own notes alongside it. Then the meeting joins your vault: connected to related files and links, placed on a Vault Map, checked for dates that become reminders, and open to Nova, which answers questions from your own vault.",
+          "NeuVault records a meeting or voice note on your device, whether online or in person, or takes one you upload, and returns an overview, key points, action items and the full transcript. Record it as a Meeting and each speaker is labeled. Transcription works in many languages, so you can record in the language you speak. On Windows, and on Mac with macOS 14.2 or later, it hears both your microphone and the call's audio; otherwise it records your microphone and tells you so. On phones it records the room. The transcript scrolls along as the audio plays, and you can write your own notes alongside it. Then the meeting joins your vault: connected to related files and links, placed on a Vault Map, checked for dates that become reminders, and open to Nova, which answers questions from your own vault.",
         ],
       },
     ],
@@ -2463,7 +2441,7 @@ export const comparisonPages: ComparisonPage[] = [
         },
         {
           label: "Enterprise",
-          them: "Custom pricing: SSO, custom data retention",
+          them: "$35 per user a month, billed annually, through sales; SSO, custom data retention",
           us: "Not offered",
         },
         {
@@ -2507,7 +2485,7 @@ export const comparisonPages: ComparisonPage[] = [
       {
         question: "Can NeuVault record in-person meetings?",
         answer:
-          "Yes. Record on your phone or computer, or upload a recording, and get an overview, key points, action items and a full transcript with speakers labeled.",
+          "Yes. Record on your phone or computer, or upload a recording, and get an overview, key points, action items and a full transcript. Recordings saved as a Meeting get speaker labels.",
       },
       {
         question: "Does NeuVault record video like Fathom?",
@@ -2527,11 +2505,13 @@ export const comparisonPages: ComparisonPage[] = [
       { label: "Fathom pricing", url: "https://www.fathom.ai/pricing" },
       { label: "Fathom help: Is Fathom secure?", url: "https://help.fathom.video/en/articles/296512" },
       { label: "Fathom help: supported devices and bot-free recording", url: "https://help.fathom.video/en/articles/296576" },
+      { label: "Fathom help: bot-free capture modes", url: "https://help.fathom.video/en/articles/11577345" },
+      { label: "Fathom Trust Center", url: "https://trust.fathom.video/" },
       { label: "Superhuman acquires Fathom", url: "https://blog.superhuman.com/superhuman-acquires-fathom/" },
       { label: "NeuVault pricing", url: "/pricing" },
       { label: "NeuVault privacy policy", url: "/privacy-policy" },
     ],
-    factsCheckedOn: "2026-10-27",
+    factsCheckedOn: "2026-11-30",
   },
 ];
 
@@ -2558,7 +2538,7 @@ export const howItFitsTogether = {
     },
     {
       title: "The dates inside become reminders",
-      body: "A lease renewal, a payment deadline or an exam found inside a document, scan, note or recording becomes a reminder a month before, two weeks before and on the day. Add your own reminder to anything, or a weekly, monthly or yearly one to a whole group.",
+      body: "A lease renewal, a payment deadline or an exam found inside a document, scan, note or recording becomes a reminder two days before, the day before and on the day. Add your own reminder to anything, or a weekly, monthly or yearly one to a whole group.",
     },
     {
       title: "The project lives on one map",

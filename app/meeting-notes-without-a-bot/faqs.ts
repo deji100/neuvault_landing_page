@@ -20,7 +20,7 @@ export const botFreeFaqs: SeoFaq[] = [
   {
     question: "Is the recording kept?",
     answer:
-      "Yes. The audio stays with the note on your device. A single recording can run for about 2 to 3 hours.",
+      "Yes. The audio stays with the note on your device. A single recording can run for up to two hours.",
   },
   {
     question: "Where do my recordings and transcripts live?",

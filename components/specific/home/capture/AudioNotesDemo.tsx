@@ -1,5 +1,5 @@
 "use client";
-import { memo, useCallback, useEffect, useMemo, useRef, useState, type ReactNode } from "react";
+import { memo, useCallback, useEffect, useMemo, useRef, useState, type PointerEvent as ReactPointerEvent, type ReactNode } from "react";
 import { ArrowDown, Check, ChevronDown, ChevronUp, Files, GripVertical, Info, Mic, Pause, Play, Sparkles, Volume2, VolumeX } from "lucide-react";
 import source from "./audioTranscript.json";
 import NoteEditorToolbar from "./NoteEditorToolbar";
@@ -18,7 +18,7 @@ const SpeakerPassage = memo(function SpeakerPassage({ block, activeWord, seek }:
     const sentences = useMemo(() => Array.from(sentenceSegmenter.segment(block.text)), [block.text]);
     const wordOffset = activeWord >= 0 ? block.words.slice(0, activeWord).reduce((offset, word) => offset + word.text.length, 0) : -1;
     return <blockquote data-audio-passage={block.id} className={activeWord >= 0 ? "transcript-speaker-active" : undefined}>
-        <header><h3>{block.speaker}</h3>{block.start !== null && <button type="button" onClick={() => seek(block.start!)} aria-label={"Play from " + stamp(block.start)}>{stamp(block.start)}</button>}</header>
+        <header><nv-h data-h="3">{block.speaker}</nv-h>{block.start !== null && <button type="button" onClick={() => seek(block.start!)} aria-label={"Play from " + stamp(block.start)}>{stamp(block.start)}</button>}</header>
         <p>{sentences.map(({ segment, index }) => {
             const selected = wordOffset >= index && wordOffset < index + segment.length;
             return <span key={index} className={selected ? "transcript-audio-active" : undefined} data-audio-active={selected ? "true" : undefined}>{segment}</span>;
@@ -31,6 +31,35 @@ export default function AudioNotesDemo({ time, active, visible, reduced, onInter
     seekTour: (time: number, resume?: boolean, preserveAudio?: boolean) => void;
     page: "notes" | "vault"; vaultContent: ReactNode; seekVersion: number;
 }) {
+    // The audio controller can be dragged by its handle, as in the app; a double-click sends it home.
+    // Offsets are in canvas pixels, so the drag tracks the pointer at any demo scale.
+    const playerDock = useRef<HTMLDivElement>(null);
+    const playerDrag = useRef<{ x: number; y: number; scale: number; from: { x: number; y: number }; min: { x: number; y: number }; max: { x: number; y: number } } | null>(null);
+    const [playerOffset, setPlayerOffset] = useState<{ x: number; y: number } | null>(null);
+    const [draggingPlayer, setDraggingPlayer] = useState(false);
+    const startPlayerDrag = (event: ReactPointerEvent<HTMLElement>) => {
+        const canvas = playerDock.current?.closest<HTMLElement>(".nv-capture-desktop"), bar = playerDock.current?.firstElementChild;
+        if (event.button !== 0 || !canvas || !bar) return;
+        const scale = canvas.getBoundingClientRect().width / canvas.offsetWidth || 1, from = playerOffset ?? { x: 0, y: 0 };
+        // The controller stays inside the page area, beside the sidebar, so it can always be reached.
+        const frame = (playerDock.current?.offsetParent ?? canvas).getBoundingClientRect(), box = bar.getBoundingClientRect();
+        playerDrag.current = { x: event.clientX, y: event.clientY, scale, from, min: { x: from.x - (box.left - frame.left) / scale, y: from.y - (box.top - frame.top) / scale }, max: { x: from.x + (frame.right - box.right) / scale, y: from.y + (frame.bottom - box.bottom) / scale } };
+        event.currentTarget.setPointerCapture(event.pointerId);
+        event.preventDefault();
+        setDraggingPlayer(true);
+    };
+    const movePlayerDrag = (event: ReactPointerEvent<HTMLElement>) => {
+        const drag = playerDrag.current;
+        if (!drag) return;
+        const within = (value: number, low: number, high: number) => Math.max(low, Math.min(high, value));
+        setPlayerOffset({ x: within(drag.from.x + (event.clientX - drag.x) / drag.scale, drag.min.x, drag.max.x), y: within(drag.from.y + (event.clientY - drag.y) / drag.scale, drag.min.y, drag.max.y) });
+    };
+    const endPlayerDrag = (event: ReactPointerEvent<HTMLElement>) => {
+        if (!playerDrag.current) return;
+        playerDrag.current = null;
+        setDraggingPlayer(false);
+        if (event.currentTarget.hasPointerCapture(event.pointerId)) event.currentTarget.releasePointerCapture(event.pointerId);
+    };
     const audio = useRef<HTMLAudioElement>(null), editor = useRef<HTMLDivElement>(null);
     const lastSeekVersion = useRef<number | null>(null), lastScrolled = useRef(""), playPending = useRef(false);
     const [currentTime, setCurrentTime] = useState(0), [playing, setPlaying] = useState(false), [muted, setMuted] = useState(false);
@@ -137,10 +166,10 @@ export default function AudioNotesDemo({ time, active, visible, reduced, onInter
     };
     const followControl = <span className="transcript-follow-audio-wrap"><button type="button" role="switch" aria-checked={follow} className={"transcript-follow-audio" + (follow ? " is-on" : "") + (follow && playing ? " is-live" : "")} data-cursor="audio-follow" onClick={() => { if (follow && editor.current) editor.current.scrollTo({ top: editor.current.scrollTop, behavior: "instant" }); setFollow(!follow); lastScrolled.current = ""; }}><span className="transcript-follow-audio__bars" aria-hidden="true"><i/><i/><i/></span>Follow audio<span className="transcript-follow-audio__switch" aria-hidden="true"><i/></span></button></span>;
     const transcriptContent = <div className={"notes-editor-content " + styles.content}>
-                    <h1>{transcript.title}</h1><p className={styles.subtitle}>{transcript.subtitle}</p>
-                    <h2>Overview</h2>{modalOpen ? transcript.overview.map(line=><p key={line}>{line}</p>) : <ul>{transcript.overview.map(line=><li key={line}>{line}</li>)}</ul>}
-                    <h2>Key points</h2><ul>{transcript.keyPoints.map(line=><li key={line}>{line}</li>)}</ul>
-                    <h2>Transcript</h2>{transcript.blocks.map((block,index)=><SpeakerPassage key={block.id} block={block} activeWord={spoken?.block===index?spoken.word:-1} seek={seekAudio}/>)}
+                    <nv-h data-h="1">{transcript.title}</nv-h><p className={styles.subtitle}>{transcript.subtitle}</p>
+                    <nv-h data-h="2">Overview</nv-h>{modalOpen ? transcript.overview.map(line=><p key={line}>{line}</p>) : <ul>{transcript.overview.map(line=><li key={line}>{line}</li>)}</ul>}
+                    <nv-h data-h="2">Key points</nv-h><ul>{transcript.keyPoints.map(line=><li key={line}>{line}</li>)}</ul>
+                    <nv-h data-h="2">Transcript</nv-h>{transcript.blocks.map((block,index)=><SpeakerPassage key={block.id} block={block} activeWord={spoken?.block===index?spoken.word:-1} seek={seekAudio}/>)}
 
                 </div>;
     return <div className={"notes-voice-page " + styles.page} data-notes-voice-page="true" data-audio-phase={phase || "ready"}>
@@ -161,8 +190,8 @@ export default function AudioNotesDemo({ time, active, visible, reduced, onInter
             </div>
         </section></div></div> : vaultContent}
         {modalOpen && <TranscriptDocumentModal editorRef={editor} followControl={followControl} onClose={() => { takeControl(); seekTour(T.podcastsOpen, false, true); }} onEdit={() => { takeControl(); seekTour(T.summaryReady, false, true); }}>{transcriptContent}</TranscriptDocumentModal>}
-        {imported && <div className={styles.playerDock}><aside className={"nv-global-audio-bar " + styles.player + (modalOpen ? " " + styles.modalPlayer : "") + (needsSoundPermission ? " " + styles.awaitingPlay : "")} data-collapsed={expanded?undefined:"true"} role="region" aria-label="Audio player">
-            <span className="nv-global-audio-bar-handle" aria-hidden="true"><GripVertical/></span><span className={styles.playControl}>
+        {imported && <div className={styles.playerDock} ref={playerDock} style={playerOffset ? { translate: `${playerOffset.x}px ${playerOffset.y}px` } : undefined}><aside className={"nv-global-audio-bar " + styles.player + (modalOpen ? " " + styles.modalPlayer : "") + (needsSoundPermission ? " " + styles.awaitingPlay : "")} data-collapsed={expanded?undefined:"true"} data-dragging={draggingPlayer ? "true" : undefined} role="region" aria-label="Audio player">
+            <span className="nv-global-audio-bar-handle" title="Drag to move. Double-click to put it back." onPointerDown={startPlayerDrag} onPointerMove={movePlayerDrag} onPointerUp={endPlayerDrag} onPointerCancel={endPlayerDrag} onDoubleClick={() => setPlayerOffset(null)}><GripVertical aria-hidden="true"/></span><span className={styles.playControl}>
                 {needsSoundPermission && <span className={styles.playPrompt} id="capture-play-hint" role="status"><strong>{muted ? "Playing muted" : "Click Play to hear the recording"}</strong><span>{muted ? "Tap Sound on to hear the recording." : "Follow along with the highlighted transcript."}</span><ArrowDown className={styles.playArrow} aria-hidden="true"/></span>}
                 <button type="button" className="nv-global-audio-bar-toggle" onClick={needsSoundPermission && !muted ? playWithSound : togglePlayback} disabled={!ready} data-cursor="audio-play" aria-label={playing?"Pause recording":"Play recording"} aria-describedby={needsSoundPermission && !muted ? "capture-play-hint" : undefined}>{playing?<Pause/>:<Play/>}</button>
             </span>

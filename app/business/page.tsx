@@ -5,7 +5,7 @@ import { buildMetadata } from "@/lib/seo";
 import styles from "./BusinessPage.module.css";
 
 export const metadata: Metadata = buildMetadata({
-  title: "Business — Private Document Intelligence for Teams",
+  title: "Private Document Intelligence for Teams",
   description: "Run NeuVault on storage your organization controls, with private deployment and connected document workflows for your team. Talk to us about NeuVault Business.",
   path: "/business",
 });

@@ -12,6 +12,7 @@ import GoogleAnalytics from "@/components/general/GoogleAnalytics";
 import JsonLd from "@/components/seo/JsonLd";
 import { guidePages } from "@/lib/guides";
 import { comparisonPages } from "@/lib/comparisons";
+import { blogPosts } from "@/lib/blog";
 
 import {
   DEFAULT_DESCRIPTION,
@@ -29,6 +30,7 @@ const publicAnalyticsPaths = [
   ...guidePages.map((page) => `/guides/${page.slug}`),
   ...comparisonPages.map((page) => `/compare/${page.slug}`),
   ...solutionPages.map((page) => `/${page.slug}`),
+  ...blogPosts.map((post) => `/blog/${post.slug}`),
 ];
 
 const inter = localFont({

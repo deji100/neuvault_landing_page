@@ -8,11 +8,12 @@ import RemindersDemo from "./RemindersDemo";
 import Closing from "./Closing";
 import Features from "./Features";
 import HomeHero from "./HomeHero";
-import SourceToAction from "./SourceToAction";
+import UseCases from "./UseCases";
 import GettingStarted from "./GettingStarted";
 import Problem from "./Problem";
 import Signoff from "./Signoff";
 import VideoCarousel from "./VideoCarousel";
+import { visibleYouTubeVideos } from "@/lib/youtube-videos";
 import styles from "./LandingPage.module.css";
 
 export default function LandingPage() {
@@ -20,11 +21,11 @@ export default function LandingPage() {
     <div className={styles.page}>
       <HomeHero />
       <CaptureDemo />
+      <RemindersDemo />
       <PlannerDemo />
       <VaultMapDemo />
-      <RemindersDemo />
       <AiApps />
-      <SourceToAction />
+      <UseCases />
 
       <section id="problem" className={styles.problemSection}>
         <div className={styles.wrap}>
@@ -42,11 +43,11 @@ export default function LandingPage() {
         </div>
       </section>
 
-      <section id="videos" className={styles.videos}>
+      {visibleYouTubeVideos.length > 0 && <section id="videos" className={styles.videos}>
         <div className={styles.wrap}>
           <VideoCarousel />
         </div>
-      </section>
+      </section>}
 
       <div className={styles.wrap}>
         <GettingStarted />

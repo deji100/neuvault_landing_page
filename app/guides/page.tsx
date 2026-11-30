@@ -12,7 +12,7 @@ import { guideIcon, guideReadingMinutes } from "@/components/specific/guides/gui
 import styles from "@/components/specific/guides/Guides.module.css";
 
 export const metadata: Metadata = buildMetadata({
-  title: "NeuVault Guides: Local-First Notes, Documents & Planner",
+  title: "Guides: Organize Documents and Track Expiry Dates",
   description:
     "Learn to capture and organize information, plan tasks from notes and documents, and work offline with NeuVault's local-first vault and Planner.",
   path: "/guides",

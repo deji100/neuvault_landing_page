@@ -5,7 +5,7 @@ import { buildMetadata } from "@/lib/seo";
 export const metadata: Metadata = buildMetadata({
   title: "How to use Save to NeuVault",
   description:
-    "Save the page you're reading or any link to NeuVault in one click: the toolbar button, the keyboard shortcut, right-click, Safari's Share menu, and what happens once it arrives.",
+    "Save the page you're reading or any link to NeuVault in one click, from the toolbar button, a keyboard shortcut, right-click or Safari's Share menu.",
   path: "/how-to-use-extension",
 });
 

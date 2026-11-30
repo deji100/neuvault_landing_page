@@ -14,7 +14,7 @@ import {
 import styles from "./PricingPage.module.css";
 
 export const metadata: Metadata = buildMetadata({
-  title: "Pricing and Plans",
+  title: "Pricing: Free to Start, Plans From $4.99 a Month",
   description:
     "Start free with 500 credits. Paid plans from $4.99 a month add 2,000 to 8,000 AI credits monthly, and storage never uses credits. Compare every NeuVault plan.",
   path: "/pricing",

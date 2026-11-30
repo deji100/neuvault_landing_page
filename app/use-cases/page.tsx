@@ -1,34 +1,53 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { ArrowRight, ChevronRight } from "lucide-react";
-import { workflows } from "@/lib/workflows";
-import { buildBreadcrumbJsonLd, buildMetadata } from "@/lib/seo";
+
 import JsonLd from "@/components/seo/JsonLd";
-import landing from "@/components/specific/home/LandingPage.module.css";
-import styles from "./UseCases.module.css";
+import { useCaseIcons } from "@/components/specific/use-cases/icons";
+import styles from "@/components/specific/solutions/Solution.module.css";
+import { buildBreadcrumbJsonLd, buildMetadata } from "@/lib/seo";
+import { workflows } from "@/lib/workflows";
 
 export const metadata: Metadata = buildMetadata({
-  title: "NeuVault Use Cases: Study, Research, Work & Everyday Planning",
-  description: "Explore eight ways to connect notes, files and saved material with actionable plans in NeuVault, from study and research to creative projects and personal life.",
+  title: "Use Cases: Expiry Dates, Paperwork and Meetings",
+  description: "See what people use NeuVault for: tracking passport and renewal dates, going paperless, business records, meeting notes, coursework and asking AI about files.",
   path: "/use-cases",
 });
 
 export default function UseCasesPage() {
   return (
-    <main className={`${landing.page} ${styles.page}`}>
+    <main className={styles.page}>
       <JsonLd data={buildBreadcrumbJsonLd([{ name: "Home", path: "/" }, { name: "Use cases", path: "/use-cases" }])} />
+      <div className={styles.glow} aria-hidden="true" />
       <div className={styles.wrap}>
-        <nav className={styles.crumbs} aria-label="Breadcrumb"><Link href="/">Home</Link><ChevronRight size={14} aria-hidden="true" /><span aria-current="page">Use cases</span></nav>
+        <nav className={styles.crumbs} aria-label="Breadcrumb">
+          <Link href="/">Home</Link>
+          <ChevronRight size={14} aria-hidden="true" />
+          <span aria-current="page">Use cases</span>
+        </nav>
         <header className={styles.hero}>
-          <p className={styles.eyebrow}>Many goals. One connected workspace.</p>
-          <h1>What do you want to accomplish?</h1>
-          <p>Pick a goal. See how notes, AI organization, Vault Map, Reminders and Planner can help.</p>
+          <p className={styles.eyebrow}>What people use it for</p>
+          <h1>The things you can&apos;t afford to lose track of.</h1>
+          <p className={styles.lede}>Pick what you need to keep on top of, and see what you save and what you get back.</p>
         </header>
-        <ul className={styles.grid}>
-          {workflows.map((workflow) => <li key={workflow.id}><Link href={`/use-cases/${workflow.id}`} className={styles.card}>
-            <p className={styles.eyebrow}>{workflow.audience}</p><h2>{workflow.label}</h2><p>{workflow.description}</p><span>Explore the workflow <ArrowRight size={16} aria-hidden="true" /></span>
-          </Link></li>)}
-        </ul>
+        <section className={styles.section} aria-label="Use cases">
+          <ul className={styles.grid2}>
+            {workflows.map((workflow) => {
+              const Icon = useCaseIcons[workflow.icon];
+              return (
+                <li key={workflow.id}>
+                  <Link href={`/use-cases/${workflow.id}`} className={`${styles.card} ${styles.linkCard}`}>
+                    <span className={styles.number} aria-hidden="true"><Icon size={18} /></span>
+                    <p className={styles.label}>{workflow.audience}</p>
+                    <h2>{workflow.linkLabel}</h2>
+                    <p>{workflow.description}</p>
+                    <span className={styles.more}>See how it works <ArrowRight size={14} aria-hidden="true" /></span>
+                  </Link>
+                </li>
+              );
+            })}
+          </ul>
+        </section>
       </div>
     </main>
   );

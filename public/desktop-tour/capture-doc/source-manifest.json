@@ -1,0 +1,16 @@
+{
+  "version": "a9e409a92c9a0ee9",
+  "jsxUnchanged": true,
+  "controllers": {},
+  "sources": {
+    "src/components/intake/DesktopSmartDocHandler.tsx": "87865c02cf48818f2553db53fddcbaad394b30fe9e660ee20a5d279ac4d39254",
+    "src/components/intake/DesktopResurfaceSection.tsx": "2c31c4bf802c5dd399f1c220bde3c57cf351d12a09d9a454902467614095d6c6",
+    "src/components/intake/GlobalIntakePreview.tsx": "5b34908fcd83a7602b99b85990a7f59788276578c1393bf424793c1e4c28aaa9",
+    "src/components/intake/DesktopSectionShell.tsx": "d23af5a3a3395063520ac4de33157ec96a706721d8352836d496068687b986d3",
+    "src/lib/documentThumbnails.ts": "6a357f7b0937eb6eb37c974e1921cc2ae25cda7466af8f513457bce2b1b5a06e",
+    "src/components/attention/ReminderCountdown.tsx": "f5636fb8d20acca0356f1af179d6b21b6db87a0fc0a6376dff1f0c3287427da0",
+    "src/components/attention/FlipCountdown.tsx": "9ffb53d4e46b8dc465157699668bb86cb3123e789c9fa250d14dfd2c9c2f0eb4",
+    "src/styles.css": "cdac1a3daff80646d06fb08d2d0a91aa538148fae1269c6971c316de3635a098",
+    "src/document-preview.css": "33823fc8da44884df2058676930d8ffe83c82191c2c2882fcce7216419cdad05"
+  }
+}

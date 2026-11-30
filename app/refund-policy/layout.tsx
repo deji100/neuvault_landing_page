@@ -3,7 +3,7 @@ import type { Metadata } from "next";
 import { buildMetadata } from "@/lib/seo";
 
 export const metadata: Metadata = buildMetadata({
-  title: "Refund Policy",
+  title: "Refund Policy and How to Request a Refund",
   description:
     "How refunds work for NeuVault plans and extra credits, whether you bought in the App Store, on Google Play, or on our website through Paddle.",
   path: "/refund-policy",

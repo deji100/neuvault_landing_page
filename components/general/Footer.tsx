@@ -1,37 +1,69 @@
-"use client";
-
 import Link from "next/link";
-import { usePathname } from "next/navigation";
 
 import AppLogo from "./AppLogo";
+import { AnalyticsPreferencesButton, FooterGate } from "./FooterClient";
+import DownloadLink from "@/components/specific/compare/DownloadLink";
+import { YOUTUBE_CHANNEL_URL } from "@/lib/seo";
+import { companyLinks, legalLinks, siteLinkGroups, type SiteLinkGroup } from "@/lib/siteLinks";
+import { SHOW_VIDEOS } from "@/lib/youtube-videos";
 
-/** One slim footer on every page; downloads live in the home page's #download section. */
-export default function Footer() {
-  const pathname = usePathname();
+import styles from "./Footer.module.css";
+
+/**
+ * The site footer. The root layout renders it once, so every page gets it; it needs no props.
+ * Pass `groups` only to show a different set of link columns (lib/siteLinks.ts holds the default).
+ */
+export default function Footer({ groups = siteLinkGroups }: { groups?: SiteLinkGroup[] }) {
   const year = new Date().getFullYear();
 
-  if (pathname === "/banner") return null;
-
   return (
-    <footer className="home-site-footer border-t border-[#e4e2da] bg-[#fbfaf7] px-5 py-9 font-[family-name:var(--font-instrument)] text-sm text-[#8b9096] sm:px-6">
-      <div className="mx-auto flex max-w-[1120px] flex-wrap items-center gap-5">
-        <Link href="/" className="flex items-center gap-2.5 font-[family-name:var(--font-bricolage)] font-bold text-[#12161b]">
-          <AppLogo size={28} />
-          NeuVault
-        </Link>
-        <span>© {year} NeuVault</span>
-        <div className="ml-auto flex flex-wrap gap-5">
-          <Link href="/pricing" className="hover:text-[#12161b]">Pricing</Link>
-          <Link href="/use-cases" className="hover:text-[#12161b]">Use cases</Link>
-          <Link href="/compare" className="hover:text-[#12161b]">Compare</Link>
-          <Link href="/guides" className="hover:text-[#12161b]">Help</Link>
-          <Link href="/feedback" className="hover:text-[#12161b]">Feedback</Link>
-          <Link href="/privacy-policy" className="hover:text-[#12161b]">Privacy</Link>
-          <Link href="/terms-and-conditions" className="hover:text-[#12161b]">Terms</Link>
-          <Link href="/refund-policy" className="hover:text-[#12161b]">Refunds</Link>
-          <button type="button" className="hover:text-[#12161b]" onClick={() => window.dispatchEvent(new Event("neuvault:analytics-preferences"))}>Analytics preferences</button>
+    <FooterGate>
+      <footer className={styles.footer}>
+        <div className={styles.wrap}>
+          <div className={styles.top}>
+            <div className={styles.brand}>
+              <Link href="/" className={styles.logo}>
+                <AppLogo size={30} />
+                NeuVault
+              </Link>
+              <p>Your notes, files and recordings, organized for you. Local-first on Mac, Windows, iPhone and Android.</p>
+              <DownloadLink className={styles.download} location="footer">
+                Download free
+              </DownloadLink>
+              <ul className={styles.company}>
+                {companyLinks.map((link) => (
+                  <li key={link.href}><Link href={link.href}>{link.label}</Link></li>
+                ))}
+              </ul>
+            </div>
+
+            <nav className={styles.columns} aria-label="Site">
+              {groups.map((group) => (
+                <div key={group.title}>
+                  <p className={styles.colTitle}>{group.title}</p>
+                  <ul>
+                    {group.links.map((link) => (
+                      <li key={link.href}><Link href={link.href}>{link.label}</Link></li>
+                    ))}
+                  </ul>
+                </div>
+              ))}
+            </nav>
+          </div>
+
+          <div className={styles.bottom}>
+            <span>© {year} NeuVault</span>
+            <ul>
+              {legalLinks.map((link) => (
+                <li key={link.href}><Link href={link.href}>{link.label}</Link></li>
+              ))}
+              {/* Shown with the video section, once the new videos are up. */}
+              {SHOW_VIDEOS && <li><a href={YOUTUBE_CHANNEL_URL} target="_blank" rel="noopener noreferrer">YouTube</a></li>}
+              <li><AnalyticsPreferencesButton /></li>
+            </ul>
+          </div>
         </div>
-      </div>
-    </footer>
+      </footer>
+    </FooterGate>
   );
 }

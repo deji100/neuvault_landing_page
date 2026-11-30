@@ -7,7 +7,8 @@ import { comparisonPages, comparisonPath } from "@/lib/comparisons";
 import styles from "@/components/specific/compare/Compare.module.css";
 
 export const metadata: Metadata = buildMetadata({
-  title: "Compare NeuVault: Local-First Notes, Files & Planner",
+  title: "Compare NeuVault With Notion, Evernote and Obsidian",
+  absoluteTitle: true,
   description:
     "Compare NeuVault with other apps for notes and information. Explore its local-first vault, connected Planner, transcription, and document workflows.",
   path: "/compare",

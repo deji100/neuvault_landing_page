@@ -123,7 +123,7 @@ export default function SaveFromBrowserPage() {
         </Bullets>
         <p>
           <Keyboard size={15} aria-hidden="true" style={{ display: "inline", verticalAlign: "-2px" }} /> To change the
-          shortcut, open <code>chrome://extensions/shortcuts</code> (or <code>edge://extensions/shortcuts</code>).
+          shortcut, open <code>chrome://extensions/shortcuts</code> (or <code>edge://extensions/shortcuts</code>). In Firefox, open Add-ons and themes, then the gear menu, then Manage Extension Shortcuts.
         </p>
       </Section>
 

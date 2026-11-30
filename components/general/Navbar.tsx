@@ -13,6 +13,7 @@ const siteLinks = [
   { label: "Pricing", href: "/pricing" },
   { label: "Compare", href: "/compare" },
   { label: "Help", href: "/guides" },
+  { label: "Blog", href: "/blog" },
   { label: "B2B", href: "/business" },
   { label: "Feedback", href: "/feedback" },
   { label: "Contact", href: "/contact" },

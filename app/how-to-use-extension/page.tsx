@@ -109,7 +109,7 @@ export default function HowToUseExtensionPage() {
           </li>
           <li>
             <Keyboard size={14} aria-hidden="true" style={{ display: "inline", verticalAlign: "-2px" }} /> Change the
-            shortcut at <code>chrome://extensions/shortcuts</code> (or <code>edge://extensions/shortcuts</code>).
+            shortcut at <code>chrome://extensions/shortcuts</code> (or <code>edge://extensions/shortcuts</code>). In Firefox, open Add-ons and themes, then the gear menu, then Manage Extension Shortcuts.
           </li>
           <li>
             The first time you save, your browser asks whether to open NeuVault. Tick <strong>Always allow</strong>{" "}

@@ -275,7 +275,7 @@ export default async function GuidePage({ params }: GuidePageProps) {
                             <RelatedIcon size={18} strokeWidth={2} aria-hidden="true" />
                           </span>
                           <span className={styles.cardLabel}>{item.primaryKeyword}</span>
-                          <h2>{item.title}</h2>
+                          <h3>{item.title}</h3>
                           <span className={styles.cardFoot}>
                             <span />
                             <span>

@@ -128,30 +128,30 @@
   outline: none;
 }
 
-.nv-capture-desktop .audio-native-scope .notes-editor-content h1,
-.nv-capture-desktop .audio-native-scope .notes-editor-content h2,
-.nv-capture-desktop .audio-native-scope .notes-editor-content h3 {
+.nv-capture-desktop .audio-native-scope .notes-editor-content :is(h1,:where([data-h="1"])),
+.nv-capture-desktop .audio-native-scope .notes-editor-content :is(h2,:where([data-h="2"])),
+.nv-capture-desktop .audio-native-scope .notes-editor-content :is(h3,:where([data-h="3"])) {
   margin: 0 0 0.42rem;
   color: var(--nv-brand-blue);
   font-weight: 600;
   letter-spacing: -0.04em;
 }
 
-.nv-capture-desktop .audio-native-scope .notes-editor-content h1:not(:first-child),
-.nv-capture-desktop .audio-native-scope .notes-editor-content h2:not(:first-child),
-.nv-capture-desktop .audio-native-scope .notes-editor-content h3:not(:first-child) {
+.nv-capture-desktop .audio-native-scope .notes-editor-content :is(h1,:where([data-h="1"])):not(:first-child),
+.nv-capture-desktop .audio-native-scope .notes-editor-content :is(h2,:where([data-h="2"])):not(:first-child),
+.nv-capture-desktop .audio-native-scope .notes-editor-content :is(h3,:where([data-h="3"])):not(:first-child) {
   margin-top: 0.9rem;
 }
 
-.nv-capture-desktop .audio-native-scope .notes-editor-content h1 {
+.nv-capture-desktop .audio-native-scope .notes-editor-content :is(h1,:where([data-h="1"])) {
   font-size: 1.8rem;
 }
 
-.nv-capture-desktop .audio-native-scope .notes-editor-content h2 {
+.nv-capture-desktop .audio-native-scope .notes-editor-content :is(h2,:where([data-h="2"])) {
   font-size: 1.35rem;
 }
 
-.nv-capture-desktop .audio-native-scope .notes-editor-content h3 {
+.nv-capture-desktop .audio-native-scope .notes-editor-content :is(h3,:where([data-h="3"])) {
   font-size: 1.08rem;
 }
 
@@ -576,9 +576,9 @@
   background: rgba(28, 28, 30, 0.58) !important;
 }
 
-.nv-capture-desktop .audio-native-scope .notes-editor-content h1,
-.nv-capture-desktop .audio-native-scope .notes-editor-content h2,
-.nv-capture-desktop .audio-native-scope .notes-editor-content h3,
+.nv-capture-desktop .audio-native-scope .notes-editor-content :is(h1,:where([data-h="1"])),
+.nv-capture-desktop .audio-native-scope .notes-editor-content :is(h2,:where([data-h="2"])),
+.nv-capture-desktop .audio-native-scope .notes-editor-content :is(h3,:where([data-h="3"])),
 .nv-capture-desktop .audio-native-scope .notes-editor-content strong {
   color: #f8fbff !important;
 }
@@ -640,9 +640,9 @@
   color: #1d1d1f !important;
 }
 
-.nv-capture-desktop .audio-native-scope .desktop-notes-page .notes-editor-content h1,
-.nv-capture-desktop .audio-native-scope .desktop-notes-page .notes-editor-content h2,
-.nv-capture-desktop .audio-native-scope .desktop-notes-page .notes-editor-content h3,
+.nv-capture-desktop .audio-native-scope .desktop-notes-page .notes-editor-content :is(h1,:where([data-h="1"])),
+.nv-capture-desktop .audio-native-scope .desktop-notes-page .notes-editor-content :is(h2,:where([data-h="2"])),
+.nv-capture-desktop .audio-native-scope .desktop-notes-page .notes-editor-content :is(h3,:where([data-h="3"])),
 .nv-capture-desktop .audio-native-scope .desktop-notes-page .notes-editor-content strong {
   color: #1d1d1f !important;
 }
@@ -690,9 +690,9 @@
   color: #f5f5f7 !important;
 }
 
-.nv-capture-desktop .audio-native-scope .desktop-notes-page .notes-editor-content h1,
-.nv-capture-desktop .audio-native-scope .desktop-notes-page .notes-editor-content h2,
-.nv-capture-desktop .audio-native-scope .desktop-notes-page .notes-editor-content h3,
+.nv-capture-desktop .audio-native-scope .desktop-notes-page .notes-editor-content :is(h1,:where([data-h="1"])),
+.nv-capture-desktop .audio-native-scope .desktop-notes-page .notes-editor-content :is(h2,:where([data-h="2"])),
+.nv-capture-desktop .audio-native-scope .desktop-notes-page .notes-editor-content :is(h3,:where([data-h="3"])),
 .nv-capture-desktop .audio-native-scope .desktop-notes-page .notes-editor-content strong {
   color: #F5F5F7 !important;
 }
@@ -750,9 +750,9 @@
   line-height: 1.72 !important;
 }
 
-.nv-capture-desktop .audio-native-scope .desktop-notes-page .notes-editor-content h1,
-.nv-capture-desktop .audio-native-scope .desktop-notes-page .notes-editor-content h2,
-.nv-capture-desktop .audio-native-scope .desktop-notes-page .notes-editor-content h3 {
+.nv-capture-desktop .audio-native-scope .desktop-notes-page .notes-editor-content :is(h1,:where([data-h="1"])),
+.nv-capture-desktop .audio-native-scope .desktop-notes-page .notes-editor-content :is(h2,:where([data-h="2"])),
+.nv-capture-desktop .audio-native-scope .desktop-notes-page .notes-editor-content :is(h3,:where([data-h="3"])) {
   margin-bottom: 0.55rem !important;
   line-height: 1.18 !important;
 }
@@ -784,7 +784,7 @@
   padding: 0.8rem 1rem !important;
 }
 
-.nv-capture-desktop .audio-native-scope .desktop-notes-page .notes-editor-content blockquote h3 {
+.nv-capture-desktop .audio-native-scope .desktop-notes-page .notes-editor-content blockquote :is(h3,:where([data-h="3"])) {
   margin: 0 0 0.45rem !important;
   font-size: 0.74rem !important;
   font-weight: 700 !important;
@@ -855,7 +855,7 @@
   background: #f5f5f7 !important;
 }
 
-.nv-capture-desktop .audio-native-scope .desktop-notes-page .notes-editor-content blockquote h3 {
+.nv-capture-desktop .audio-native-scope .desktop-notes-page .notes-editor-content blockquote :is(h3,:where([data-h="3"])) {
   color: #6e6e73 !important;
 }
 
@@ -954,9 +954,9 @@
   font-weight: 500 !important;
 }
 
-.nv-capture-desktop .audio-native-scope .desktop-notes-page .notes-editor-content h1,
-.nv-capture-desktop .audio-native-scope .desktop-notes-page .notes-editor-content h2,
-.nv-capture-desktop .audio-native-scope .desktop-notes-page .notes-editor-content h3,
+.nv-capture-desktop .audio-native-scope .desktop-notes-page .notes-editor-content :is(h1,:where([data-h="1"])),
+.nv-capture-desktop .audio-native-scope .desktop-notes-page .notes-editor-content :is(h2,:where([data-h="2"])),
+.nv-capture-desktop .audio-native-scope .desktop-notes-page .notes-editor-content :is(h3,:where([data-h="3"])),
 .nv-capture-desktop .audio-native-scope .desktop-notes-page .notes-editor-content strong {
   color: #1d1d1f !important;
   font-weight: 700 !important;
@@ -974,9 +974,9 @@
   color: #1d1d1f !important;
 }
 
-.nv-capture-desktop .audio-native-scope .desktop-notes-page .notes-editor-content h1,
-.nv-capture-desktop .audio-native-scope .desktop-notes-page .notes-editor-content h2,
-.nv-capture-desktop .audio-native-scope .desktop-notes-page .notes-editor-content h3,
+.nv-capture-desktop .audio-native-scope .desktop-notes-page .notes-editor-content :is(h1,:where([data-h="1"])),
+.nv-capture-desktop .audio-native-scope .desktop-notes-page .notes-editor-content :is(h2,:where([data-h="2"])),
+.nv-capture-desktop .audio-native-scope .desktop-notes-page .notes-editor-content :is(h3,:where([data-h="3"])),
 .nv-capture-desktop .audio-native-scope .desktop-notes-page .notes-editor-content strong {
   color: #1d1d1f !important;
 }
@@ -1095,13 +1095,13 @@
 
 .nv-capture-desktop .audio-native-scope .desktop-notes-page
   :is(
-    h1,
-    h2,
-    h3,
-    .notes-page-header h1,
-    .notes-editor-content h1,
-    .notes-editor-content h2,
-    .notes-editor-content h3,
+    :is(h1,:where([data-h="1"])),
+    :is(h2,:where([data-h="2"])),
+    :is(h3,:where([data-h="3"])),
+    .notes-page-header :is(h1,:where([data-h="1"])),
+    .notes-editor-content :is(h1,:where([data-h="1"])),
+    .notes-editor-content :is(h2,:where([data-h="2"])),
+    .notes-editor-content :is(h3,:where([data-h="3"])),
     .notes-editor-content strong,
     .notes-title-field input
   ) {
@@ -1168,7 +1168,7 @@
   font-weight: 500 !important;
 }
 
-.nv-capture-desktop .audio-native-scope .desktop-notes-page .notes-editor-content :is(h1, h2, h3, th) {
+.nv-capture-desktop .audio-native-scope .desktop-notes-page .notes-editor-content :is(:is(h1,:where([data-h="1"])), :is(h2,:where([data-h="2"])), :is(h3,:where([data-h="3"])), th) {
   font-weight: 500 !important;
 }
 
@@ -1183,7 +1183,7 @@
   background-color: transparent !important;
 }
 
-.nv-capture-desktop .audio-native-scope .desktop-linked-page .linked-document-map-view .note-inline-viewer .notes-editor-content :is(h1, h2, h3, h4, h5, h6, p, li, span, div, strong, b, em, i, td, th):not([style*="color"]), .nv-capture-desktop .audio-native-scope .desktop-linked-page .linked-document-map-view .markdown-inline-viewer .notes-editor-content :is(h1, h2, h3, h4, h5, h6, p, li, span, div, strong, b, em, i, td, th):not([style*="color"]) {
+.nv-capture-desktop .audio-native-scope .desktop-linked-page .linked-document-map-view .note-inline-viewer .notes-editor-content :is(:is(h1,:where([data-h="1"])), :is(h2,:where([data-h="2"])), :is(h3,:where([data-h="3"])), :is(h4,:where([data-h="4"])), :is(h5,:where([data-h="5"])), :is(h6,:where([data-h="6"])), p, li, span, div, strong, b, em, i, td, th):not([style*="color"]), .nv-capture-desktop .audio-native-scope .desktop-linked-page .linked-document-map-view .markdown-inline-viewer .notes-editor-content :is(:is(h1,:where([data-h="1"])), :is(h2,:where([data-h="2"])), :is(h3,:where([data-h="3"])), :is(h4,:where([data-h="4"])), :is(h5,:where([data-h="5"])), :is(h6,:where([data-h="6"])), p, li, span, div, strong, b, em, i, td, th):not([style*="color"]) {
   color: #000000 !important;
   -webkit-text-fill-color: #000000 !important;
 }
@@ -1378,7 +1378,7 @@
 }
 
 .nv-capture-desktop .audio-native-scope .desktop-linked-page .linked-document-map-view .linked-map-split-note-editor .notes-editor-content,
-.nv-capture-desktop .audio-native-scope .desktop-linked-page .linked-document-map-view .linked-map-split-note-editor .notes-editor-content :is(p, li, span, div, blockquote, td, th, h1, h2, h3, h4, h5, h6, strong, b, em, i),
+.nv-capture-desktop .audio-native-scope .desktop-linked-page .linked-document-map-view .linked-map-split-note-editor .notes-editor-content :is(p, li, span, div, blockquote, td, th, :is(h1,:where([data-h="1"])), :is(h2,:where([data-h="2"])), :is(h3,:where([data-h="3"])), :is(h4,:where([data-h="4"])), :is(h5,:where([data-h="5"])), :is(h6,:where([data-h="6"])), strong, b, em, i),
 .nv-capture-desktop .audio-native-scope .desktop-linked-page .linked-document-map-view .linked-map-split-note-editor .notes-editor-content :is(ul, ol) li::marker {
   color: #000000 !important;
   -webkit-text-fill-color: #000000 !important;
@@ -1458,7 +1458,7 @@
 
 .nv-capture-desktop .audio-native-scope .desktop-linked-page .linked-document-map-view :is(.linked-map-split-pane, .document-view-modal)
   :is(.note-inline-viewer .notes-editor-content, .markdown-inline-viewer .notes-editor-content)
-  :is(h1, h2, h3, h4, h5, h6, h1 *, h2 *, h3 *, h4 *, h5 *, h6 *) {
+  :is(:is(h1,:where([data-h="1"])), :is(h2,:where([data-h="2"])), :is(h3,:where([data-h="3"])), :is(h4,:where([data-h="4"])), :is(h5,:where([data-h="5"])), :is(h6,:where([data-h="6"])), :is(h1,:where([data-h="1"])) *, :is(h2,:where([data-h="2"])) *, :is(h3,:where([data-h="3"])) *, :is(h4,:where([data-h="4"])) *, :is(h5,:where([data-h="5"])) *, :is(h6,:where([data-h="6"])) *) {
   color: #000000 !important;
   -webkit-text-fill-color: #000000 !important;
   font-weight: 800 !important;
@@ -1476,7 +1476,7 @@
 
 .nv-capture-desktop .audio-native-scope .desktop-linked-page .linked-document-map-view
   :is(.linked-map-note-rich, .linked-map-note-inline-editor, .linked-map-note-content, .note-inline-viewer .notes-editor-content, .markdown-inline-viewer .notes-editor-content)
-  :is(h1, h2, h3, h4, h5, h6, p, li, td, th, blockquote, strong, b, em, i):not([style*="color"]), .nv-capture-desktop .audio-native-scope .desktop-linked-page .linked-document-map-view
+  :is(:is(h1,:where([data-h="1"])), :is(h2,:where([data-h="2"])), :is(h3,:where([data-h="3"])), :is(h4,:where([data-h="4"])), :is(h5,:where([data-h="5"])), :is(h6,:where([data-h="6"])), p, li, td, th, blockquote, strong, b, em, i):not([style*="color"]), .nv-capture-desktop .audio-native-scope .desktop-linked-page .linked-document-map-view
   :is(.linked-map-note-rich, .linked-map-note-inline-editor, .linked-map-note-content, .note-inline-viewer .notes-editor-content, .markdown-inline-viewer .notes-editor-content)
   :is(ul, ol) li::marker {
   color: #000000 !important;
@@ -1503,7 +1503,7 @@
   padding: 0 0.85rem !important;
 }
 
-.nv-capture-desktop .audio-native-scope .document-view-modal :is(.note-inline-viewer, .markdown-inline-viewer) .notes-editor-content, .nv-capture-desktop .audio-native-scope .document-view-modal :is(.note-inline-viewer, .markdown-inline-viewer) .notes-editor-content *, .nv-capture-desktop .audio-native-scope .document-view-modal :is(.note-inline-viewer, .markdown-inline-viewer) .notes-editor-content :is(h1, h2, h3, h4, h5, h6, p, li, td, th, blockquote, strong, b, em, i), .nv-capture-desktop .audio-native-scope .document-view-modal :is(.note-inline-viewer, .markdown-inline-viewer) .notes-editor-content :is(ul, ol) li::marker, .nv-capture-desktop .audio-native-scope .document-view-modal :is(.note-inline-viewer, .markdown-inline-viewer) .notes-editor-content blockquote *, .nv-capture-desktop .audio-native-scope .document-view-modal :is(.note-inline-viewer, .markdown-inline-viewer) .notes-editor-content, .nv-capture-desktop .audio-native-scope .document-view-modal :is(.note-inline-viewer, .markdown-inline-viewer) .notes-editor-content *, .nv-capture-desktop .audio-native-scope .document-view-modal :is(.note-inline-viewer, .markdown-inline-viewer) .notes-editor-content :is(ul, ol) li::marker {
+.nv-capture-desktop .audio-native-scope .document-view-modal :is(.note-inline-viewer, .markdown-inline-viewer) .notes-editor-content, .nv-capture-desktop .audio-native-scope .document-view-modal :is(.note-inline-viewer, .markdown-inline-viewer) .notes-editor-content *, .nv-capture-desktop .audio-native-scope .document-view-modal :is(.note-inline-viewer, .markdown-inline-viewer) .notes-editor-content :is(:is(h1,:where([data-h="1"])), :is(h2,:where([data-h="2"])), :is(h3,:where([data-h="3"])), :is(h4,:where([data-h="4"])), :is(h5,:where([data-h="5"])), :is(h6,:where([data-h="6"])), p, li, td, th, blockquote, strong, b, em, i), .nv-capture-desktop .audio-native-scope .document-view-modal :is(.note-inline-viewer, .markdown-inline-viewer) .notes-editor-content :is(ul, ol) li::marker, .nv-capture-desktop .audio-native-scope .document-view-modal :is(.note-inline-viewer, .markdown-inline-viewer) .notes-editor-content blockquote *, .nv-capture-desktop .audio-native-scope .document-view-modal :is(.note-inline-viewer, .markdown-inline-viewer) .notes-editor-content, .nv-capture-desktop .audio-native-scope .document-view-modal :is(.note-inline-viewer, .markdown-inline-viewer) .notes-editor-content *, .nv-capture-desktop .audio-native-scope .document-view-modal :is(.note-inline-viewer, .markdown-inline-viewer) .notes-editor-content :is(ul, ol) li::marker {
   color: #000000 !important;
   -webkit-text-fill-color: #000000 !important;
 }
@@ -1545,7 +1545,7 @@
     .markdown-inline-viewer .notes-editor-content,
     .map-ai-note-preview-body
   )
-  :is(h1, h2, h3, h4, h5, h6, p, li, span, div, blockquote, strong, b, em, i, td, th):not([style*="color"]):not(a *),
+  :is(:is(h1,:where([data-h="1"])), :is(h2,:where([data-h="2"])), :is(h3,:where([data-h="3"])), :is(h4,:where([data-h="4"])), :is(h5,:where([data-h="5"])), :is(h6,:where([data-h="6"])), p, li, span, div, blockquote, strong, b, em, i, td, th):not([style*="color"]):not(a *),
     .nv-capture-desktop .audio-native-scope .desktop-linked-page .linked-document-map-view
   :is(
     .linked-map-note-rich,
@@ -1846,8 +1846,8 @@
 }
 
 .nv-capture-desktop .audio-native-scope .desktop-fullscreen-preview-map-pane .markdown-inline-viewer .notes-editor-content
-  :is(h1, h2, h3, h4, h5, h6, p, li, span, div, strong, b, em, i, td, th, blockquote):not([style*="color"]), .nv-capture-desktop .audio-native-scope .desktop-fullscreen-preview-map-pane .markdown-inline-viewer .notes-editor-content
-  :is(h1, h2, h3, h4, h5, h6, p, li, span, div, strong, b, em, i, td, th, blockquote):not([style*="color"]), .nv-capture-desktop .audio-native-scope .desktop-fullscreen-preview-map-pane .markdown-inline-viewer .notes-editor-content :is(ul, ol) li::marker {
+  :is(:is(h1,:where([data-h="1"])), :is(h2,:where([data-h="2"])), :is(h3,:where([data-h="3"])), :is(h4,:where([data-h="4"])), :is(h5,:where([data-h="5"])), :is(h6,:where([data-h="6"])), p, li, span, div, strong, b, em, i, td, th, blockquote):not([style*="color"]), .nv-capture-desktop .audio-native-scope .desktop-fullscreen-preview-map-pane .markdown-inline-viewer .notes-editor-content
+  :is(:is(h1,:where([data-h="1"])), :is(h2,:where([data-h="2"])), :is(h3,:where([data-h="3"])), :is(h4,:where([data-h="4"])), :is(h5,:where([data-h="5"])), :is(h6,:where([data-h="6"])), p, li, span, div, strong, b, em, i, td, th, blockquote):not([style*="color"]), .nv-capture-desktop .audio-native-scope .desktop-fullscreen-preview-map-pane .markdown-inline-viewer .notes-editor-content :is(ul, ol) li::marker {
   color: #000000 !important;
   -webkit-text-fill-color: #000000 !important;
   opacity: 1 !important;
@@ -2108,7 +2108,7 @@
 }
 
 .nv-capture-desktop .audio-native-scope :is(.document-view-modal,.linked-map-split-pane) .linked-map-html-note-preview .notes-editor-content
-  :is(h1,h2,h3,h4,h5,h6,p,li,td,th,blockquote,strong,b,em,i,a,span,div) {
+  :is(:is(h1,:where([data-h="1"])),:is(h2,:where([data-h="2"])),:is(h3,:where([data-h="3"])),:is(h4,:where([data-h="4"])),:is(h5,:where([data-h="5"])),:is(h6,:where([data-h="6"])),p,li,td,th,blockquote,strong,b,em,i,a,span,div) {
   color:var(--linked-note-text) !important;
   -webkit-text-fill-color:var(--linked-note-text) !important;
   opacity:1 !important;
@@ -2639,7 +2639,7 @@
   color-scheme: dark !important;
 }
 
-.nv-capture-desktop .audio-native-scope .desktop-linked-page.linked-map-workspace .linked-document-map-view .map-ai-note-preview-body.notes-editor-content :is(h1, h2, h3, h4, h5, h6, p, li, blockquote, strong, b, em, i), .nv-capture-desktop .audio-native-scope .desktop-linked-page.linked-map-workspace .linked-document-map-view .map-ai-note-preview-body.notes-editor-content :is(ul, ol) li::marker, .nv-capture-desktop .audio-native-scope body .desktop-linked-page.linked-map-workspace .linked-document-map-view .map-ai-note-preview-body.notes-editor-content :is(h1, h2, h3, h4, h5, h6, p, li, blockquote, strong, b, em, i), .nv-capture-desktop .audio-native-scope body .desktop-linked-page.linked-map-workspace .linked-document-map-view .map-ai-note-preview-body.notes-editor-content :is(ul, ol) li::marker {
+.nv-capture-desktop .audio-native-scope .desktop-linked-page.linked-map-workspace .linked-document-map-view .map-ai-note-preview-body.notes-editor-content :is(:is(h1,:where([data-h="1"])), :is(h2,:where([data-h="2"])), :is(h3,:where([data-h="3"])), :is(h4,:where([data-h="4"])), :is(h5,:where([data-h="5"])), :is(h6,:where([data-h="6"])), p, li, blockquote, strong, b, em, i), .nv-capture-desktop .audio-native-scope .desktop-linked-page.linked-map-workspace .linked-document-map-view .map-ai-note-preview-body.notes-editor-content :is(ul, ol) li::marker, .nv-capture-desktop .audio-native-scope body .desktop-linked-page.linked-map-workspace .linked-document-map-view .map-ai-note-preview-body.notes-editor-content :is(:is(h1,:where([data-h="1"])), :is(h2,:where([data-h="2"])), :is(h3,:where([data-h="3"])), :is(h4,:where([data-h="4"])), :is(h5,:where([data-h="5"])), :is(h6,:where([data-h="6"])), p, li, blockquote, strong, b, em, i), .nv-capture-desktop .audio-native-scope body .desktop-linked-page.linked-map-workspace .linked-document-map-view .map-ai-note-preview-body.notes-editor-content :is(ul, ol) li::marker {
   color: var(--map-chat-text) !important;
   -webkit-text-fill-color: var(--map-chat-text) !important;
   opacity: 1 !important;
@@ -3123,28 +3123,28 @@
   line-height: inherit !important;
 }
 
-.nv-capture-desktop .audio-native-scope .notes-editor-content :is(h4, h5, h6) {
+.nv-capture-desktop .audio-native-scope .notes-editor-content :is(:is(h4,:where([data-h="4"])), :is(h5,:where([data-h="5"])), :is(h6,:where([data-h="6"]))) {
   margin: 0 0 0.42rem;
   color: var(--nv-brand-blue);
   font-weight: 600;
   letter-spacing: -0.02em;
 }
 
-.nv-capture-desktop .audio-native-scope .notes-editor-content :is(h4, h5, h6):not(:first-child) {
+.nv-capture-desktop .audio-native-scope .notes-editor-content :is(:is(h4,:where([data-h="4"])), :is(h5,:where([data-h="5"])), :is(h6,:where([data-h="6"]))):not(:first-child) {
   margin-top: 0.9rem;
 }
 
-.nv-capture-desktop .audio-native-scope .notes-editor-content h4 { font-size: 1.05rem; }
+.nv-capture-desktop .audio-native-scope .notes-editor-content :is(h4,:where([data-h="4"])) { font-size: 1.05rem; }
 
-.nv-capture-desktop .audio-native-scope .notes-editor-content h5 { font-size: 0.95rem; }
+.nv-capture-desktop .audio-native-scope .notes-editor-content :is(h5,:where([data-h="5"])) { font-size: 0.95rem; }
 
-.nv-capture-desktop .audio-native-scope .notes-editor-content h6 { font-size: 0.85rem; }
+.nv-capture-desktop .audio-native-scope .notes-editor-content :is(h6,:where([data-h="6"])) { font-size: 0.85rem; }
 
-.nv-capture-desktop .audio-native-scope .notes-editor-content :is(h4, h5, h6) {
+.nv-capture-desktop .audio-native-scope .notes-editor-content :is(:is(h4,:where([data-h="4"])), :is(h5,:where([data-h="5"])), :is(h6,:where([data-h="6"]))) {
   color: #f8fbff !important;
 }
 
-.nv-capture-desktop .audio-native-scope .desktop-notes-page .notes-editor-content :is(h4, h5, h6), .nv-capture-desktop .audio-native-scope .desktop-notes-page .notes-editor-content :is(h4, h5, h6) {
+.nv-capture-desktop .audio-native-scope .desktop-notes-page .notes-editor-content :is(:is(h4,:where([data-h="4"])), :is(h5,:where([data-h="5"])), :is(h6,:where([data-h="6"]))), .nv-capture-desktop .audio-native-scope .desktop-notes-page .notes-editor-content :is(:is(h4,:where([data-h="4"])), :is(h5,:where([data-h="5"])), :is(h6,:where([data-h="6"]))) {
   color: #1d1d1f !important;
   -webkit-text-fill-color: #1d1d1f !important;
 }
@@ -3372,7 +3372,7 @@
 }
 
 .nv-capture-desktop .audio-native-scope .notes-voice-heading p,
-.nv-capture-desktop .audio-native-scope .notes-voice-heading h1,
+.nv-capture-desktop .audio-native-scope .notes-voice-heading :is(h1,:where([data-h="1"])),
 .nv-capture-desktop .audio-native-scope .notes-voice-toolbar-heading p,
 .nv-capture-desktop .audio-native-scope .notes-voice-voice-panel p,
 .nv-capture-desktop .audio-native-scope .notes-voice-linked-card span {
@@ -3390,7 +3390,7 @@
   text-transform: uppercase;
 }
 
-.nv-capture-desktop .audio-native-scope .notes-voice-heading h1 {
+.nv-capture-desktop .audio-native-scope .notes-voice-heading :is(h1,:where([data-h="1"])) {
   margin: 0;
   color: var(--nv-text) !important;
   font-size: 32px;
@@ -4017,12 +4017,12 @@
 }
 
 .nv-capture-desktop .audio-native-scope .notes-voice-modal-heading p,
-.nv-capture-desktop .audio-native-scope .notes-voice-modal-heading h2,
+.nv-capture-desktop .audio-native-scope .notes-voice-modal-heading :is(h2,:where([data-h="2"])),
 .nv-capture-desktop .audio-native-scope .notes-voice-modal-status p {
   margin: 0;
 }
 
-.nv-capture-desktop .audio-native-scope .notes-voice-modal-heading h2 {
+.nv-capture-desktop .audio-native-scope .notes-voice-modal-heading :is(h2,:where([data-h="2"])) {
   margin-top: 4px;
   color: var(--nv-text) !important;
   font-size: 20px;
@@ -4717,7 +4717,7 @@
 
 .nv-capture-desktop .audio-native-scope .nv-transcribe-failure__icon svg { width: 18px; height: 18px; }
 
-.nv-capture-desktop .audio-native-scope .nv-transcribe-failure__copy h3 { margin: 4px 0 4px; font-size: 15px; font-weight: 700; }
+.nv-capture-desktop .audio-native-scope .nv-transcribe-failure__copy :is(h3,:where([data-h="3"])) { margin: 4px 0 4px; font-size: 15px; font-weight: 700; }
 
 .nv-capture-desktop .audio-native-scope .nv-transcribe-failure__copy p { margin: 0; font-size: 14px; line-height: 1.5; opacity: 0.85; }
 

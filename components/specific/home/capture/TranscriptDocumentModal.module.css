@@ -11,10 +11,10 @@
 :global(.nv-capture-desktop) :global(.native-transcript-modal.native-transcript-modal) .modal .scroll{min-height:0!important;flex:1!important;overflow:auto!important;padding:22px!important;overscroll-behavior:contain;scrollbar-color:#636366 #2c2c2e}
 :global(.nv-capture-desktop) :global(.native-transcript-modal.native-transcript-modal) .modal .paper{background:white!important;color:#111!important;padding:28px!important;min-height:100%;overflow:visible!important;width:100%!important;border:0!important;border-radius:0!important;line-height:1.7}
 :global(.nv-capture-desktop) :global(.native-transcript-modal.native-transcript-modal) .paper>div{padding:0 0 90px!important;font-size:inherit!important;color:#111!important}
-:global(.nv-capture-desktop) :global(.native-transcript-modal.native-transcript-modal) .paper :is(h1,h2,h3,p,li,blockquote,header,header button){color:#111!important}
-:global(.nv-capture-desktop) :global(.native-transcript-modal.native-transcript-modal) .paper h1{display:none}
-:global(.nv-capture-desktop) :global(.native-transcript-modal.native-transcript-modal) .paper h1+p{display:none}
-:global(.nv-capture-desktop) :global(.native-transcript-modal.native-transcript-modal) .paper h2:first-of-type{margin-top:0!important}
+:global(.nv-capture-desktop) :global(.native-transcript-modal.native-transcript-modal) .paper :is(:is(h1,:where([data-h="1"])),:is(h2,:where([data-h="2"])),:is(h3,:where([data-h="3"])),p,li,blockquote,header,header button){color:#111!important}
+:global(.nv-capture-desktop) :global(.native-transcript-modal.native-transcript-modal) .paper :is(h1,:where([data-h="1"])){display:none}
+:global(.nv-capture-desktop) :global(.native-transcript-modal.native-transcript-modal) .paper :is(h1,:where([data-h="1"]))+p{display:none}
+:global(.nv-capture-desktop) :global(.native-transcript-modal.native-transcript-modal) .paper :is(h2,:where([data-h="2"])):first-of-type{margin-top:0!important}
 :global(.nv-capture-desktop) :global(.native-transcript-modal.native-transcript-modal) .paper :global(.transcript-audio-active){background:transparent!important;color:#111!important;box-shadow:none!important}
 :global(.nv-capture-desktop) :global(.native-transcript-modal.native-transcript-modal) .paper :global(.transcript-speaker-active){background:rgba(245,158,11,.08)!important;border-color:#f59e0b!important}
 :global(.nv-capture-desktop) :global(.native-transcript-modal.native-transcript-modal) .actions>*{height:39px!important;display:inline-flex;align-items:center;justify-content:center;gap:8px;flex-shrink:0;background:#2c2c2e!important;border:1px solid #48484a!important;color:#d1d1d6!important;border-radius:10px!important;padding:0 12px!important;font-size:13px!important}

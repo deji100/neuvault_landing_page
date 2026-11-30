@@ -3,6 +3,7 @@ import type { MetadataRoute } from "next";
 import { guidePages } from "@/lib/guides";
 import { comparisonPages } from "@/lib/comparisons";
 import { workflows } from "@/lib/workflows";
+import { blogPosts } from "@/lib/blog";
 import { SITE_URL, solutionPages } from "@/lib/seo";
 
 const staticRoutes = [
@@ -20,6 +21,11 @@ const staticRoutes = [
     path: "/guides",
     changeFrequency: "weekly" as const,
     priority: 0.85,
+  },
+  {
+    path: "/blog",
+    changeFrequency: "weekly" as const,
+    priority: 0.8,
   },
   {
     path: "/pricing",
@@ -121,5 +127,13 @@ export default function sitemap(): MetadataRoute.Sitemap {
     priority: 0.8,
   }));
 
-  return [...staticEntries, ...solutionEntries, ...guideEntries, ...comparisonEntries, ...workflowEntries];
+  // A post's own date is real, so it is the one place lastModified is stated.
+  const blogEntries: MetadataRoute.Sitemap = blogPosts.map((post) => ({
+    url: `${SITE_URL}/blog/${post.slug}`,
+    lastModified: post.dateModified ?? post.datePublished,
+    changeFrequency: "monthly" as const,
+    priority: 0.7,
+  }));
+
+  return [...staticEntries, ...solutionEntries, ...guideEntries, ...comparisonEntries, ...workflowEntries, ...blogEntries];
 }

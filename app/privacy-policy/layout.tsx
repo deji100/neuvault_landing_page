@@ -3,9 +3,9 @@ import type { Metadata } from "next";
 import { buildMetadata } from "@/lib/seo";
 
 export const metadata: Metadata = buildMetadata({
-  title: "Privacy Policy",
+  title: "Privacy Policy: How NeuVault Handles Your Data",
   description:
-    "How NeuVault handles your data: your vault stays on your device, files sent for processing are deleted automatically, and backups are sealed with a key only you hold.",
+    "How NeuVault handles your data: your vault stays on your device, files sent for processing are deleted automatically, and only you hold the backup key.",
   path: "/privacy-policy",
 });
 

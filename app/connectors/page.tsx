@@ -45,7 +45,7 @@ export default function ConnectorsPage() {
         { icon: MessageSquare, label: "Search, read and save from your AI app" },
         { icon: Laptop, label: "Your vault stays on your computer" },
         { icon: KeyRound, label: "You choose what each app may do" },
-        { icon: Shield, label: "Protected items are never shared" },
+        { icon: Shield, label: "Protected items stay closed to AI apps" },
       ]}
       toc={toc}
       footnote="NeuVault — Your data. Your device. Your control."
@@ -97,20 +97,14 @@ export default function ConnectorsPage() {
         </Bullets>
       </Section>
 
-      <Section id="computer" title="3. Claude Desktop on your computer" icon={Laptop}>
+      <Section id="computer" title="3. Claude Desktop" icon={Laptop}>
         <Bullets>
           <li>
-            In NeuVault, open <strong>Connectors</strong>, choose the <strong>This computer</strong> tab and turn on{" "}
-            <strong>Allow AI apps on this computer</strong>.
+            Claude Desktop uses the same steps as Claude on the web, in the next section: turn on{" "}
+            <strong>Allow ChatGPT and Claude</strong> in NeuVault, then add your NeuVault address as a custom
+            connector in Claude.
           </li>
-          <li>
-            Click <strong>Set up</strong> next to Claude Desktop, then quit and reopen Claude. NeuVault then appears
-            in Claude.
-          </li>
-          <li>
-            Other apps that support local MCP servers can connect too: <strong>More ways to connect</strong> shows the
-            settings to copy.
-          </li>
+          <li>Once it is added to your Claude account, it works in Claude Desktop and on claude.ai.</li>
         </Bullets>
       </Section>
 
@@ -118,7 +112,7 @@ export default function ConnectorsPage() {
         <Bullets>
           <li>
             In NeuVault, open <strong>Connectors</strong>, choose the <strong>Web</strong> tab and turn on{" "}
-            <strong>Allow AI apps on the web</strong>.
+            <strong>Allow ChatGPT and Claude</strong>.
           </li>
           <li>
             In Claude, open <strong>Settings › Customize › Connectors</strong>, click <strong>+ Add</strong> and add a
@@ -138,7 +132,7 @@ export default function ConnectorsPage() {
       <Section id="chatgpt" title="5. ChatGPT" icon={Globe}>
         <Bullets>
           <li>
-            In NeuVault, turn on <strong>Allow AI apps on the web</strong> in the Web tab of Connectors.
+            In NeuVault, turn on <strong>Allow ChatGPT and Claude</strong> in the Web tab of Connectors.
           </li>
           <li>
             In ChatGPT, open <strong>Plugins</strong>, click <strong>Add</strong> and add a custom MCP server named
@@ -185,11 +179,11 @@ export default function ConnectorsPage() {
             what&apos;s inside items, and <strong>save</strong> into it.
           </li>
           <li>
-            NeuVault&apos;s Connectors page has the same switches for apps on your computer and on the web, a list of
-            connected web apps with <strong>Disconnect</strong>, and <strong>Recent activity</strong>, which shows what
+            NeuVault&apos;s Connectors page has switches for search, read, save and giving files to AI apps, a list
+            of connected apps with <strong>Disconnect</strong>, and <strong>Recent activity</strong>, which shows what
             apps did (never what they read).
           </li>
-          <li>Items you mark as protected are never shared with any AI app.</li>
+          <li>AI apps can never open what&apos;s inside an item you mark as protected. They can still see its title, summary and tags.</li>
         </Bullets>
       </Section>
 
@@ -213,7 +207,7 @@ export default function ConnectorsPage() {
 
       <Section id="privacy" title="10. Privacy" icon={Shield}>
         <Bullets>
-          <li>Your vault stays on your computer. Apps on your computer talk to NeuVault directly.</li>
+          <li>Your vault stays on your computer.</li>
           <li>
             Apps on the web reach NeuVault on your computer through our secure connection. Requests and answers pass
             through it; we do not store what an app searches for, reads or saves.
@@ -242,8 +236,8 @@ export default function ConnectorsPage() {
             <strong>Sign-in fails:</strong> use the same email as the NeuVault app on your computer.
           </li>
           <li>
-            <strong>Claude Desktop doesn&apos;t show NeuVault:</strong> quit Claude completely and reopen it, or click{" "}
-            <strong>Refresh connection</strong> in NeuVault&apos;s Connectors page.
+            <strong>Claude Desktop doesn&apos;t show NeuVault:</strong> quit Claude completely and reopen it, and check
+            that NeuVault is listed under Connectors in Claude&apos;s settings.
           </li>
         </Bullets>
         <Callout>

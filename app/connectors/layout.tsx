@@ -5,7 +5,7 @@ import { buildMetadata } from "@/lib/seo";
 export const metadata: Metadata = buildMetadata({
   title: "Use NeuVault with Claude and ChatGPT",
   description:
-    "Connect Claude and ChatGPT to your NeuVault vault: search, read and save your files, notes and links from your AI app. Set up on your computer or on the web, choose what each app may do, and disconnect anytime.",
+    "Connect Claude and ChatGPT to NeuVault to search, read and save your files, notes and links from your AI app. You choose what each app may do.",
   path: "/connectors",
 });
 

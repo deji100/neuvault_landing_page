@@ -22,13 +22,15 @@ export const EDGE_EXTENSION_URL =
   "https://microsoftedge.microsoft.com/addons/detail/save-to-neuvault/mcdgcpgoimdailnaphemiopdanciicfp";
 export const FIREFOX_EXTENSION_URL = "https://addons.mozilla.org/en-US/firefox/addon/save-to-neuvault/";
 
+export const YOUTUBE_CHANNEL_URL = "https://www.youtube.com/@neuvaultapp";
+
 export const WINDOWS_MICROSOFT_STORE_URL =
   "https://apps.microsoft.com/detail/9PNM0GXZPT8T";
 
 export const DEFAULT_TITLE = "NeuVault — Local-First AI Notes, Files & Links";
 
 export const DEFAULT_DESCRIPTION =
-  "Organize notes, files and recordings with AI. Connect context in Vault Map, review document dates, set reminders and plan work in a local-first workspace.";
+  "Organize notes, files and recordings with AI. NeuVault finds expiry and renewal dates in your documents, reminds you before they pass, and stays local-first.";
 
 export const DEFAULT_OG_IMAGE_PATH = "/opengraph-image";
 
@@ -68,7 +70,7 @@ export const solutionPages: SolutionPage[] = [
       "private document organizer",
       "AI document organizer",
     ],
-    metaTitle: "Local-First Document Organization App",
+    metaTitle: "Document Organization App for Important Files",
     metaDescription:
       "Keep files, notes, and scans in NeuVault’s local-first vault. Group items yourself or use online AI organization, then connect sources to Planner tasks.",
     title: "Organize important documents, scans, notes, and voice records in one private vault",
@@ -89,7 +91,7 @@ export const solutionPages: SolutionPage[] = [
       {
         title: "Organize documents automatically",
         description:
-          "NeuVault can summarize, tag, classify, and structure documents during intake so your vault does not become another messy folder.",
+          "When you organize a document with AI, NeuVault writes its title, summary and tags and files it in a group, so your vault does not become another messy folder. AI organizing runs online and uses credits; you can also save and group items yourself.",
       },
       {
         title: "Keep document context attached",
@@ -131,12 +133,12 @@ export const solutionPages: SolutionPage[] = [
       "track document expiration dates",
       "document attention app",
     ],
-    metaTitle: "Document Reminders With a Local-First Vault",
+    metaTitle: "Document Expiry Reminder App & Renewal Tracker",
     metaDescription:
-      "Keep records in a local-first vault, track document dates, and plan follow-ups with the source attached. AI date extraction and server alerts need internet.",
+      "A document expiry reminder app for passports, licenses, insurance and contracts. NeuVault’s AI finds expiry and renewal dates and reminds you before they pass.",
     title: "Get reminders before important documents expire.",
     description:
-      "Get reminders before passports, IDs, licenses, contracts, visas, renewals, and important document dates expire. Track document deadlines with NeuVault.",
+      "Save a passport, license, insurance policy or contract and NeuVault’s AI finds the expiry, renewal and due dates inside it. You get a reminder before the date, with the document attached.",
     eyebrow: "Reminders",
     intro:
       "A reminder only helps when it stays attached to the document you need to revisit. NeuVault keeps important dates and follow-ups tied to the source record or linked group, so future actions are easier to trust.",
@@ -150,31 +152,46 @@ export const solutionPages: SolutionPage[] = [
     ],
     benefits: [
       {
-        title: "Review future dates found in documents",
+        title: "Expiry and renewal dates found for you",
         description:
-          "NeuVault can surface dates like expirations, renewals, due dates, and follow-ups so important records do not stay buried.",
+          "When you organize a document with AI, NeuVault reads it and picks out the dates that need action: expiry dates, renewals, payment due dates and appointments. Finding dates needs an internet connection and uses AI credits.",
       },
       {
-        title: "Bring important records back later",
+        title: "One list of what is coming up",
         description:
-          "Use reminders and resurfacing to revisit documents at the right time instead of hoping you remember later.",
+          "The Reminders page sorts every date into Past due, Due today, Due soon and Upcoming, so you can see which document needs attention next.",
       },
       {
-        title: "Keep reminders connected to source records",
+        title: "Set your own reminders too",
         description:
-          "When a document needs attention, NeuVault points you back to the record or linked group behind it.",
+          "Pick a date and time on any document, once or repeating every week, month or year. Setting your own reminder does not use credits, and it opens the document it belongs to.",
       },
     ],
     appProof: [
-      "NeuVault includes reminders and resurfacing for important records.",
-      "Users can set document-level reminders and backup reminders.",
-      "Reminders point back to the record they came from.",
+      "Reminders arrive as notifications on your phone, and on your computer while NeuVault is running.",
+      "Add any reminder to the Planner or to your calendar.",
+      "Reminders show on your other signed-in devices and open the document they came from.",
     ],
     faqs: [
       {
-        question: "What kinds of document reminders can NeuVault help with?",
+        question: "What is a document expiry reminder app?",
         answer:
-          "NeuVault is designed for expiration dates, renewals, due dates, follow-ups, and other future dates that live inside important records.",
+          "It keeps your important documents and tells you before one expires or needs renewing. In NeuVault you save the document, the AI finds the expiry or renewal date, and a reminder brings the document back before that date.",
+      },
+      {
+        question: "Which documents can NeuVault track expiry dates for?",
+        answer:
+          "Any document with a date in it. Common ones are passports, visas, ID cards, driver's licenses, work permits, insurance policies, warranties, memberships, subscriptions, contracts and invoices.",
+      },
+      {
+        question: "Can I use NeuVault as a renewal reminder app without AI?",
+        answer:
+          "Yes. You can set a reminder on any document yourself, once or repeating every week, month or year. Only finding dates automatically uses AI credits.",
+      },
+      {
+        question: "Can ChatGPT or Claude set reminders for me?",
+        answer:
+          "Yes. When you connect NeuVault to ChatGPT or Claude, you can ask it to list your upcoming reminders, set a new one or mark one done.",
       },
       {
         question: "Do reminders link back to the source document?",
@@ -203,7 +220,7 @@ export const solutionPages: SolutionPage[] = [
       "AI document search",
       "private document search",
     ],
-    metaTitle: "Local-First Document Storage and Search",
+    metaTitle: "Document Storage and Retrieval App",
     metaDescription:
       "Store and search saved files in NeuVault’s local-first vault. Find records by title, tags, and notes, or ask Nova for help online.",
     title: "Store and retrieve documents faster.",
@@ -222,7 +239,7 @@ export const solutionPages: SolutionPage[] = [
     ],
     benefits: [
       {
-        title: "Search by meaning, not only filenames",
+        title: "Search more than filenames",
         description:
           "Titles, summaries, tags, groups, and related records make retrieval easier when you do not remember the exact file name.",
       },
@@ -265,7 +282,7 @@ export const solutionPages: SolutionPage[] = [
       "restore important documents",
       "cross-device document backup",
     ],
-    metaTitle: "Encrypted Backup for Your Local-First Vault",
+    metaTitle: "Encrypted Document Backup and Restore",
     metaDescription:
       "Protect your local-first vault with encrypted backups saved where you choose. Restore files across supported devices with your Recovery Key.",
     title: "Back up important documents securely without giving up control",
@@ -291,7 +308,7 @@ export const solutionPages: SolutionPage[] = [
       {
         title: "Choose where your backup lives",
         description:
-          "You decide whether backups live in Google Drive, iCloud, Dropbox, another cloud provider, or another location you trust.",
+          "NeuVault saves a backup file wherever you choose: a Google Drive, iCloud or Dropbox folder, or an external disk. Media is saved as a second file, so keep both.",
       },
       {
         title: "Restore across devices",
@@ -327,18 +344,18 @@ export const solutionPages: SolutionPage[] = [
       "portable notes and records",
       "document notes app",
     ],
-    metaTitle: "Export Notes From Your Local-First Vault",
+    metaTitle: "Export Notes to PDF and Word",
     metaDescription:
-      "Write and keep notes in NeuVault’s local-first workspace. Export notes as PDF, Word, or CSV to share your work and keep it portable.",
+      "Write and keep notes in NeuVault’s local-first workspace. Export notes as PDF, Word, or Markdown to share your work and keep it portable.",
     title: "Export notes, scans, and records without locking them into one app",
     description:
-      "NeuVault lets you create rich notes inside your vault and export notes to PDF, Word, or CSV so your records stay portable, shareable, and useful.",
+      "NeuVault lets you create rich notes inside your vault and export notes to PDF, Word, or Markdown so your records stay portable, shareable, and useful.",
     eyebrow: "Notes export",
     intro:
       "Sometimes the important thing is not just the document. It is the note you wrote about it. NeuVault lets you keep notes inside the same private vault and export them into useful formats when you need to share, archive, or process them elsewhere.",
     ctaTitle: "Keep notes portable without breaking their document context",
     ctaDescription:
-      "Capture notes next to your files, then export them to the format your next workflow needs, from PDF handoffs to Word editing and CSV analysis.",
+      "Capture notes next to your files, then export them to the format your next workflow needs, from PDF handoffs to Word editing and Markdown for other apps.",
     relatedSlugs: [
       "voice-note-transcription",
       "document-storage-retrieval",
@@ -353,7 +370,7 @@ export const solutionPages: SolutionPage[] = [
       {
         title: "Export notes into useful formats",
         description:
-          "NeuVault supports note export to PDF, Word, and CSV so a note can move into reporting, filing, or editing workflows.",
+          "Export a note as PDF, Word or Markdown so it can move into reporting, filing, or editing. PDF and Word are made online; Markdown is made on your device.",
       },
       {
         title: "Turn useful AI responses into notes",
@@ -370,7 +387,7 @@ export const solutionPages: SolutionPage[] = [
       {
         question: "Can NeuVault export notes to more than one format?",
         answer:
-          "Yes. NeuVault supports useful note export workflows including PDF, Word, and CSV.",
+          "Yes. You can export a note as PDF, Word or Markdown.",
       },
       {
         question: "Why keep notes inside NeuVault instead of a separate notes app?",
@@ -389,12 +406,12 @@ export const solutionPages: SolutionPage[] = [
       "voice notes for reminders",
       "voice note to structured note",
     ],
-    metaTitle: "Voice Transcription for a Local-First Notes Workspace",
+    metaTitle: "Voice Note and Meeting Transcription App",
     metaDescription:
       "Transcribe recordings online, then keep notes and audio in NeuVault’s local-first vault. Review transcripts and turn action items into Planner tasks.",
-    title: "Turn voice notes into structured, searchable records you can keep",
+    title: "Turn voice notes into structured notes you can find and keep",
     description:
-      "NeuVault records or accepts voice notes, transcribes them, and turns them into structured notes that fit into the rest of your private vault.",
+      "NeuVault records or accepts voice notes, transcribes them, and turns them into structured notes that sit with the rest of your vault. Transcription needs an internet connection and uses AI credits; recording and playback work offline.",
     eyebrow: "Voice note transcription",
     intro:
       "Voice capture is useful because it is fast. It becomes truly useful when it turns into text you can search, revisit, and connect to other records. NeuVault helps move voice notes into structured notes that stay useful later.",
@@ -418,21 +435,21 @@ export const solutionPages: SolutionPage[] = [
           "NeuVault can turn voice capture into readable note content that is easier to revisit.",
       },
       {
-        title: "Keep voice notes searchable",
+        title: "Find voice notes again",
         description:
-          "Once transcribed, voice notes become part of the same private vault as your documents, scans, and notes.",
+          "After a recording is transcribed and organized, you can find it by its title, summary and tags, in the same vault as your documents, scans, and notes.",
       },
     ],
     appProof: [
       "NeuVault supports voice note capture and transcription.",
       "Voice notes are part of the same vault workflow as documents and notes.",
-      "Transcribed voice notes can become searchable records.",
+      "Organized voice notes can be found by title, summary and tags.",
     ],
     faqs: [
       {
         question: "Does NeuVault only save raw audio?",
         answer:
-          "No. NeuVault is designed to transcribe voice notes into structured text so they become easier to read, search, and keep.",
+          "No. NeuVault transcribes voice notes online into structured text, so they are easier to read, find and keep. The recording stays with the note.",
       },
       {
         question: "Can voice notes live next to other documents?",
@@ -452,18 +469,18 @@ export const solutionPages: SolutionPage[] = [
       "store scanned documents securely",
       "scan documents into private vault",
     ],
-    metaTitle: "Scan Documents Into a Local-First Vault",
+    metaTitle: "Scan and Organize Documents in One App",
     metaDescription:
-      "Scan paperwork into NeuVault’s local-first vault. Group related records, use online AI organization, and keep reminders connected to their documents.",
+      "Scan documents with your phone and let NeuVault organize them with text recognition, summaries, tags and groups. Back up scanned documents with encryption.",
     title: "Scan and organize documents in one private vault.",
     description:
       "Scan paper documents, organize scanned files, add tags, find records quickly, and keep important documents in a private AI-powered vault with NeuVault.",
     eyebrow: "Scan organization",
     intro:
-      "Scanning is only the first step. The real problem starts when the scan lands in a camera roll, random folder, or cloud drive with no context. NeuVault helps turn scans into usable records that remain organized, searchable, and ready for retrieval later.",
+      "Scanning is only the first step. The real problem starts when the scan lands in a camera roll, random folder, or cloud drive with no context. NeuVault helps turn scans into usable records that stay organized and easy to find later.",
     ctaTitle: "Move from simple scanning to real document organization",
     ctaDescription:
-      "Capture paperwork, run OCR when needed, group scanned files with the right records, and keep everything ready for reminders, retrieval, and secure backup.",
+      "Capture paperwork, organize it with AI, group scans with the right records, and keep everything ready for reminders, retrieval, and encrypted backup.",
     relatedSlugs: [
       "document-organization",
       "document-storage-retrieval",
@@ -473,7 +490,7 @@ export const solutionPages: SolutionPage[] = [
       {
         title: "Scan and organize documents in one workflow",
         description:
-          "Scanned paperwork moves into NeuVault instead of sitting forgotten in a generic photo stream or download folder.",
+          "Scan with your phone camera, with automatic edge detection and a crop you can adjust. Several pages become one PDF, and the scan lands in NeuVault instead of your camera roll or a download folder.",
       },
       {
         title: "Use OCR and extraction to make scans useful",
@@ -500,7 +517,17 @@ export const solutionPages: SolutionPage[] = [
       {
         question: "Does NeuVault support OCR for scans?",
         answer:
-          "Yes. NeuVault can use OCR and extraction workflows to turn scanned content into useful vault data.",
+          "Yes. Text recognition (OCR) runs online when you organize a scan with AI, and it uses credits. NeuVault uses the text to write the title, summary and tags you search by.",
+      },
+      {
+        question: "Can I scan documents on my computer?",
+        answer:
+          "Scanning with the camera is in the iPhone and Android apps. On Mac and Windows you add scans you already have by dragging them in, or by choosing a folder for NeuVault to watch.",
+      },
+      {
+        question: "Can I back up scanned documents?",
+        answer:
+          "Yes. NeuVault makes an encrypted backup file that you save wherever you choose, such as a cloud drive or an external disk. You restore it with your Recovery Key.",
       },
     ],
   },
@@ -508,7 +535,7 @@ export const solutionPages: SolutionPage[] = [
     slug: "digital-personal-document-vault",
     primaryKeyword: "digital personal document vault",
     secondaryKeywords: ["important documents app", "document storage apps", "secure document storage", "document backup"],
-    metaTitle: "Local-First Digital Vault for Documents and Notes",
+    metaTitle: "Digital Document Vault for IDs and Records",
     metaDescription:
       "Keep IDs, receipts, contracts, scans, and notes in a local-first vault with search, optional online AI assistance, and encrypted backups you control.",
     title: "A private digital vault for your important documents.",
@@ -523,19 +550,19 @@ export const solutionPages: SolutionPage[] = [
       { title: "Find records with smart search", description: "Use titles, summaries, tags, dates, linked documents, and Nova when you do not remember an exact filename." },
       { title: "Back up your vault securely", description: "Create encrypted backups under your control and restore your organized vault on another supported device." },
     ],
-    appProof: ["Local-first storage for private documents.", "One searchable vault for documents, scans, notes, and voice notes.", "Encrypted backup and restore under your control."],
+    appProof: ["Local-first storage for private documents.", "One vault for documents, scans, notes, and voice notes, searchable by title, summary and tags.", "Encrypted backup and restore under your control."],
     faqs: [
       { question: "What can I keep in a personal document vault?", answer: "NeuVault supports IDs, certificates, receipts, contracts, scans, PDFs, notes, screenshots, and voice notes in the same private vault." },
-      { question: "Is the NeuVault document vault private?", answer: "NeuVault is designed around local-first storage and user-controlled encrypted backups rather than permanent cloud-drive storage." },
+      { question: "Is the NeuVault document vault private?", answer: "Your files stay on your device, and backups are encrypted files that you keep. When you choose to organize an item with AI, it is sent online for processing; our server does not keep your files." },
     ],
   },
   {
     slug: "passport-visa-expiry-reminder",
     primaryKeyword: "passport expiration reminder",
     secondaryKeywords: ["visa expiration tracker", "passport issue date and expiration date", "visa expiration date", "document expiration date"],
-    metaTitle: "Passport and ID Reminders With a Local-First Vault",
+    metaTitle: "Passport & Visa Expiry Reminder App and Tracker",
     metaDescription:
-      "Store travel records in NeuVault’s local-first vault. Track passport, visa, and ID expiration dates, then plan renewal work with the documents attached.",
+      "A passport and visa expiry reminder app. Save your passport, visa or ID, let NeuVault’s AI find the expiry date, and get a reminder before it runs out.",
     title: "Track passport, visa, and ID expiration dates.",
     description: "Save passport, visa, and ID documents, track expiration dates, and get reminders before important travel or identity documents expire.",
     eyebrow: "Travel document reminders",
@@ -548,9 +575,10 @@ export const solutionPages: SolutionPage[] = [
       { title: "Keep reminders with the document", description: "Open the source passport, visa, or ID record directly when an expiration or renewal needs attention." },
       { title: "Find travel records quickly", description: "Use summaries, tags, dates, and linked records to retrieve the right travel document under time pressure." },
     ],
-    appProof: ["Expiration, renewal, and follow-up reminders.", "Reminders connected to source records.", "Searchable scanned identity and travel documents."],
+    appProof: ["Expiration, renewal, and follow-up reminders.", "Reminders connected to source records.", "Find scanned passports, visas and IDs by title, summary or tag."],
     faqs: [
-      { question: "Can NeuVault remind me before a passport expires?", answer: "Yes. NeuVault is designed to surface expiration and renewal dates while keeping the reminder attached to the saved passport record." },
+      { question: "Can NeuVault remind me before a passport expires?", answer: "Yes. Save a photo or scan of your passport and organize it with AI. NeuVault finds the expiry date and reminds you before it, with the passport attached to the reminder." },
+      { question: "How early should I renew my passport?", answer: "Many countries ask for a passport that stays valid for some months after your trip, often six, so check the rules for where you are going and renew early. In NeuVault you can set your own reminder for the day you want to start the renewal." },
       { question: "Can I track visas and IDs too?", answer: "Yes. You can keep visas, IDs, and other time-sensitive documents in the same vault and review their important dates." },
     ],
   },
@@ -591,6 +619,12 @@ type BuildMetadataInput = {
   image?: string;
   /** Use the title as-is instead of appending the site name (for titles that already start with it). */
   absoluteTitle?: boolean;
+  /** What the share image shows, for people who cannot see it. Defaults to the title. */
+  imageAlt?: string;
+  /** Set for a dated article (a blog post): shared as an article with its dates, section and topics. */
+  article?: { publishedTime: string; modifiedTime?: string; section?: string; tags?: string[] };
+  /** Other formats of this page, such as an RSS feed: { "application/rss+xml": "/blog/feed.xml" }. */
+  feeds?: Record<string, string>;
 };
 
 export function buildMetadata({
@@ -600,6 +634,9 @@ export function buildMetadata({
   noindex = false,
   image = DEFAULT_OG_IMAGE_PATH,
   absoluteTitle = false,
+  imageAlt,
+  article,
+  feeds,
 }: BuildMetadataInput = {}): Metadata {
   const canonicalPath = path.startsWith("/") ? path : `/${path}`;
   const canonicalUrl = absoluteUrl(canonicalPath);
@@ -610,7 +647,10 @@ export function buildMetadata({
     description,
     alternates: {
       canonical: canonicalPath,
+      ...(feeds ? { types: feeds } : {}),
     },
+    // No meta keywords: search engines ignore them, and the site removed them everywhere in October.
+    ...(article ? { authors: [{ name: SITE_NAME, url: SITE_URL }] } : {}),
     robots: noindex
       ? {
           index: false,
@@ -632,7 +672,9 @@ export function buildMetadata({
           },
         },
     openGraph: {
-      type: "website",
+      ...(article
+        ? { type: "article" as const, publishedTime: article.publishedTime, modifiedTime: article.modifiedTime ?? article.publishedTime, section: article.section, tags: article.tags, authors: [SITE_URL] }
+        : { type: "website" as const }),
       url: canonicalUrl,
       siteName: SITE_NAME,
       title,
@@ -642,7 +684,7 @@ export function buildMetadata({
           url: image,
           width: 1200,
           height: 630,
-          alt: `${title} | ${SITE_NAME}`,
+          alt: imageAlt ?? `${title} | ${SITE_NAME}`,
         },
       ],
       locale: "en_US",
@@ -651,7 +693,7 @@ export function buildMetadata({
       card: "summary_large_image",
       title,
       description,
-      images: [image],
+      images: imageAlt ? [{ url: image, alt: imageAlt }] : [image],
     },
   };
 }
@@ -665,11 +707,16 @@ export function buildOrganizationJsonLd() {
     url: SITE_URL,
     logo: absoluteUrl("/logo.png"),
     email: SUPPORT_EMAIL,
+    // NeuVault's official pages elsewhere, so search engines tie them to this site.
     sameAs: [
       IOS_APP_STORE_URL,
       MACOS_APP_STORE_URL,
       ANDROID_PLAY_STORE_URL,
       WINDOWS_MICROSOFT_STORE_URL,
+      CHROME_EXTENSION_URL,
+      EDGE_EXTENSION_URL,
+      FIREFOX_EXTENSION_URL,
+      YOUTUBE_CHANNEL_URL,
     ],
     contactPoint: [
       {

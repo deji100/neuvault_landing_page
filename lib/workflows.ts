@@ -1,166 +1,240 @@
+/**
+ * Use cases: what people come to NeuVault to get done.
+ *
+ * Chosen from demand, not from features: the searches that already bring people to the
+ * site (document expiry reminders, renewal reminders, scanning and organizing paperwork),
+ * the dates surveys say people forget most (car registration, insurance, passports), and
+ * what small offices track in spreadsheets (licenses, certificates, contracts).
+ *
+ * Every line here describes what the apps do today. Dates are found by AI online and use
+ * credits; automatic notices arrive two days before, the day before and on the day; your
+ * own reminders can be any date.
+ */
+
+/** Kept for analytics events recorded by the earlier step-by-step section. */
 export const workflowStages = ["Capture", "Organize", "Connect", "Plan", "Act"] as const;
 export type WorkflowStage = (typeof workflowStages)[number];
-export type WorkflowStep = {
-  stage: WorkflowStage;
-  title: string;
-  copy: string;
-  artifact: string;
-  detail: string;
-  demo: "capture" | "vault-map-demo" | "planner-demo" | "reminders-demo";
-};
-export type WorkflowReminder = {
-  source: string;
-  dateLabel: string;
-  date: string;
-  title: string;
-  remindAt: string;
-  leadTime: string;
-};
+
+export type WorkflowIcon = "passport" | "car" | "paper" | "business" | "meeting" | "study" | "ai" | "research";
+
 export type Workflow = {
   id: string;
+  /** Short name on the chooser. */
   label: string;
+  /** Link text and card title: says what the page is about in the words people search for. */
+  linkLabel: string;
   audience: string;
-  summary: string;
+  icon: WorkflowIcon;
+  /** What search results show: the title (the site name is added after it) and the snippet. */
+  metaTitle: string;
+  metaDescription: string;
+  headline: string;
   description: string;
-  project: string;
-  featured: boolean;
-  materials: [string, string, string];
-  reminder?: WorkflowReminder;
-  steps: WorkflowStep[];
+  /** Three things you put in. */
+  saves: [string, string, string];
+  /** What happens in the middle. `heading` defaults to "NeuVault AI finds". */
+  finds: { heading?: string; label: string; value: string; source: string };
+  /** What you get back. */
+  gets: { kind: "reminder" | "task" | "search" | "answer"; title: string; note: string };
+  steps: { title: string; copy: string }[];
+  links: { href: string; label: string }[];
 };
-
-type WorkflowExample = Omit<Workflow, "steps" | "materials"> & {
-  sources: [string, string, string];
-  capture: string;
-  organize: string;
-  question: string;
-  task: string;
-  plan: string;
-  result: string;
-};
-
-function defineWorkflow(example: WorkflowExample): Workflow {
-  const { sources, capture, organize, question, task, plan, result, reminder, ...workflow } = example;
-  return {
-    ...workflow,
-    materials: sources,
-    reminder,
-    steps: [
-      { stage: "Capture", title: "Save your material.", copy: capture, artifact: sources[0], detail: `Also saved: ${sources[1]} and ${sources[2]}.`, demo: "capture" },
-      { stage: "Organize", title: "Find the key details.", copy: organize, artifact: `${workflow.project} · Organized material`, detail: reminder ? `AI-detected date in ${reminder.source}: ${reminder.dateLabel}, ${reminder.date}. Review it against the source.` : `${sources.join(" · ")} — with summaries and searchable context.`, demo: "capture" },
-      { stage: "Connect", title: "Connect your sources.", copy: `Connect your sources on a Vault Map. Ask Nova: “${question}”`, artifact: `${workflow.project} · Vault Map`, detail: `${sources[0]} → connects to → ${sources[1]} → supports → ${sources[2]}`, demo: "vault-map-demo" },
-      { stage: "Plan", title: reminder ? "Choose a reminder. Plan a task if needed." : "Schedule your next step.", copy: plan, artifact: task, detail: reminder ? `Detected date: ${reminder.date}. Reminder: ${reminder.remindAt}. Optional Planner task: ${task}.` : `Supporting items: ${sources[0]} + ${sources[1]}.`, demo: "planner-demo" },
-      { stage: "Act", title: reminder ? "Act before the deadline." : "Finish with your sources at hand.", copy: result, artifact: reminder ? reminder.title : `Completed · ${task}`, detail: reminder ? `${reminder.dateLabel}: ${reminder.date}. Return to ${reminder.source} when the reminder resurfaces it.` : `The next step is done. Your ${workflow.project.toLowerCase()} notes and supporting items remain connected.`, demo: reminder ? "reminders-demo" : "planner-demo" },
-    ],
-  };
-}
 
 export const workflows: Workflow[] = [
-  defineWorkflow({
-    id: "study-smarter", label: "Study smarter", audience: "Students & Educators", featured: true,
-    summary: "Notes, lectures, assignments, and deadlines",
-    description: "Keep lecture notes and assignment briefs together. Find due dates, set reminders and plan study time.",
-    project: "Biology assignment", sources: ["Cell biology lecture note", "Assignment brief", "Revision notes"],
-    capture: "Save your lecture notes, assignment brief and revision notes in one place.",
-    organize: "AI summarizes and sorts your material, and finds the due date in the assignment brief.",
-    question: "Which ideas in my notes help answer this assignment?",
-    task: "Draft the biology assignment outline",
-    plan: "Check the due date and set a reminder. Add a study task in Planner if you need one.",
-    result: "Get a reminder two days before submission. Open the brief and check what is left to finish.",
-    reminder: { source: "Assignment brief", dateLabel: "Assignment due", date: "27 Nov 2026", title: "Biology assignment due", remindAt: "25 Nov 2026", leadTime: "2 days before" },
-  }),
-  defineWorkflow({
-    id: "organize-research", label: "Organize research", audience: "Researchers & Academics", featured: true,
-    summary: "Papers, references, evidence, and projects",
-    description: "Compare papers, connect evidence and keep submission deadlines in view.",
-    project: "Literature review", sources: ["Research paper", "Submission guidelines", "Literature review outline"],
-    capture: "Save your paper, submission guidelines and review outline together.",
-    organize: "AI summarizes the material and finds the submission deadline in the guidelines.",
-    question: "Where do these sources agree or disagree?",
-    task: "Compare the methods in three papers",
-    plan: "Review the deadline and set a reminder. Add a task to compare the papers if needed.",
-    result: "Get a reminder a week before submission. Open the guidelines and check your review is ready.",
-    reminder: { source: "Submission guidelines", dateLabel: "Submission deadline", date: "30 Nov 2026", title: "Research submission due", remindAt: "23 Nov 2026", leadTime: "1 week before" },
-  }),
-  defineWorkflow({
-    id: "manage-work", label: "Manage work", audience: "Working Professionals", featured: true,
-    summary: "Meetings, documents, projects, and follow-ups",
-    description: "Keep contracts and meeting notes together. Track renewal dates and plan follow-ups.",
-    project: "Client renewal", sources: ["Client contract", "Client meeting note", "Renewal brief"],
-    capture: "Save the client contract, meeting note and renewal brief together.",
-    organize: "AI summarizes the records and finds the renewal date in the contract.",
-    question: "What should I check before renewing this contract?",
-    task: "Review the client renewal",
-    plan: "Check the renewal date and set a reminder. Add a contract-review task if needed.",
-    result: "Get a reminder before the contract renews. Open it and review the terms.",
-    reminder: { source: "Client contract", dateLabel: "Contract renewal", date: "15 Dec 2026", title: "Client contract renewal", remindAt: "1 Dec 2026", leadTime: "2 weeks before" },
-  }),
-  defineWorkflow({
-    id: "develop-ideas", label: "Develop ideas", audience: "Freelancers & Creators", featured: true,
-    summary: "Creative references, notes, drafts, and plans",
-    description: "Turn briefs, references and rough ideas into a plan. Keep creative deadlines in view.",
-    project: "Campaign concept", sources: ["Creative brief", "Visual references", "Concept notes"],
-    capture: "Save the creative brief, visual references and rough concept notes together.",
-    organize: "AI summarizes the brief and finds the client-review date.",
-    question: "Which ideas fit this brief?",
-    task: "Draft three campaign concepts",
-    plan: "Set a reminder before the client review. Add a task to draft your concepts if needed.",
-    result: "Get a reminder before the review. Open the brief and check your concepts against it.",
-    reminder: { source: "Creative brief", dateLabel: "Client review", date: "4 Dec 2026", title: "Campaign concept review", remindAt: "1 Dec 2026", leadTime: "3 days before" },
-  }),
-  defineWorkflow({
-    id: "organize-my-life", label: "Organize my life", audience: "Personal Life & Planning", featured: true,
-    summary: "Personal records, trips, dates, and renewals",
-    description: "Keep personal documents and bookings together. Find expiry dates and set reminders.",
-    project: "Travel readiness", sources: ["Passport copy", "Travel booking", "Trip preparation note"],
-    capture: "Save your passport copy, travel booking and trip notes together.",
-    organize: "AI organizes your travel documents and finds the passport expiry date.",
-    question: "Which documents should I check before this trip?",
-    task: "Review passport renewal",
-    plan: "Check the expiry date and choose a reminder. Add a renewal task only if you need one.",
-    result: "Get a reminder before your passport expires. Open the document and plan your renewal.",
-    reminder: { source: "Passport copy", dateLabel: "Passport expires", date: "15 Sep 2027", title: "Passport expiry approaching", remindAt: "15 Jun 2027", leadTime: "3 months before" },
-  }),
-  defineWorkflow({
-    id: "build-projects", label: "Build projects", audience: "Developers & Technical Professionals", featured: true,
-    summary: "Technical specifications, decisions, and tasks",
-    description: "Connect specs, technical decisions and release plans. Track deadlines and plan the work.",
-    project: "API integration", sources: ["Integration specification", "Architecture decision note", "Release plan"],
-    capture: "Save the integration spec, architecture note and release plan together.",
-    organize: "AI summarizes the technical material and finds the target release date.",
-    question: "Which requirements and open questions affect this integration?",
-    task: "Review integration readiness",
-    plan: "Set a reminder before release day. Add a readiness-review task with the spec attached if needed.",
-    result: "Get a reminder before release day. Open the plan and check what still needs attention.",
-    reminder: { source: "Release plan", dateLabel: "Target release", date: "11 Dec 2026", title: "API release approaching", remindAt: "4 Dec 2026", leadTime: "1 week before" },
-  }),
-  defineWorkflow({
-    id: "run-a-business", label: "Run a business", audience: "Business Owners & Teams", featured: false,
-    summary: "Customer records, procedures, proposals, and delivery",
-    description: "Keep customer notes, procedures and proposals together. Plan delivery with the details attached.",
-    project: "Customer delivery", sources: ["Customer discussion note", "Delivery procedure", "Proposal draft"],
-    capture: "Save the customer discussion, delivery procedure and proposal in your vault.",
-    organize: "AI summarizes the customer’s needs and sorts your documents so they are easier to find.",
-    question: "What have we committed to deliver?",
-    task: "Prepare the customer delivery plan",
-    plan: "Add a delivery task in Planner and attach the proposal. Confirm any changes Nova suggests.",
-    result: "Open the task, check the customer requirements and finish the delivery plan.",
-  }),
-  defineWorkflow({
-    id: "keep-learning", label: "Keep learning", audience: "Knowledge Workers & Lifelong Learners", featured: false,
-    summary: "Articles, videos, courses, and learning projects",
-    description: "Save tutorials and course notes. Connect useful ideas and make time to practice.",
-    project: "Photography practice", sources: ["Photography course note", "Saved tutorial", "Practice ideas"],
-    capture: "Save a tutorial link, course note and ideas you want to try.",
-    organize: "AI summarizes and sorts your learning material so it is easy to revisit.",
-    question: "Which techniques could I practice next?",
-    task: "Practice three composition techniques",
-    plan: "Schedule a practice session in Planner and attach your notes. Confirm any changes Nova suggests.",
-    result: "Open your notes, try the techniques and mark the session done.",
-  }),
+  {
+    id: "track-expiry-dates",
+    label: "Passports & IDs",
+    linkLabel: "Track passport, visa and ID expiry dates",
+    audience: "Travel and identity",
+    icon: "passport",
+    metaTitle: "Track Passport, Visa and ID Expiry Dates",
+    metaDescription: "Scan your passport, visa or license once. NeuVault's AI reads the expiry date and reminds you before it runs out, with the document attached.",
+    headline: "Never get caught by an expired passport.",
+    description: "Scan your passport, visa or license once. NeuVault's AI reads the expiry date and reminds you before it runs out, with the document attached.",
+    saves: ["Passport", "Visa", "Driver's license"],
+    finds: { label: "Expiry date", value: "15 Sep 2027", source: "Passport" },
+    gets: { kind: "reminder", title: "Reminder set automatically", note: "Passport expires 15 Sep 2027. Add your own earlier one for the renewal." },
+    steps: [
+      { title: "Scan it or add the file", copy: "Use the camera scanner on your phone, or add a photo or PDF you already have on any device." },
+      { title: "AI finds the expiry date", copy: "Organize the document with AI and NeuVault reads the date from the page. This runs online and uses credits." },
+      { title: "Get reminded, or set your own date", copy: "NeuVault reminds you two days before, the day before and on the day. Renewals take longer than that, so set your own earlier reminder on the document." },
+      { title: "Open the document from the reminder", copy: "The reminder opens the passport or visa it belongs to, so the number and dates are in front of you when you renew." },
+    ],
+    links: [
+      { href: "/passport-visa-expiry-reminder", label: "Passport and visa expiry reminders" },
+      { href: "/guides/track-passport-visa-and-id-expiry-dates", label: "Guide: track passport, visa and ID dates" },
+    ],
+  },
+  {
+    id: "car-and-insurance-renewals",
+    label: "Car & insurance",
+    linkLabel: "Stay ahead of car, home and insurance renewals",
+    audience: "Household",
+    icon: "car",
+    metaTitle: "Car, Home and Insurance Renewal Reminders",
+    metaDescription: "Registration, inspection, insurance and warranties all end on different dates. Save the papers and NeuVault keeps every renewal date on one list.",
+    headline: "Stay ahead of car, home and insurance renewals.",
+    description: "Registration, inspection, insurance and warranties all end on different dates. Save the papers and NeuVault keeps every renewal date on one list.",
+    saves: ["Car insurance policy", "Vehicle registration", "Appliance warranty"],
+    finds: { label: "Renewal date", value: "3 Feb 2027", source: "Car insurance policy" },
+    gets: { kind: "reminder", title: "Reminder set automatically", note: "Car insurance renews 3 Feb 2027" },
+    steps: [
+      { title: "Save each policy and certificate", copy: "Add the PDF your insurer emailed, or scan the paper copy with your phone." },
+      { title: "AI finds the renewal dates", copy: "Organize each one with AI and NeuVault picks out renewal, expiry and payment dates. This runs online and uses credits." },
+      { title: "See everything due on one list", copy: "The Reminders page sorts dates into Past due, Due today, Due soon and Upcoming." },
+      { title: "Repeat the ones that come back", copy: "Set a yearly reminder on a policy, or add the renewal to your Planner or calendar." },
+    ],
+    links: [
+      { href: "/document-expiry-reminder-app", label: "Document expiry reminder app" },
+      { href: "/guides/organize-important-documents-digitally", label: "Guide: organize important documents" },
+    ],
+  },
+  {
+    id: "go-paperless",
+    label: "Paperwork",
+    linkLabel: "Scan and organize household paperwork",
+    audience: "Home paperwork",
+    icon: "paper",
+    metaTitle: "Go Paperless: Scan and Organize Paperwork",
+    metaDescription: "Scan receipts, bills and letters with your phone. NeuVault names, summarizes and files each one, so you find it by what it is, not by its file name.",
+    headline: "Turn the paper pile into something you can find.",
+    description: "Scan receipts, bills and letters with your phone. NeuVault names, summarizes and files each one, so you find it by what it is, not by its file name.",
+    saves: ["Receipt", "Utility bill", "Tax letter"],
+    finds: { heading: "NeuVault files it", label: "Named and grouped", value: "Electricity bill, March", source: "Bills" },
+    gets: { kind: "search", title: "Found by title, summary or tag", note: "Backed up as an encrypted file you keep" },
+    steps: [
+      { title: "Scan with your phone", copy: "The scanner finds the edges, lets you adjust the crop and joins several pages into one PDF." },
+      { title: "Organize with AI, or save for later", copy: "AI reads the text and writes a title, summary and tags, then files the scan in a group. This runs online and uses credits. Saving to your Inbox is free." },
+      { title: "Find it again", copy: "Search matches the title, summary, tags and group, so “electricity March” finds the bill." },
+      { title: "Keep a backup", copy: "Export an encrypted backup file and store it wherever you choose. You restore it with your Recovery Key." },
+    ],
+    links: [
+      { href: "/scan-and-organize-documents", label: "Scan and organize documents" },
+      { href: "/guides/how-to-scan-and-organize-documents", label: "Guide: scan and organize documents" },
+    ],
+  },
+  {
+    id: "run-a-business",
+    label: "Business records",
+    linkLabel: "Keep business licenses, permits and contracts current",
+    audience: "Small business",
+    icon: "business",
+    metaTitle: "Track Business License and Contract Renewals",
+    metaDescription: "Replace the spreadsheet of expiry dates. Save each license, certificate and contract, and NeuVault shows what is due next with the document behind it.",
+    headline: "Keep licenses, permits and contracts current.",
+    description: "Replace the spreadsheet of expiry dates. Save each license, certificate and contract, and NeuVault shows what is due next with the document behind it.",
+    saves: ["Business license", "Tax certificate", "Supplier contract"],
+    finds: { label: "Renewal date", value: "30 Jun 2027", source: "Supplier contract" },
+    gets: { kind: "reminder", title: "Reminder set automatically", note: "Supplier contract renews 30 Jun 2027. Add it to your Planner as a task." },
+    steps: [
+      { title: "Bring the documents in", copy: "Drag files in, import email attachments, or choose a folder for NeuVault to watch on your computer." },
+      { title: "AI finds the dates that matter", copy: "Organize with AI and NeuVault picks out renewal, expiry and payment dates. This runs online and uses credits." },
+      { title: "Turn a date into work", copy: "Add a reminder to your Planner and it becomes a task with the document attached, on your Agenda, Week, Month or Board." },
+      { title: "Keep related records together", copy: "Put a supplier's contract, certificate and emails on one Vault Map." },
+    ],
+    links: [
+      { href: "/document-expiry-reminder-app", label: "Document expiry reminder app" },
+      { href: "/business", label: "NeuVault for organizations" },
+    ],
+  },
+  {
+    id: "meeting-notes",
+    label: "Meetings",
+    linkLabel: "Turn meetings into notes and next steps",
+    audience: "Work",
+    icon: "meeting",
+    metaTitle: "Turn Meetings Into Notes and Next Steps",
+    metaDescription: "Record on your own device, with no bot joining the call. NeuVault writes the overview, key points and action items, and you send them to your Planner.",
+    headline: "Leave every meeting with the next steps written down.",
+    description: "Record on your own device, with no bot joining the call. NeuVault writes the overview, key points and action items, and you send them to your Planner.",
+    saves: ["Client call recording", "Your own notes", "The proposal"],
+    finds: { label: "Action items", value: "3 action items", source: "Client call" },
+    gets: { kind: "task", title: "Send revised proposal", note: "In your Planner, linked to the meeting note" },
+    steps: [
+      { title: "Record on your device", copy: "Start a recording in NeuVault on your computer or phone. Nothing joins the call, and a recording can run for up to two hours." },
+      { title: "Get the notes", copy: "NeuVault transcribes it online and writes an overview, key points, action items and the full transcript. Record it as a Meeting and each speaker is labeled." },
+      { title: "Send actions to your Planner", copy: "Choose Plan action items from this note and each one becomes a task with the meeting attached." },
+      { title: "Keep the recording", copy: "The audio stays with the note on your device, and the transcript follows along as it plays." },
+    ],
+    links: [
+      { href: "/meeting-notes-without-a-bot", label: "Meeting notes without a bot" },
+      { href: "/voice-note-transcription", label: "Voice note transcription" },
+    ],
+  },
+  {
+    id: "study-smarter",
+    label: "Coursework",
+    linkLabel: "Keep coursework and assignment deadlines in view",
+    audience: "Students",
+    icon: "study",
+    metaTitle: "Study Smarter: Notes and Assignment Deadlines",
+    metaDescription: "Save lecture notes and assignment briefs together. NeuVault finds the due dates, and you plan study time with the brief attached.",
+    headline: "Keep every assignment and its deadline in view.",
+    description: "Save lecture notes and assignment briefs together. NeuVault finds the due dates, and you plan study time with the brief attached.",
+    saves: ["Lecture notes", "Assignment brief", "Recorded lecture"],
+    finds: { label: "Due date", value: "12 Mar 2027", source: "Assignment brief" },
+    gets: { kind: "reminder", title: "Reminder set automatically", note: "Biology assignment due 12 Mar 2027" },
+    steps: [
+      { title: "Save what the course gives you", copy: "Add slides, briefs and readings, and record a lecture to get a transcript and key points." },
+      { title: "AI finds the due dates", copy: "Organize a brief with AI and NeuVault reads the deadline. This runs online and uses credits." },
+      { title: "Plan the work", copy: "Add a study task to your Planner with the brief and your notes attached." },
+      { title: "Ask about your own material", copy: "Put the course on a Vault Map and ask Nova which notes help with the assignment." },
+    ],
+    links: [
+      { href: "/guides/plan-tasks-from-notes-and-documents", label: "Guide: plan tasks from notes and documents" },
+      { href: "/voice-note-transcription", label: "Voice note transcription" },
+    ],
+  },
+  {
+    id: "ask-ai-about-your-files",
+    label: "ChatGPT & Claude",
+    linkLabel: "Ask ChatGPT or Claude about your own files",
+    audience: "AI apps",
+    icon: "ai",
+    metaTitle: "Ask ChatGPT or Claude About Your Own Files",
+    metaDescription: "Connect NeuVault and your AI app can search, read and save to your vault. Your files stay on your computer; the app asks for what it needs.",
+    headline: "Ask ChatGPT or Claude about your own files.",
+    description: "Connect NeuVault and your AI app can search, read and save to your vault. Your files stay on your computer; the app asks for what it needs.",
+    saves: ["Lease agreement", "Meeting notes", "Saved articles"],
+    finds: { heading: "You ask", label: "In ChatGPT or Claude", value: "“When must I give notice on my lease?”", source: "Your vault" },
+    gets: { kind: "answer", title: "An answer from your own lease", note: "NeuVault stays open on your computer" },
+    steps: [
+      { title: "Turn it on", copy: "In NeuVault on your computer, open Connectors and turn on Allow ChatGPT and Claude." },
+      { title: "Add NeuVault to your AI app", copy: "Add your NeuVault address in ChatGPT or Claude and sign in with your email. Connecting is free on every plan." },
+      { title: "Ask, save and plan by chat", copy: "Your AI app can search and read your items, save new notes and files, set reminders and add Planner tasks." },
+      { title: "You stay in control", copy: "Choose what each app may do and disconnect any time. AI apps can never open what is inside a protected item." },
+    ],
+    links: [
+      { href: "/connectors", label: "Use NeuVault with ChatGPT and Claude" },
+      { href: "/pricing", label: "Plans and credits" },
+    ],
+  },
+  {
+    id: "organize-research",
+    label: "Research",
+    linkLabel: "Keep research papers, notes and sources connected",
+    audience: "Researchers",
+    icon: "research",
+    metaTitle: "Organize Research Papers, Notes and Sources",
+    metaDescription: "Save papers, links and notes in one place. Put them on a Vault Map, ask Nova about the whole set, and keep submission deadlines in view.",
+    headline: "Keep papers, notes and sources connected.",
+    description: "Save papers, links and notes in one place. Put them on a Vault Map, ask Nova about the whole set, and keep submission deadlines in view.",
+    saves: ["Journal paper", "Web article", "Reading notes"],
+    finds: { heading: "You connect", label: "On one Vault Map", value: "3 sources, linked", source: "Literature review" },
+    gets: { kind: "answer", title: "Ask Nova about the whole map", note: "Answers drawn from your own sources" },
+    steps: [
+      { title: "Save every source", copy: "Add PDFs, save web pages and YouTube links from your browser, and write notes beside them." },
+      { title: "Let AI summarize and sort", copy: "Organize with AI for a title, summary and tags on each source. This runs online and uses credits." },
+      { title: "Connect them on a Vault Map", copy: "Arrange papers and notes on one canvas, draw labeled links between them and open two side by side." },
+      { title: "Keep the deadline in view", copy: "Set a reminder on the submission guidelines, or add the deadline to your Planner." },
+    ],
+    links: [
+      { href: "/save-from-browser", label: "Save pages from your browser" },
+      { href: "/guides/search-old-documents-without-folder-chaos", label: "Guide: find old documents" },
+    ],
+  },
 ];
 
-export const featuredWorkflows = workflows.filter((workflow) => workflow.featured);
 export function getWorkflow(id: string) {
   return workflows.find((workflow) => workflow.id === id);
 }

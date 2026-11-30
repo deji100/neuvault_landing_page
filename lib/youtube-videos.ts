@@ -92,6 +92,13 @@ export const youtubeVideos: YouTubeVideo[] = [
   },
 ];
 
-/** What the page actually shows: placeholders only outside production. */
-export const visibleYouTubeVideos =
-  process.env.NODE_ENV === "production" ? youtubeVideos.filter((video) => video.id) : youtubeVideos;
+/**
+ * The home page's video section (Deji 2026-11-30): hidden until the new videos are made.
+ * Set true to bring it back, with its search-engine video data and the "Watch the tour" links.
+ */
+export const SHOW_VIDEOS = false;
+
+/** What the page actually shows: nothing while hidden; placeholders only outside production. */
+export const visibleYouTubeVideos = !SHOW_VIDEOS
+  ? []
+  : process.env.NODE_ENV === "production" ? youtubeVideos.filter((video) => video.id) : youtubeVideos;

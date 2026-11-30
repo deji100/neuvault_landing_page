@@ -28,7 +28,7 @@ const wait=ms=>new Promise(resolve=>setTimeout(resolve,ms));
   assert.equal(await icon('capture','pinned-docs','svg.getAnimations()[0].playState'),'running');
   const before=await icon('capture','pinned-docs','svg.getAnimations()[0].currentTime');await wait(200);assert.ok(await icon('capture','pinned-docs','svg.getAnimations()[0].currentTime')>before);
   await ev(`document.querySelector('[aria-label="Pause capture tour"]').click()`);
-  for(const time of [10000,30000,58000,62000]){await seek(time);assert.equal(await icon('capture','pinned-docs','getComputedStyle(svg).animationName'),'nv-sidebar-ring')}
+  for(const time of [10000,41500,69500,73500]){await seek(time);assert.equal(await icon('capture','pinned-docs','getComputedStyle(svg).animationName'),'nv-sidebar-ring')}
   await seek(10000);assert.equal(await icon('capture','vault-queue','row.dataset.alerting'),'true','Queue gets attention styling while processing');
   await center('planner-demo');await wait(200);
   assert.equal(await icon('planner-demo','smart-suggestions','getComputedStyle(svg).animationName'),'nv-sidebar-ring');

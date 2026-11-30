@@ -768,8 +768,8 @@
   -webkit-text-fill-color: #000000 !important;
 }
 .nv-capture-desktop .native-transcript-modal .desktop-fullscreen-preview-map-pane .markdown-inline-viewer .notes-editor-content
-  :is(h1, h2, h3, h4, h5, h6, p, li, span, div, strong, b, em, i, td, th, blockquote):not([style*="color"]), .nv-capture-desktop .native-transcript-modal .desktop-fullscreen-preview-map-pane .markdown-inline-viewer .notes-editor-content
-  :is(h1, h2, h3, h4, h5, h6, p, li, span, div, strong, b, em, i, td, th, blockquote):not([style*="color"]), .nv-capture-desktop .native-transcript-modal .desktop-fullscreen-preview-map-pane .markdown-inline-viewer .notes-editor-content :is(ul, ol) li::marker {
+  :is(:is(h1,:where([data-h="1"])), :is(h2,:where([data-h="2"])), :is(h3,:where([data-h="3"])), :is(h4,:where([data-h="4"])), :is(h5,:where([data-h="5"])), :is(h6,:where([data-h="6"])), p, li, span, div, strong, b, em, i, td, th, blockquote):not([style*="color"]), .nv-capture-desktop .native-transcript-modal .desktop-fullscreen-preview-map-pane .markdown-inline-viewer .notes-editor-content
+  :is(:is(h1,:where([data-h="1"])), :is(h2,:where([data-h="2"])), :is(h3,:where([data-h="3"])), :is(h4,:where([data-h="4"])), :is(h5,:where([data-h="5"])), :is(h6,:where([data-h="6"])), p, li, span, div, strong, b, em, i, td, th, blockquote):not([style*="color"]), .nv-capture-desktop .native-transcript-modal .desktop-fullscreen-preview-map-pane .markdown-inline-viewer .notes-editor-content :is(ul, ol) li::marker {
   color: #000000 !important;
   -webkit-text-fill-color: #000000 !important;
   opacity: 1 !important;

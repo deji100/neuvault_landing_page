@@ -7,7 +7,7 @@ import { botFreeFaqs } from "./faqs";
 const PATH = "/meeting-notes-without-a-bot";
 const TITLE = "AI Meeting Notes Without a Bot";
 const DESCRIPTION =
-  "How NeuVault records meetings on your own device, so no notetaker joins the call, and turns them into an overview, key points, action items and a transcript that stay with the recording, on your device.";
+  "NeuVault records meetings on your own device, so no notetaker joins the call, then turns them into an overview, key points, action items and a transcript.";
 
 export const metadata: Metadata = buildMetadata({
   title: TITLE,

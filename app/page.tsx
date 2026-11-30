@@ -3,7 +3,7 @@ import type { Metadata } from "next";
 import LandingPage from "@/components/specific/home/LandingPage";
 
 import { LOGO_URL } from "@/lib/brand";
-import { youtubeVideos } from "@/lib/youtube-videos";
+import { visibleYouTubeVideos } from "@/lib/youtube-videos";
 import {
   ANDROID_PLAY_STORE_URL,
   IOS_APP_STORE_URL,
@@ -45,7 +45,7 @@ export default function Home() {
       WINDOWS_MICROSOFT_STORE_URL,
     ],
     featureList: [
-      "Deadline and renewal dates extracted from document content",
+      "Document expiry and renewal reminders from dates found in your documents",
       "Resurfacing schedules and Memory Trail for important records",
       "Capture that still saves when credits run out or you are offline",
       "Private local-first document vault",
@@ -70,7 +70,7 @@ export default function Home() {
   const breadcrumbJsonLd = buildBreadcrumbJsonLd([{ name: "Home", path: "/" }]);
 
   // uploadDate is required for a valid VideoObject, so a video without one is left out.
-  const videoJsonLd = youtubeVideos
+  const videoJsonLd = visibleYouTubeVideos
     .filter((video) => video.id && video.uploadDate)
     .map((video) => ({
       "@context": "https://schema.org",

@@ -24,3 +24,12 @@
 .expanded .playback{height:calc(58px + env(safe-area-inset-bottom))}
 .expanded .rotateHint{top:max(22px,env(safe-area-inset-top));left:12px;right:68px}
 }
+
+.heading>p:last-child a{color:var(--deep);text-decoration:underline;text-underline-offset:3px;white-space:nowrap}
+.heading>p:last-child a:focus-visible{outline:2px solid var(--teal);outline-offset:3px}
+
+/* The real desktop document panel and preview, shown over the tour during the PDF scene. */
+.docFrame{position:absolute;inset:0;z-index:60;width:1600px;height:1080px;border:0;background:transparent;opacity:0;pointer-events:none;transition:opacity .25s ease}
+/* Open: visitors can scroll the document. Clicks inside it do nothing (the frame ignores them). */
+.docFrame[data-open="true"]{opacity:1;pointer-events:auto}
+@media(prefers-reduced-motion:reduce){.docFrame{transition:none}}
