@@ -631,7 +631,7 @@ export const blogBatch8: BlogPost[] = [
     inNeuVault: {
       paragraphs: [
         "When you organize a document with AI, NeuVault reads the text and labels the dates it finds: expiry, renewal, deadline, payment due, appointment and others. Dates that need action become reminders; issue dates and past dates are kept as background.",
-        "It runs online and uses credits. The date is shown beside the document in the preview and marked as AI detected in Reminders, so you can check it against the source. Reminders arrive two days before, the day before and on the day.",
+        "It runs online and uses credits. The date is shown beside the document in the preview and marked as AI detected in Reminders, so you can check it against the source. Reminders arrive a month, two weeks, two days and a day before, and again on the day.",
       ],
       link: { href: "/document-expiry-reminder-app", label: "Document expiry reminder app" },
     },

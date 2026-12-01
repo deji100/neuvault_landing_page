@@ -126,7 +126,7 @@ export const blogPosts: BlogPost[] = [
     ],
     inNeuVault: {
       paragraphs: [
-        "Scan your passport with your phone and organize it with AI. NeuVault reads the expiry date from the page and reminds you two days before, the day before and on the day.",
+        "Scan your passport with your phone and organize it with AI. NeuVault reads the expiry date from the page and reminds you a month, two weeks, two days and a day before, and again on the day.",
         "That is too late to renew, so set your own reminder as well: open the passport, pick a date nine to twelve months before it expires, and NeuVault brings the document back to you on that day.",
       ],
       link: { href: "/passport-visa-expiry-reminder", label: "Passport and visa expiry reminders" },
@@ -228,7 +228,7 @@ export const blogPosts: BlogPost[] = [
     ],
     inNeuVault: {
       paragraphs: [
-        "Save a document and organize it with AI. NeuVault finds the expiry, renewal and due dates in it and sets the reminders for you: two days before, the day before and on the day. Finding dates runs online and uses credits.",
+        "Save a document and organize it with AI. NeuVault finds the expiry, renewal and due dates in it and sets the reminders for you: a month, two weeks, two days and a day before, and again on the day. Finding dates runs online and uses credits.",
         "For anything that takes longer to renew, set your own reminder on the document for any date, once or repeating every week, month or year. Setting your own reminder is free, and every reminder opens the document it belongs to.",
       ],
       link: { href: "/document-expiry-reminder-app", label: "Document expiry reminder app" },
@@ -311,7 +311,7 @@ export const blogPosts: BlogPost[] = [
     ],
     inNeuVault: {
       paragraphs: [
-        "Save the policy your insurer sent you and organize it with AI. NeuVault finds the renewal date and reminds you two days before, the day before and on the day.",
+        "Save the policy your insurer sent you and organize it with AI. NeuVault finds the renewal date and reminds you a month, two weeks, two days and a day before, and again on the day.",
         "To get the three or four weeks this checklist needs, set your own reminder on the policy for a month before, and make it repeat every year. When it comes up, the policy opens with it, so last year's price and your details are in front of you.",
       ],
       link: { href: "/use-cases/car-and-insurance-renewals", label: "Car, home and insurance renewals" },

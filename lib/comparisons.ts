@@ -189,7 +189,7 @@ export const comparisonPages: ComparisonPage[] = [
         },
         {
           title: "It finds the dates for you",
-          body: "Notion reminds you when you set a reminder yourself. NeuVault reads the notes, documents, scans and recordings you organize and finds the dates inside them, like a lease renewal, a payment deadline or an exam. You can be reminded two days before, the day before and on the day, or set your own reminder on anything.",
+          body: "Notion reminds you when you set a reminder yourself. NeuVault reads the notes, documents, scans and recordings you organize and finds the dates inside them, like a lease renewal, a payment deadline or an exam. You can be reminded a month, two weeks, two days and a day before, and again on the day, or set your own reminder on anything.",
         },
         {
           title: "Everything for one project, on one canvas",
@@ -433,7 +433,7 @@ export const comparisonPages: ComparisonPage[] = [
         },
         {
           title: "It finds the dates for you",
-          body: "Organize a document, scan, note or recording with AI, and NeuVault finds the dates inside, like a lease renewal, payment deadline or exam. Get reminded two days before, the day before and on the day, or set your own reminder on anything, including a whole Vault Map group.",
+          body: "Organize a document, scan, note or recording with AI, and NeuVault finds the dates inside, like a lease renewal, payment deadline or exam. Get reminded a month, two weeks, two days and a day before, and again on the day, or set your own reminder on anything, including a whole Vault Map group.",
         },
         {
           title: "Built for what you save, not just what you record",
@@ -686,7 +686,7 @@ export const comparisonPages: ComparisonPage[] = [
         },
         {
           title: "It finds the dates for you",
-          body: "NeuVault reads the notes, documents, scans and recordings you organize and finds the dates inside, like a lease renewal, payment deadline or exam. Get reminded two days before, the day before and on the day, or set your own reminder on anything.",
+          body: "NeuVault reads the notes, documents, scans and recordings you organize and finds the dates inside, like a lease renewal, payment deadline or exam. Get reminded a month, two weeks, two days and a day before, and again on the day, or set your own reminder on anything.",
         },
         {
           title: "Vault Map: a canvas that works for you",
@@ -941,7 +941,7 @@ export const comparisonPages: ComparisonPage[] = [
         },
         {
           title: "It finds the dates for you",
-          body: "NeuVault reads the notes, documents, scans and recordings you organize and finds the dates inside, like a lease renewal, payment deadline or exam. Get reminded two days before, the day before and on the day, or set your own reminder on anything.",
+          body: "NeuVault reads the notes, documents, scans and recordings you organize and finds the dates inside, like a lease renewal, payment deadline or exam. Get reminded a month, two weeks, two days and a day before, and again on the day, or set your own reminder on anything.",
         },
         {
           title: "Vault Map, today",
@@ -1191,7 +1191,7 @@ export const comparisonPages: ComparisonPage[] = [
         },
         {
           title: "It finds the dates for you",
-          body: "Evernote reminds you when you add a reminder to a note. NeuVault reads the notes, documents, scans and recordings you organize and finds the dates inside, like a lease renewal, payment deadline or exam, then reminds you two days before, the day before and on the day.",
+          body: "Evernote reminds you when you add a reminder to a note. NeuVault reads the notes, documents, scans and recordings you organize and finds the dates inside, like a lease renewal, payment deadline or exam, then reminds you a month, two weeks, two days and a day before, and again on the day.",
         },
         {
           title: "Everything for one project, on one canvas",
@@ -1439,7 +1439,7 @@ export const comparisonPages: ComparisonPage[] = [
         },
         {
           title: "It finds the dates for you",
-          body: "UpNote has no reminders. NeuVault reads the notes, documents, scans and recordings you organize and finds the dates inside, like a lease renewal, payment deadline or exam, then reminds you two days before, the day before and on the day.",
+          body: "UpNote has no reminders. NeuVault reads the notes, documents, scans and recordings you organize and finds the dates inside, like a lease renewal, payment deadline or exam, then reminds you a month, two weeks, two days and a day before, and again on the day.",
         },
         {
           title: "Voice and meetings become notes",
@@ -1690,7 +1690,7 @@ export const comparisonPages: ComparisonPage[] = [
         },
         {
           title: "It finds the dates for you",
-          body: "With Apple Notes, you set reminders yourself in the separate Reminders app. NeuVault reads the notes, documents, scans and recordings you organize and finds the dates inside, like a lease renewal, payment deadline or exam, then reminds you two days before, the day before and on the day.",
+          body: "With Apple Notes, you set reminders yourself in the separate Reminders app. NeuVault reads the notes, documents, scans and recordings you organize and finds the dates inside, like a lease renewal, payment deadline or exam, then reminds you a month, two weeks, two days and a day before, and again on the day.",
         },
         {
           title: "Everything for one project, on one canvas",
@@ -2538,7 +2538,7 @@ export const howItFitsTogether = {
     },
     {
       title: "The dates inside become reminders",
-      body: "A lease renewal, a payment deadline or an exam found inside a document, scan, note or recording becomes a reminder two days before, the day before and on the day. Add your own reminder to anything, or a weekly, monthly or yearly one to a whole group.",
+      body: "A lease renewal, a payment deadline or an exam found inside a document, scan, note or recording becomes a reminder a month, two weeks, two days and a day before, and again on the day. Add your own reminder to anything, or a weekly, monthly or yearly one to a whole group.",
     },
     {
       title: "The project lives on one map",

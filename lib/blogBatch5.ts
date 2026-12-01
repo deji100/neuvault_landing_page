@@ -64,7 +64,7 @@ export const blogBatch5: BlogPost[] = [
     ],
     inNeuVault: {
       paragraphs: [
-        "Scan or drag in each license and organize it with AI. NeuVault finds the renewal date, lists every license in Reminders by what is due first, and reminds you two days before, the day before and on the day.",
+        "Scan or drag in each license and organize it with AI. NeuVault finds the renewal date, lists every license in Reminders by what is due first, and reminds you a month, two weeks, two days and a day before, and again on the day.",
         "Set your own reminder on each license for 60 days before, repeating every year, and add it to your Planner so the renewal is a task with the license attached.",
       ],
       link: BUSINESS_LINK,
@@ -223,7 +223,7 @@ export const blogBatch5: BlogPost[] = [
     ],
     inNeuVault: {
       paragraphs: [
-        "Save the contract in NeuVault and organize it with AI. It finds the end or renewal date and reminds you two days before, the day before and on the day.",
+        "Save the contract in NeuVault and organize it with AI. It finds the end or renewal date and reminds you a month, two weeks, two days and a day before, and again on the day.",
         "The notice deadline is often not written as a date, so set your own reminder on the contract for a month before that deadline. You can ask Nova, or ChatGPT or Claude through the connector, to find and quote the notice clause; read the clause yourself before you rely on it.",
       ],
       link: BUSINESS_LINK,
@@ -305,8 +305,8 @@ export const blogBatch5: BlogPost[] = [
     ],
     inNeuVault: {
       paragraphs: [
-        "Save each certificate in NeuVault and organize it with AI. It reads the expiry date and reminds you two days before, the day before and on the day.",
-        "Set your own reminder on the certificate for 30 days before, so there is time to ask for a new one. Put a supplier's contract and certificates on one Vault Map to see what you hold for them at a glance.",
+        "Save each certificate in NeuVault and organize it with AI. It reads the expiry date and reminds you a month, two weeks, two days and a day before, and again on the day.",
+        "The month's notice gives you time to ask for a new one. Put a supplier's contract and certificates on one Vault Map to see what you hold for them at a glance.",
       ],
       link: BUSINESS_LINK,
     },
@@ -389,7 +389,7 @@ export const blogBatch5: BlogPost[] = [
     ],
     inNeuVault: {
       paragraphs: [
-        "Scan each certificate and organize it with AI. NeuVault finds the expiry date and lists them all in Reminders, soonest first, and reminds you two days before, the day before and on the day.",
+        "Scan each certificate and organize it with AI. NeuVault finds the expiry date and lists them all in Reminders, soonest first, and reminds you a month, two weeks, two days and a day before, and again on the day.",
         "Set your own reminder on each for two months before, to book the course. NeuVault is one person's workspace on their own devices, so it suits an owner or office manager keeping the record, not a shared system that every employee logs into.",
       ],
       link: BUSINESS_LINK,
@@ -547,7 +547,7 @@ export const blogBatch5: BlogPost[] = [
     ],
     inNeuVault: {
       paragraphs: [
-        "Save renewal receipts and invoices in NeuVault and organize them with AI. It finds the renewal date on each and reminds you two days before, the day before and on the day.",
+        "Save renewal receipts and invoices in NeuVault and organize them with AI. It finds the renewal date on each and reminds you a month, two weeks, two days and a day before, and again on the day.",
         "For a review a month ahead, set your own reminder on the receipt and make it repeat every year. You can also ask ChatGPT or Claude, through the connector, to set a standalone reminder in NeuVault with no document at all.",
       ],
       link: BUSINESS_LINK,
@@ -710,7 +710,7 @@ export const blogBatch5: BlogPost[] = [
     ],
     inNeuVault: {
       paragraphs: [
-        "Save the contract in NeuVault and organize it with AI. It finds the renewal date and reminds you two days before, the day before and on the day.",
+        "Save the contract in NeuVault and organize it with AI. It finds the renewal date and reminds you a month, two weeks, two days and a day before, and again on the day.",
         "Because the cancel-by date comes earlier and is rarely written as a date, set your own reminder on the contract for a month before it, repeating each term. Add it to your Planner and the decision becomes a task with the contract attached.",
       ],
       link: BUSINESS_LINK,
@@ -790,7 +790,7 @@ export const blogBatch5: BlogPost[] = [
     ],
     inNeuVault: {
       paragraphs: [
-        "Scan each permit and organize it with AI. NeuVault finds the renewal dates and puts every site's permits on one Reminders list, soonest first, reminding you two days before, the day before and on the day.",
+        "Scan each permit and organize it with AI. NeuVault finds the renewal dates and puts every site's permits on one Reminders list, soonest first, reminding you a month, two weeks, two days and a day before, and again on the day.",
         "Group each location's permits on its own Vault Map, and set your own earlier reminders for anything that needs an inspection. NeuVault is one person's workspace, so it fits the person keeping the central list rather than a login for every site manager.",
       ],
       link: BUSINESS_LINK,

@@ -7,7 +7,7 @@
  * what small offices track in spreadsheets (licenses, certificates, contracts).
  *
  * Every line here describes what the apps do today. Dates are found by AI online and use
- * credits; automatic notices arrive two days before, the day before and on the day; your
+ * credits; automatic notices arrive a month, two weeks, two days and a day before, and again on the day; your
  * own reminders can be any date.
  */
 
@@ -57,7 +57,7 @@ export const workflows: Workflow[] = [
     steps: [
       { title: "Scan it or add the file", copy: "Use the camera scanner on your phone, or add a photo or PDF you already have on any device." },
       { title: "AI finds the expiry date", copy: "Organize the document with AI and NeuVault reads the date from the page. This runs online and uses credits." },
-      { title: "Get reminded, or set your own date", copy: "NeuVault reminds you two days before, the day before and on the day. Renewals take longer than that, so set your own earlier reminder on the document." },
+      { title: "Get reminded, or set your own date", copy: "NeuVault reminds you a month, two weeks, two days and a day before, and again on the day. If a renewal takes longer than a month, set your own earlier reminder on the document." },
       { title: "Open the document from the reminder", copy: "The reminder opens the passport or visa it belongs to, so the number and dates are in front of you when you renew." },
     ],
     links: [

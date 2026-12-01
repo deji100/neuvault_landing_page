@@ -64,7 +64,7 @@ export const blogBatch9: BlogPost[] = [
     ],
     inNeuVault: {
       paragraphs: [
-        "Save each syllabus and assignment brief in NeuVault and organize it with AI. It finds the due dates and lists them all in Reminders, sorted by what is due first, and reminds you two days before, the day before and on the day.",
+        "Save each syllabus and assignment brief in NeuVault and organize it with AI. It finds the due dates and lists them all in Reminders, sorted by what is due first, and reminds you a month, two weeks, two days and a day before, and again on the day.",
         "For the start date, set your own reminder on the brief, or add the assignment to your Planner as a task with the brief attached. The Planner's Week and Month views show the crowded weeks.",
       ],
       link: STUDY,
@@ -372,7 +372,7 @@ export const blogBatch9: BlogPost[] = [
     inNeuVault: {
       paragraphs: [
         "In NeuVault's Planner, add each assignment as a task with its brief attached, then add the sessions before it. The Week view shows your sessions against the days, the Month view shows the crowded weeks, and the Board view groups your tasks into columns.",
-        "Tasks and events save on your device and sync to your other devices. When you organize a brief with AI, NeuVault finds the due date and reminds you two days before, the day before and on the day.",
+        "Tasks and events save on your device and sync to your other devices. When you organize a brief with AI, NeuVault finds the due date and reminds you a month, two weeks, two days and a day before, and again on the day.",
       ],
       link: STUDY,
     },
@@ -691,7 +691,7 @@ export const blogBatch9: BlogPost[] = [
     ],
     inNeuVault: {
       paragraphs: [
-        "Save each call for applications in NeuVault and organize it with AI. It finds the deadline and lists them all in Reminders by date, reminding you two days before, the day before and on the day.",
+        "Save each call for applications in NeuVault and organize it with AI. It finds the deadline and lists them all in Reminders by date, reminding you a month, two weeks, two days and a day before, and again on the day.",
         "Set your own earlier reminders for the steps that depend on other people, such as asking for references, and add each application to your Planner with its documents attached. Keep transcripts, essays and certificates in the vault, ready to reuse.",
       ],
       link: STUDY,
@@ -772,7 +772,7 @@ export const blogBatch9: BlogPost[] = [
     ],
     inNeuVault: {
       paragraphs: [
-        "Scan your visa, permit and passport and organize them with AI. NeuVault finds the expiry dates and lists them together in Reminders, reminding you two days before, the day before and on the day.",
+        "Scan your visa, permit and passport and organize them with AI. NeuVault finds the expiry dates and lists them together in Reminders, reminding you a month, two weeks, two days and a day before, and again on the day.",
         "Those notices are too late for a renewal, so set your own reminder on the visa for the day the renewal window opens. Keep your enrollment letters and insurance documents in the same vault, where they are ready for the application.",
       ],
       link: { href: "/passport-visa-expiry-reminder", label: "Passport and visa expiry reminders" },

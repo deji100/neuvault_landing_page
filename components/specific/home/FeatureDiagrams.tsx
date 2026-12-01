@@ -129,6 +129,8 @@ export function CaptureFlow() {
 }
 
 const STEPS = [
+  { label: "A month before", when: "Push" },
+  { label: "Two weeks before", when: "Push" },
   { label: "Two days before", when: "Push" },
   { label: "The day before", when: "Push" },
   { label: "On the day", when: "Push" },
@@ -143,7 +145,7 @@ export function ReminderTimeline() {
         className={styles.svg}
         viewBox="0 0 480 300"
         role="img"
-        aria-label="NeuVault reminds you two days before, the day before and on the day, and emails you if the date slips past."
+        aria-label="NeuVault reminds you a month, two weeks, two days and a day before, and again on the day, and emails you if the date slips past."
       >
         <g className={`${styles.chip} ${styles.chipAmber}`}>
           <rect x="16" y="16" width="232" height="60" rx="14" />
@@ -153,14 +155,14 @@ export function ReminderTimeline() {
         <line className={styles.track} x1="44" y1="92" x2="44" y2="276" />
         <line className={styles.trackFill} x1="44" y1="92" x2="44" y2="276" />
         {STEPS.map(({ label, when }, i) => {
-          const y = 112 + i * 52;
+          const y = 106 + i * 34;
           return (
-            <g key={label} className={styles.step} style={{ animationDelay: `${i * 1.1}s` }}>
-              <circle className={styles.stepRing} cx="44" cy={y} r="13" />
-              <circle className={i === 3 ? styles.stepDotMuted : styles.stepDot} cx="44" cy={y} r="7" />
+            <g key={label} className={styles.step} style={{ animationDelay: `${i * 0.62}s` }}>
+              <circle className={styles.stepRing} cx="44" cy={y} r="11" />
+              <circle className={i === STEPS.length - 1 ? styles.stepDotMuted : styles.stepDot} cx="44" cy={y} r="7" />
               <text x="72" y={y + 5}>{label}</text>
               <g className={styles.pill}>
-                <rect x="292" y={y - 14} width="78" height="28" rx="14" />
+                <rect x="292" y={y - 12} width="78" height="24" rx="12" />
                 <text x="331" y={y + 5} textAnchor="middle" className={styles.small}>{when}</text>
               </g>
             </g>

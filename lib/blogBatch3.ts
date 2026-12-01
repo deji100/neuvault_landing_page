@@ -56,7 +56,7 @@ export const blogBatch3: BlogPost[] = [
     inNeuVault: {
       paragraphs: [
         "Scan each family member's passport and organize it with AI. NeuVault finds every expiry date and lists them together in Reminders, so the shortest one is the first you see.",
-        "It reminds you two days before, the day before and on the day. For a passport, add your own reminder twelve months earlier on the document.",
+        "It reminds you a month, two weeks, two days and a day before, and again on the day. For a passport, add your own reminder twelve months earlier on the document.",
       ],
       link: { href: "/passport-visa-expiry-reminder", label: "Passport and visa expiry reminders" },
     },
@@ -129,7 +129,7 @@ export const blogBatch3: BlogPost[] = [
     ],
     inNeuVault: {
       paragraphs: [
-        "Scan your new ID card as soon as it arrives and organize it with AI. NeuVault reads the expiry date and reminds you two days before, the day before and on the day.",
+        "Scan your new ID card as soon as it arrives and organize it with AI. NeuVault reads the expiry date and reminds you a month, two weeks, two days and a day before, and again on the day.",
         "Add your own reminder on the card for three months before it expires, so the next renewal starts on time. The scan is also there if you ever need the card number.",
       ],
       link: { href: "/document-expiry-reminder-app", label: "Document expiry reminder app" },
@@ -206,7 +206,7 @@ export const blogBatch3: BlogPost[] = [
     ],
     inNeuVault: {
       paragraphs: [
-        "Scan each license and course certificate and organize them with AI. NeuVault finds the expiry dates and reminds you two days before, the day before and on the day.",
+        "Scan each license and course certificate and organize them with AI. NeuVault finds the expiry dates and reminds you a month, two weeks, two days and a day before, and again on the day.",
         "Set your own reminders for the dates that need more time: one when the renewal window opens, and one for your education hours. Keep a license and its certificates on one Vault Map, so the proof is together when the board asks.",
       ],
       link: { href: "/document-expiry-reminder-app", label: "Document expiry reminder app" },
@@ -291,8 +291,8 @@ export const blogBatch3: BlogPost[] = [
     ],
     inNeuVault: {
       paragraphs: [
-        "NeuVault gives you both kinds. When you organize a document with AI, it finds the date and sets the late reminders for you: two days before, the day before and on the day.",
-        "You set the early one: open the document, pick the date the renewal should start, and choose whether it repeats every week, month or year. Each reminder opens its document, and you can add it to your Planner or calendar.",
+        "NeuVault gives you both kinds. When you organize a document with AI, it finds the date and sets the reminders for you: a month, two weeks, two days and a day before, and again on the day.",
+        "When a renewal needs more than a month, you set the early one: open the document, pick the date the renewal should start, and choose whether it repeats every week, month or year. Each reminder opens its document, and you can add it to your Planner or calendar.",
       ],
       link: { href: "/document-expiry-reminder-app", label: "Document expiry reminder app" },
     },
@@ -372,7 +372,7 @@ export const blogBatch3: BlogPost[] = [
     ],
     inNeuVault: {
       paragraphs: [
-        "With their permission, scan your parents' documents into your own NeuVault and organize them with AI. It finds the dates, lists them in Reminders, and reminds you two days before, the day before and on the day. Add earlier reminders of your own where a renewal takes time.",
+        "With their permission, scan your parents' documents into your own NeuVault and organize them with AI. It finds the dates, lists them in Reminders, and reminds you a month, two weeks, two days and a day before, and again on the day. Add earlier reminders of your own where a renewal takes time.",
         "NeuVault is a personal vault on your own devices, not a shared family account. Files stay on your device, you can lock the app with a PIN or biometrics, and an encrypted backup lets you keep a second copy.",
       ],
       link: { href: "/digital-personal-document-vault", label: "A digital vault for important documents" },
@@ -449,7 +449,7 @@ export const blogBatch3: BlogPost[] = [
     ],
     inNeuVault: {
       paragraphs: [
-        "Save the policy, receipt or document and organize it with AI. NeuVault finds the renewal or expiry date and reminds you two days before, the day before and on the day.",
+        "Save the policy, receipt or document and organize it with AI. NeuVault finds the renewal or expiry date and reminds you a month, two weeks, two days and a day before, and again on the day.",
         "Then add your own reminder for the date that matters: before the cancellation deadline for anything automatic, or the day to start for anything you must renew yourself. Make it repeat for yearly renewals.",
       ],
       link: { href: "/use-cases/car-and-insurance-renewals", label: "Stay ahead of renewals" },
@@ -614,7 +614,7 @@ export const blogBatch3: BlogPost[] = [
     ],
     inNeuVault: {
       paragraphs: [
-        "NeuVault reads the dates when you organize a document with AI and reminds you two days before, the day before and on the day. Those automatic notices are fixed; for more lead time you set your own reminder on the document, for any date, once or repeating every week, month or year.",
+        "NeuVault reads the dates when you organize a document with AI and reminds you a month, two weeks, two days and a day before, and again on the day. Those automatic notices are fixed; for more than a month of lead time you set your own reminder on the document, for any date, once or repeating every week, month or year.",
         "Your files stay on your device, reminders show on your other signed-in devices, and an encrypted backup file is yours to keep. Finding dates runs online and uses credits; setting your own reminders is free.",
       ],
       link: { href: "/document-expiry-reminder-app", label: "Document expiry reminder app" },

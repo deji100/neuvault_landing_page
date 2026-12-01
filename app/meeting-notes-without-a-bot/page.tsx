@@ -124,8 +124,8 @@ export default function MeetingNotesWithoutABotPage() {
           Transcription works in many languages, so you can record in the language you speak. The recording stays with
           the note, and a single recording can run for up to two hours. Then the meeting joins the rest of your
           vault: organize it with AI and Nova gives it a title, tags and a group, and any date mentioned
-          in it, like a deadline agreed on the call, becomes a reminder two days before, the day before and on
-          the day.
+          in it, like a deadline agreed on the call, becomes a reminder a month, two weeks, two days and
+          a day before, and again on the day.
         </p>
       </Section>
 

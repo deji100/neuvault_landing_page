@@ -53,7 +53,7 @@ export const blogBatch2: BlogPost[] = [
     ],
     inNeuVault: {
       paragraphs: [
-        "Scan your license and organize it with AI. NeuVault reads the expiry date and reminds you two days before, the day before and on the day.",
+        "Scan your license and organize it with AI. NeuVault reads the expiry date and reminds you a month, two weeks, two days and a day before, and again on the day.",
         "Because a renewal can take a few weeks, add your own reminder on the document for two months before. It opens the license when it comes up, so the number is in front of you.",
       ],
       link: { href: "/document-expiry-reminder-app", label: "Document expiry reminder app" },
@@ -226,7 +226,7 @@ export const blogBatch2: BlogPost[] = [
     inNeuVault: {
       paragraphs: [
         "Scan or add each document and organize it with AI. NeuVault finds the dates and puts them on one Reminders list, sorted into Past due, Due today, Due soon and Upcoming.",
-        "It reminds you two days before, the day before and on the day. For anything that needs more time, set your own reminder on the document.",
+        "It reminds you a month, two weeks, two days and a day before, and again on the day. For anything that needs more than a month, set your own reminder on the document.",
       ],
       link: { href: "/document-expiry-reminder-app", label: "Document expiry reminder app" },
     },
@@ -302,7 +302,7 @@ export const blogBatch2: BlogPost[] = [
     ],
     inNeuVault: {
       paragraphs: [
-        "When you organize a document with AI, NeuVault picks out the dates that need action, such as expiry, renewal and payment due dates, and leaves the issue date as background. It reminds you two days before, the day before and on the day.",
+        "When you organize a document with AI, NeuVault picks out the dates that need action, such as expiry, renewal and payment due dates, and leaves the issue date as background. It reminds you a month, two weeks, two days and a day before, and again on the day.",
         "Check the date it found against the document once. Then add your own earlier reminder if the renewal takes longer than a couple of days.",
       ],
       link: { href: "/document-expiry-reminder-app", label: "Document expiry reminder app" },
@@ -540,7 +540,7 @@ export const blogBatch2: BlogPost[] = [
     ],
     inNeuVault: {
       paragraphs: [
-        "Save a renewal receipt or confirmation email in NeuVault and organize it with AI. It finds the renewal date and reminds you two days before, the day before and on the day.",
+        "Save a renewal receipt or confirmation email in NeuVault and organize it with AI. It finds the renewal date and reminds you a month, two weeks, two days and a day before, and again on the day.",
         "For yearly plans, set your own reminder on the receipt and make it repeat every year. You can also ask ChatGPT or Claude to set a standalone reminder in NeuVault, with no document needed.",
       ],
       link: { href: "/use-cases/car-and-insurance-renewals", label: "Stay ahead of renewals" },
@@ -620,7 +620,7 @@ export const blogBatch2: BlogPost[] = [
     ],
     inNeuVault: {
       paragraphs: [
-        "Save your policy and organize it with AI. NeuVault finds the renewal date and reminds you two days before, the day before and on the day, and its summary tells you the main terms at a glance.",
+        "Save your policy and organize it with AI. NeuVault finds the renewal date and reminds you a month, two weeks, two days and a day before, and again on the day, and its summary tells you the main terms at a glance.",
         "Set your own yearly reminder on the policy for a month before, so you have time to compare. Keep receipts and photos of valuables on the same Vault Map as the policy.",
       ],
       link: { href: "/use-cases/car-and-insurance-renewals", label: "Car, home and insurance renewals" },
@@ -699,7 +699,7 @@ export const blogBatch2: BlogPost[] = [
     inNeuVault: {
       paragraphs: [
         "Scan the registration, the inspection certificate and the insurance policy, and organize them with AI. NeuVault finds each date and lists them together in Reminders.",
-        "It reminds you two days before, the day before and on the day. Add your own reminder a month before each one, repeating every year, and keep all three on one Vault Map for the car.",
+        "It reminds you a month, two weeks, two days and a day before, and again on the day. Add your own yearly reminder to each one, so next year is covered too, and keep all three on one Vault Map for the car.",
       ],
       link: { href: "/use-cases/car-and-insurance-renewals", label: "Car, home and insurance renewals" },
     },
@@ -778,7 +778,7 @@ export const blogBatch2: BlogPost[] = [
     ],
     inNeuVault: {
       paragraphs: [
-        "Save your lease and organize it with AI. NeuVault finds the end date and reminds you two days before, the day before and on the day.",
+        "Save your lease and organize it with AI. NeuVault finds the end date and reminds you a month, two weeks, two days and a day before, and again on the day.",
         "The notice deadline is the one to plan around, so set your own reminder on the lease for 90 days before it ends. Add it to your Planner and it becomes a task with the lease attached. You can also ask ChatGPT or Claude to find the notice clause in your own lease.",
       ],
       link: { href: "/document-expiry-reminder-app", label: "Document expiry reminder app" },

@@ -61,7 +61,7 @@ export const blogBatch10: BlogPost[] = [
     ],
     inNeuVault: {
       paragraphs: [
-        "Scan the photo page with your phone and organize it with AI. NeuVault reads the expiry date and reminds you two days before, the day before and on the day. Check the date it found against the page once, especially if the month is printed in numbers.",
+        "Scan the photo page with your phone and organize it with AI. NeuVault reads the expiry date and reminds you a month, two weeks, two days and a day before, and again on the day. Check the date it found against the page once, especially if the month is printed in numbers.",
         "Then set your own reminder on the passport for nine to twelve months before it expires. The scan stays on your device, and it is there if you need the passport number.",
       ],
       link: { href: "/passport-visa-expiry-reminder", label: "Passport and visa expiry reminders" },
@@ -141,7 +141,7 @@ export const blogBatch10: BlogPost[] = [
     inNeuVault: {
       paragraphs: [
         "In NeuVault, a reminder is set on the document itself, for any date, however far off, and can repeat every year. Reminders show on your other signed-in devices, so one set today is there on the phone you buy later.",
-        "When you organize a document with AI, it also finds the expiry date and reminds you two days before, the day before and on the day. The documents themselves stay on your device, so keep an encrypted backup and restore it when you change devices.",
+        "When you organize a document with AI, it also finds the expiry date and reminds you a month, two weeks, two days and a day before, and again on the day. The documents themselves stay on your device, so keep an encrypted backup and restore it when you change devices.",
       ],
       link: { href: "/document-expiry-reminder-app", label: "Document expiry reminder app" },
     },
@@ -219,7 +219,7 @@ export const blogBatch10: BlogPost[] = [
     ],
     inNeuVault: {
       paragraphs: [
-        "Scan your permit and passport and organize them with AI. NeuVault finds both expiry dates and reminds you two days before, the day before and on the day.",
+        "Scan your permit and passport and organize them with AI. NeuVault finds both expiry dates and reminds you a month, two weeks, two days and a day before, and again on the day.",
         "For the timeline above, set your own reminder on the permit for six months before it expires, and add the steps to your Planner as tasks with the permit attached. Keep the documents from this application on one Vault Map, ready for the next.",
       ],
       link: { href: "/passport-visa-expiry-reminder", label: "Passport and visa expiry reminders" },
@@ -300,7 +300,7 @@ export const blogBatch10: BlogPost[] = [
     ],
     inNeuVault: {
       paragraphs: [
-        "Scan vaccination records and health cards and organize them with AI. NeuVault finds dates such as a card's expiry or a follow-up appointment and reminds you two days before, the day before and on the day.",
+        "Scan vaccination records and health cards and organize them with AI. NeuVault finds dates such as a card's expiry or a follow-up appointment and reminds you a month, two weeks, two days and a day before, and again on the day.",
         "For a booster due years from now, set your own reminder on the record for that date. Files stay on your device and the app can be locked with a PIN or biometrics. Organizing with AI sends the item online to be processed, so save anything you would rather keep entirely on your device to the Inbox without AI.",
       ],
       link: { href: "/digital-personal-document-vault", label: "A digital vault for important documents" },
@@ -378,7 +378,7 @@ export const blogBatch10: BlogPost[] = [
     ],
     inNeuVault: {
       paragraphs: [
-        "Save your policy and renewal notice in NeuVault and organize them with AI. It finds dates such as the renewal date or a payment due date and reminds you two days before, the day before and on the day.",
+        "Save your policy and renewal notice in NeuVault and organize them with AI. It finds dates such as the renewal date or a payment due date and reminds you a month, two weeks, two days and a day before, and again on the day.",
         "Set your own reminder for the day the enrollment window opens, repeating every year, and add the review to your Planner with the policy attached. Files stay on your device, and you can lock the app.",
       ],
       link: { href: "/use-cases/car-and-insurance-renewals", label: "Car, home and insurance renewals" },

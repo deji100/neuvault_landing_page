@@ -625,7 +625,7 @@ export const blogBatch4: BlogPost[] = [
     ],
     inNeuVault: {
       paragraphs: [
-        "Scan your permit and passport and organize them with AI. NeuVault finds both expiry dates and reminds you two days before, the day before and on the day.",
+        "Scan your permit and passport and organize them with AI. NeuVault finds both expiry dates and reminds you a month, two weeks, two days and a day before, and again on the day.",
         "That is far too late for a permit, so set your own reminder on it for the day the renewal window opens. Keep the supporting documents from your last application on the same Vault Map, ready for the next one.",
       ],
       link: { href: "/passport-visa-expiry-reminder", label: "Passport and visa expiry reminders" },
@@ -781,7 +781,7 @@ export const blogBatch4: BlogPost[] = [
     ],
     inNeuVault: {
       paragraphs: [
-        "Save your policy and organize it with AI. NeuVault finds the end date and reminds you two days before, the day before and on the day, and its summary tells you the main terms without opening the PDF.",
+        "Save your policy and organize it with AI. NeuVault finds the end date and reminds you a month, two weeks, two days and a day before, and again on the day, and its summary tells you the main terms without opening the PDF.",
         "For an annual policy, set your own reminder a month before it renews so you can compare prices. Keep the policy on a Vault Map with your bookings, and it is beside your tickets when you need the emergency number.",
       ],
       link: { href: "/use-cases/car-and-insurance-renewals", label: "Car, home and insurance renewals" },
