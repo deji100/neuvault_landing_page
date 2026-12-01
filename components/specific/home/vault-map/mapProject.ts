@@ -22,6 +22,8 @@ export const WEBPAGE={url:"https://en.wikivoyage.org/wiki/Kyoto",title:"Kyoto tr
 export const NOVA_PROMPT="Edit the selected itinerary note into a day-by-day table. Keep the Kyoto photo below the heading, the stay details and merged travel-day checklist. Leave free time, and show me the changes before applying them.";
 export const NOVA_CHECKLIST=PROJECT_MILESTONES.map(m=>`${m.title} — ${m.label}`);
 export const MAP_DURATION=178000;
+/** Tour time advances this much faster than the wall clock; the counter shows wall-clock seconds. */
+export const MAP_RATE=1.2;
 export const MAP_CHAPTERS=[
  {at:0,title:"Open and edit a saved note",copy:"Follow the desktop guide: open your note, edit on the canvas, expand its tools, and save it back."},
  {at:20000,title:"Import photos and files",copy:"Bring Kyoto and Tokyo photos and a detailed accommodation PDF into the same workspace."},

@@ -2,7 +2,7 @@
 import { useDemoFocus } from "@/components/general/demoFocus";
 import { useDemoScale } from "../useDemoScale";
 import { useCallback, useEffect, useRef, useState } from "react";
-import { MAP_CHAPTERS, MAP_DURATION } from "./mapProject";
+import { MAP_CHAPTERS, MAP_DURATION, MAP_RATE } from "./mapProject";
 
 export function useMapTour() {
  const sectionRef=useRef<HTMLElement>(null), viewportRef=useRef<HTMLDivElement>(null), canvasRef=useRef<HTMLDivElement>(null);
@@ -33,7 +33,7 @@ export function useMapTour() {
   const tick=(now:number)=>{
    if(document.hidden) previous=0;
    else {
-    if(previous){clock.current=Math.min(MAP_DURATION,clock.current+Math.min(now-previous,80));setTime(clock.current)}
+    if(previous){clock.current=Math.min(MAP_DURATION,clock.current+Math.min(now-previous,80)*MAP_RATE);setTime(clock.current)}
     previous=now;
    }
    if(clock.current>=MAP_DURATION){setPlaying(false);return}
