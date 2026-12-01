@@ -9,8 +9,9 @@
 // times the page reports, and the two are joined.
 //
 //   FPS=30  FROM=0  TO=<ms>  FRAMES=<dir>   optional
-//   SHORT=reminders   a tall 1080×1920 short instead of the wide video
+//   SHORT=reminders   a tall 1080×1920 short instead of the wide video (WIDE=1 for a 1920×1080 entry)
 //   MUSIC=<file>      a music bed, mixed under the voice and lowered while it speaks
+//   SCALE=2  CRF=15    draw the page at double size and scale down: sharper text
 //   CAPTIONS=words    the wide video with the shorts' word-by-word captions in place of the caption bar
 const { chromium } = require("playwright-core");
 const { execFileSync, spawnSync } = require("node:child_process");
@@ -29,7 +30,7 @@ const base = process.env.BASE_URL || "http://localhost:3000";
   fs.rmSync(frames, { recursive: true, force: true });
   fs.mkdirSync(frames, { recursive: true });
   const browser = await chromium.launch({ channel: "chrome" });
-  const page = await browser.newPage({ viewport: short ? { width: 1080, height: 1920 } : { width: 1920, height: 1080 }, deviceScaleFactor: 1 });
+  const page = await browser.newPage({ viewport: short && process.env.WIDE !== "1" ? { width: 1080, height: 1920 } : { width: 1920, height: 1080 }, deviceScaleFactor: Number(process.env.SCALE || 1) });
   const problems = [];
   page.on("pageerror", (error) => problems.push(error.message));
   await page.goto(`${base}/video?${short ? `short=${short}&` : ""}${captioned ? "captions=words&" : ""}scene=all&clean=1&t=0`, { waitUntil: "networkidle" });
@@ -50,6 +51,8 @@ const base = process.env.BASE_URL || "http://localhost:3000";
     // The app screens live in frames of their own: give them a moment to draw,
     // and longer when a scene has only just come on stage.
     await page.waitForTimeout(now !== scene ? 1200 : 70);
+    // Filmed takes are shown a frame at a time: wait until this one has loaded.
+    await page.waitForFunction(() => [...document.images].every((image) => image.complete && image.naturalWidth > 0), null, { timeout: 15000 }).catch(() => {});
     scene = now;
     await page.screenshot({ path: path.join(frames, `f${String(n).padStart(5, "0")}.jpg`), type: "jpeg", quality: 96 });
     if (n % 150 === 0) console.log(`frame ${n}/${count}  scene ${now + 1}  ${Math.round((Date.now() - started) / 1000)}s`);
@@ -76,12 +79,12 @@ const base = process.env.BASE_URL || "http://localhost:3000";
           "[voice][ducked]amix=inputs=2:normalize=0,alimiter=limit=0.84:level=false[aout]",
         ]
       : [`${voiceMix}[aout]`]),
-    `[0:v]fade=t=in:st=0:d=0.35,fade=t=out:st=${Math.max(0, seconds - 0.6)}:d=0.6,format=yuv420p[vout]`,
+    `[0:v]${Number(process.env.SCALE || 1) > 1 ? `scale=iw/${process.env.SCALE}:ih/${process.env.SCALE}:flags=lanczos,` : ""}fade=t=in:st=0:d=0.35,fade=t=out:st=${Math.max(0, seconds - 0.6)}:d=0.6,format=yuv420p[vout]`,
   ].join(";");
   const result = spawnSync("ffmpeg", [
     "-y", "-loglevel", "error", "-framerate", String(fps), "-i", path.join(frames, "f%05d.jpg"), ...inputs,
     "-filter_complex", filter, "-map", "[vout]", "-map", "[aout]",
-    "-c:v", "libx264", "-preset", "slow", "-crf", "17", "-c:a", "aac", "-b:a", "192k", "-ar", "48000",
+    "-c:v", "libx264", "-preset", "slow", "-crf", process.env.CRF || "17", "-c:a", "aac", "-b:a", "192k", "-ar", "48000",
     "-movflags", "+faststart", "-t", String(seconds), out,
   ], { stdio: "inherit" });
   if (result.status !== 0) process.exit(result.status || 1);

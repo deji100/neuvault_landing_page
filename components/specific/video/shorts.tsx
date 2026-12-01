@@ -9,6 +9,13 @@ import AiAppsScene, { AIAPPS_DURATION, AIAPPS_MARKS as A, AIAPPS_VOICE } from ".
 import MeetingScene, { MEETING_DURATION, MEETING_MARKS as M, MEETING_VOICE } from "./MeetingScene";
 import OrganizeScene, { ORGANIZE_DURATION, ORGANIZE_MARKS as O, ORGANIZE_VOICE } from "./OrganizeScene";
 import { captionWords, type CaptionWord } from "./WordCaption";
+import { REMINDERS_FEATURE, REMINDERS_FEATURE_SHORT } from "./RemindersFeature";
+import { ORGANIZATION_FEATURE, ORGANIZATION_FEATURE_SHORT } from "./OrganizationFeature";
+import { PLANNER_FEATURE, PLANNER_FEATURE_SHORT } from "./PlannerFeature";
+import { VAULTMAP_FEATURE, VAULTMAP_FEATURE_SHORT } from "./VaultMapFeature";
+import { NOTEVOICE_FEATURE, NOTEVOICE_FEATURE_SHORT } from "./NoteVoiceFeature";
+import { BACKUP_FEATURE, BACKUP_FEATURE_SHORT } from "./BackupFeature";
+import { AIVOICE_FEATURE, AIVOICE_FEATURE_SHORT } from "./AiVoiceFeature";
 
 /** Short, tall (1080×1920) videos: the hook, one feature, and the close. */
 export type Voice = { src: string; startsAt: number; clipFrom?: number } | null;
@@ -175,6 +182,21 @@ export const SHORTS: Record<string, SceneEntry[]> = {
     { name: "Reminders", Scene: RemindersPan, duration: REMINDERS_DURATION, voice: REMINDERS_VOICE, captions: [], words: captionWords(4, R.lead) },
     closeEntry(),
   ],
+  // Feature videos, filmed from the real desktop app: the desktop cut and the short.
+  "feature-reminders": REMINDERS_FEATURE,
+  "feature-reminders-short": REMINDERS_FEATURE_SHORT,
+  "feature-organization": ORGANIZATION_FEATURE,
+  "feature-organization-short": ORGANIZATION_FEATURE_SHORT,
+  "feature-planner": PLANNER_FEATURE,
+  "feature-planner-short": PLANNER_FEATURE_SHORT,
+  "feature-vaultmap": VAULTMAP_FEATURE,
+  "feature-vaultmap-short": VAULTMAP_FEATURE_SHORT,
+  "feature-notevoice": NOTEVOICE_FEATURE,
+  "feature-notevoice-short": NOTEVOICE_FEATURE_SHORT,
+  "feature-backup": BACKUP_FEATURE,
+  "feature-backup-short": BACKUP_FEATURE_SHORT,
+  "feature-aivoice": AIVOICE_FEATURE,
+  "feature-aivoice-short": AIVOICE_FEATURE_SHORT,
   // The whole intro video, tall: every scene, at its full length.
   "full-pan": [
     hookEntry(),
@@ -202,3 +224,6 @@ export const SHORTS: Record<string, SceneEntry[]> = {
     closeEntry(),
   ],
 };
+
+/** Entries above that are wide (1920×1080); every other one is tall. */
+export const WIDE_SHORTS = new Set(["feature-reminders", "feature-organization", "feature-planner", "feature-vaultmap", "feature-notevoice", "feature-backup", "feature-aivoice"]);

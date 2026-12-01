@@ -50,12 +50,12 @@ export default function WordCaption({ words, time, wide = false }: { words: Capt
   const pop = Math.min(1, age / 110);
   return (
     <p className={styles.wordCaption} data-wide={wide || undefined} style={{ opacity: pop, transform: `translateX(-50%) scale(${0.9 + pop * 0.1})` }}>
-      {group.map((word) => {
+      {group.map((word, position) => {
         const spoken = time >= word.from - 40;
         const current = spoken && time < word.to + 40;
         return (
-          <span key={word.from} data-now={current || undefined} data-said={spoken || undefined}>
-            {word.text.replace(/[.,]$/, "")}
+          <span key={`${index}-${position}`} data-now={current || undefined} data-said={spoken || undefined}>
+            {word.text.replace(/["“”]/g, "").replace(/[.,]$/, "")}
           </span>
         );
       })}

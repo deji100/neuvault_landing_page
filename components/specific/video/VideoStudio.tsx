@@ -9,7 +9,7 @@ import MeetingScene, { MEETING_CAPTIONS, MEETING_DURATION, MEETING_VOICE } from 
 import MapPlannerScene, { MAPPLANNER_CAPTIONS, MAPPLANNER_DURATION, MAPPLANNER_VOICE } from "./MapPlannerScene";
 import AiAppsScene, { AIAPPS_CAPTIONS, AIAPPS_DURATION, AIAPPS_VOICE } from "./AiAppsScene";
 import CloseScene, { CLOSE_CAPTIONS, CLOSE_DURATION, CLOSE_VOICE } from "./CloseScene";
-import { SHORTS, type SceneEntry } from "./shorts";
+import { SHORTS, WIDE_SHORTS, type SceneEntry } from "./shorts";
 import WordCaption, { captionWords } from "./WordCaption";
 import styles from "./video.module.css";
 
@@ -53,8 +53,9 @@ export default function VideoStudio() {
   const [short, setShort] = useState<string | null>(null);
   // What is being made: the wide intro video, or one of the tall shorts.
   const scenes = short ? SHORTS[short] : SCENES;
-  const STAGE_W = short ? 1080 : 1920;
-  const STAGE_H = short ? 1920 : 1080;
+  const tallStage = !!short && !WIDE_SHORTS.has(short);
+  const STAGE_W = tallStage ? 1080 : 1920;
+  const STAGE_H = tallStage ? 1920 : 1080;
   /** When each scene starts if they are played one after another. */
   const OFFSETS = useMemo(() => scenes.map((_, index) => scenes.slice(0, index).reduce((sum, scene) => sum + scene.duration, 0)), [scenes]);
   const TOTAL = OFFSETS[scenes.length - 1] + scenes[scenes.length - 1].duration;
@@ -84,12 +85,13 @@ export default function VideoStudio() {
     const frozen = Number(params.get("t"));
     setOptions({ clean, captions: params.get("captions") !== "0", words: params.get("captions") === "words", ready: true });
     const wantedShort = params.get("short");
-    const tall = wantedShort && SHORTS[wantedShort] ? wantedShort : null;
-    setShort(tall);
-    const count = tall ? SHORTS[tall].length : SCENES.length;
+    const chosen = wantedShort && SHORTS[wantedShort]?.length ? wantedShort : null;
+    const tall = chosen && !WIDE_SHORTS.has(chosen) ? chosen : null;
+    setShort(chosen);
+    const count = chosen ? SHORTS[chosen].length : SCENES.length;
     const wanted = Number(params.get("scene")) - 1;
     // A short is watched whole unless one of its scenes is asked for.
-    if (params.get("scene") === "all" || (tall && !params.has("scene"))) setPicked(ALL);
+    if (params.get("scene") === "all" || (chosen && !params.has("scene"))) setPicked(ALL);
     else if (Number.isInteger(wanted) && wanted >= 0 && wanted < count) setPicked(wanted);
     if (params.has("t") && Number.isFinite(frozen)) { clock.current = Math.max(0, frozen); setTime(clock.current); }
     // A browser will not play sound until the page has been clicked, so playback
@@ -163,7 +165,7 @@ export default function VideoStudio() {
       {/* Keep the dev-server badge out of recordings. */}
       {options.clean ? <style>{"nextjs-portal{display:none!important}"}</style> : null}
       <div className={styles.stageBox} style={{ width: STAGE_W * scale, height: STAGE_H * scale }}>
-        <div className={styles.stage} data-vertical={short ? true : undefined} style={{ width: STAGE_W, height: STAGE_H, transform: `scale(${scale})` }}>
+        <div className={styles.stage} data-vertical={tallStage ? true : undefined} style={{ width: STAGE_W, height: STAGE_H, transform: `scale(${scale})` }}>
           <div className={styles.picture}>
           {staged.map((index) => {
               const { Scene, name } = scenes[index];
@@ -176,7 +178,7 @@ export default function VideoStudio() {
             })}
           </div>
           {caption ? <p key={caption.text} className={styles.caption}>{caption.text}</p> : null}
-          {words && options.captions ? <WordCaption words={words} time={sceneTime} wide={banded} /> : null}
+          {words && options.captions ? <WordCaption words={words} time={sceneTime} wide={banded || (!!short && !tallStage)} /> : null}
         </div>
       </div>
       {voice ? <audio key={voice.src} ref={audio} src={voice.src} preload="auto" /> : null}
