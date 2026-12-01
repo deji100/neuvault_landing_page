@@ -17,6 +17,8 @@ export const TITLE_VOICE = voice ? { src: voice.src, startsAt: LEAD } : null;
 export const TITLE_DURATION = LEAD + (voice?.duration ?? 6300) + TAIL;
 export const TITLE_CAPTIONS: Array<{ from: number; to: number; text: string }> = [];
 const T = { name: word(0, 50), mac: word(2, 760), windows: word(7, 2740), organizes: word(12, 4800) };
+/** The scene's moments and its voice lead-in, for a camera that follows them. */
+export const TITLE_MARKS = { ...T, lead: LEAD };
 
 const ease = (x: number) => (x <= 0 ? 0 : x >= 1 ? 1 : x * x * (3 - 2 * x));
 const rise = (time: number, at: number, span = 420) => ease((time - at) / span);

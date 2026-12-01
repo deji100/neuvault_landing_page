@@ -21,6 +21,8 @@ export const MAPPLANNER_VOICE = voice ? { src: voice.src, startsAt: LEAD } : nul
 export const MAPPLANNER_DURATION = LEAD + (voice?.duration ?? 8400) + TAIL;
 const PLANNER_FROM = word(7, 2150);
 const SHARE_FROM = word(15, 4320);
+/** The scene's moments and its voice lead-in, for a camera that follows them. */
+export const MAPPLANNER_MARKS = { lead: LEAD, on: word(3, 1210), map: word(6, 1810), planner: PLANNER_FROM, tasks: word(11, 3010), yourPlanner: word(14, 3770), share: SHARE_FROM, shareWord: word(18, 5140), whole: word(20, 5690), files: word(24, 6830), inside: word(27, 7810) };
 export const MAPPLANNER_CAPTIONS = [
   { from: word(0, 70), to: PLANNER_FROM - 80, text: "Link related files on a Vault Map," },
   { from: PLANNER_FROM, to: SHARE_FROM - 80, text: "and turn them into tasks in your Planner." },

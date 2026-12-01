@@ -1,3 +1,6 @@
+import CloseTall, { CLOSE_TALL_DURATION, CLOSE_TALL_VOICE } from "./CloseTall";
+import MapPlannerScene, { MAPPLANNER_DURATION, MAPPLANNER_MARKS as P, MAPPLANNER_VOICE } from "./MapPlannerScene";
+import TitleScene, { TITLE_DURATION, TITLE_MARKS as TT, TITLE_VOICE } from "./TitleScene";
 import CloseShort, { CLOSE_SHORT_CAPTIONS, CLOSE_SHORT_DURATION, CLOSE_SHORT_VOICE } from "./CloseShort";
 import DownloadsScene, { DOWNLOADS_CAPTIONS, DOWNLOADS_DURATION, DOWNLOADS_MARKS as D, DOWNLOADS_VOICE } from "./DownloadsScene";
 import PanShot, { FAR_ZOOM, MIN_ZOOM, type CameraKey } from "./PanShot";
@@ -123,6 +126,35 @@ const AiAppsPan = ({ time }: { time: number }) => (
   <PanShot time={time} keys={AIAPPS_KEYS} minZoom={FAR_ZOOM}><AiAppsScene time={time} /></PanShot>
 );
 
+// ---- The title: the name and the line, then along the files as they fall into groups ----
+const TITLE_KEYS: CameraKey[] = [
+  // The line is as wide as the frame can hold, so the frame stays on it and eases in.
+  [0, 960, 540, 1.08],
+  [TT.organizes, 960, 540, 1.1],
+  [TITLE_DURATION, 960, 550, 1.14],
+];
+const TitlePan = ({ time }: { time: number }) => (
+  <PanShot time={time} keys={TITLE_KEYS} minZoom={FAR_ZOOM}><TitleScene time={time} /></PanShot>
+);
+
+// ---- Vault Map and Planner ----
+const MAPPLANNER_KEYS: CameraKey[] = [
+  [0, 740, 500, 1.14],                     // the PDF and the itinerary
+  [P.on, 740, 500, 1.16],                  // the first link is drawn between them
+  [P.map + 250, 1218, 500, 1.3],           // the second, to the checklist
+  [P.planner - 1, 1218, 500, 1.3],
+  [P.planner, 1095, 430, 1.1],             // cut: a Planner task
+  [P.yourPlanner, 1095, 430, 1.12],
+  [P.share - 1, 1095, 430, 1.12],
+  [P.share, 1470, 320, 1.3],               // cut: the map's Share button
+  [P.whole, 960, 500, 1.22],               // the export window
+  [P.inside, 960, 520, 1.3],
+  [MAPPLANNER_DURATION, 960, 540, 1.12],   // the whole map
+];
+const MapPlannerPan = ({ time }: { time: number }) => (
+  <PanShot time={time} keys={MAPPLANNER_KEYS} minZoom={FAR_ZOOM}><MapPlannerScene time={time} /></PanShot>
+);
+
 /** Every pan short opens on the same hook and ends on the same close. */
 const hookEntry = (): SceneEntry => ({
   name: "Hook", Scene: HookPan, duration: DOWNLOADS_DURATION - HOOK_SKIP, captions: [],
@@ -142,6 +174,17 @@ export const SHORTS: Record<string, SceneEntry[]> = {
     hookEntry(),
     { name: "Reminders", Scene: RemindersPan, duration: REMINDERS_DURATION, voice: REMINDERS_VOICE, captions: [], words: captionWords(4, R.lead) },
     closeEntry(),
+  ],
+  // The whole intro video, tall: every scene, at its full length.
+  "full-pan": [
+    hookEntry(),
+    { name: "Title", Scene: TitlePan, duration: TITLE_DURATION, voice: TITLE_VOICE, captions: [] },
+    { name: "Organizing", Scene: OrganizePan, duration: ORGANIZE_DURATION, voice: ORGANIZE_VOICE, captions: [], words: captionWords(3, O.lead) },
+    { name: "Reminders", Scene: RemindersPan, duration: REMINDERS_DURATION, voice: REMINDERS_VOICE, captions: [], words: captionWords(4, R.lead) },
+    { name: "Meetings", Scene: MeetingPan, duration: MEETING_DURATION, voice: MEETING_VOICE, captions: [], words: captionWords(5, M.lead) },
+    { name: "Vault Map and Planner", Scene: MapPlannerPan, duration: MAPPLANNER_DURATION, voice: MAPPLANNER_VOICE, captions: [], words: captionWords(6, P.lead) },
+    { name: "ChatGPT and Claude", Scene: AiAppsPan, duration: AIAPPS_DURATION, voice: AIAPPS_VOICE, captions: [], words: captionWords(7, A.lead) },
+    { name: "Close", Scene: CloseTall, duration: CLOSE_TALL_DURATION, voice: CLOSE_TALL_VOICE, captions: [] },
   ],
   "organizing-pan": [
     hookEntry(),

@@ -276,3 +276,14 @@
 /* The wide video with word captions: the shorts' style, where the caption bar sits. */
 .picture{position:absolute;left:0;top:0;width:100%;height:100%}
 .wordCaption[data-wide]{top:auto;bottom:86px;max-width:1800px;flex-wrap:nowrap;column-gap:.3em;font-size:66px;line-height:1.1;-webkit-text-stroke:8px #0b0b0f;text-shadow:0 6px 22px rgba(0,0,0,.6)}
+
+/* The full close, tall: the promise, then the brand. */
+.tallPromise{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;padding-top:250px}
+.tallPromise p{margin:0;font-size:92px;font-weight:650;line-height:1.14;letter-spacing:-.022em}
+.tallPromise p.tallSoft{color:#64d2ff;font-size:80px}
+.tallDevices{position:relative;display:flex;align-items:flex-end;gap:10px;margin-bottom:44px;color:#c7c7cc}
+.tallDevices span{position:absolute;left:118px;top:84px;color:#30d158}
+.tallBackup{display:flex;flex-direction:column;align-items:center;gap:16px;margin:64px 0 44px;padding:38px 56px;border-radius:36px;background:#14171d;border:2px solid #2a2f3a;color:#64d2ff}
+.tallBackup strong{font-size:48px;font-weight:650;color:#f5f5f7}
+.tallBackup em{display:flex;align-items:center;gap:14px;padding:12px 26px;border-radius:999px;border:3px solid #3a3e49;font-style:normal;font-size:36px;font-weight:600;color:#98989d}
+.tallBrandWrap{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;padding-top:400px}
