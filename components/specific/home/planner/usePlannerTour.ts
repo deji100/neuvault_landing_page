@@ -34,15 +34,18 @@ const PATH: [
     [at(92500), "nova-close"], [at(94000), "nova-close"], [at(98000), "stage-doing"],
     [at(99800), "tab-month"], [at(100000), "tab-month"], [at(106000), "tab-month"],
 ];
-export function usePlannerTour() {
+/** `stageTime` hands the clock to the caller (the dev-only video studio); the home page passes nothing. */
+export function usePlannerTour(stageTime?: number) {
+    const staged = stageTime !== undefined;
     const sectionRef = useRef<HTMLElement>(null), viewportRef = useRef<HTMLDivElement>(null), canvasRef = useRef<HTMLDivElement>(null);
     const clock = useRef(0), positions = useRef<Record<string, {
         x: number;
         y: number;
     }>>({});
-    const [time, setTime] = useState(0), [playing, setPlaying] = useState(true), [reduced, setReduced] = useState(false);
+    const [ownTime, setTime] = useState(0), [playing, setPlaying] = useState(true), [reduced, setReduced] = useState(false);
+    const time = stageTime ?? ownTime;
     const scale = useDemoScale(viewportRef);
-    const visible = useDemoFocus("planner-demo", viewportRef);
+    const visible = useDemoFocus("planner-demo", viewportRef) || staged;
     const chapter = PLANNER_CHAPTERS.reduce((current, step, index) => time >= step.at ? index : current, 0);
     const view = PLANNER_CHAPTERS[chapter].view;
     const dialog: "create" | "edit" | null = time >= at(2600) && time < at(13200) ? "create" : time >= at(26000) && time < at(29900) ? "edit" : null;
@@ -80,7 +83,7 @@ export function usePlannerTour() {
         }
     }, [view, dialog, picker, scale, moved, stage, scheduled, novaPhase]);
     useEffect(() => {
-        if (!playing || !visible)
+        if (!playing || !visible || staged)
             return;
         let frame: number, previous = 0;
         const tick = (now: number) => { if (document.hidden)
@@ -97,7 +100,7 @@ export function usePlannerTour() {
         } frame = requestAnimationFrame(tick); };
         frame = requestAnimationFrame(tick);
         return () => cancelAnimationFrame(frame);
-    }, [playing, visible]);
+    }, [playing, visible, staged]);
     function seek(value: number, resume = false) { clock.current = value; setTime(value); setPlaying(resume); }
     function showView(next: PlannerView) { seek(PLANNER_CHAPTERS.find(c => c.view === next)!.at); }
     let next = PATH.findIndex(p => p[0] > time);

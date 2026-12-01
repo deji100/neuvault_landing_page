@@ -73,16 +73,24 @@ function cursorAt(time: number, targets: Record<string, Point>) {
     const eased = p * p * (3 - 2 * p);
     return { x: start.x + (end.x - start.x) * eased, y: start.y + (end.y - start.y) * eased };
 }
-export default function CaptureDemo() {
+/**
+ * `stageTime` hands the tour's clock to the caller (the dev-only video studio):
+ * the desktop is drawn at that tour time with no heading, chapters or playback
+ * bar, and nothing plays by itself. The home page passes nothing and is unchanged.
+ */
+export default function CaptureDemo({ stageTime }: { stageTime?: number } = {}) {
+    const staged = stageTime !== undefined;
     const sectionRef = useRef<HTMLElement>(null);
     const viewportRef = useRef<HTMLDivElement>(null);
     const canvasRef = useRef<HTMLDivElement>(null);
     const timeRef = useRef(0);
     const targetsRef = useRef<Record<string, Point>>({});
-    const [time, setTime] = useState(0);
+    const [ownTime, setTime] = useState(0);
+    const time = stageTime ?? ownTime;
     const [audioSeekVersion, setAudioSeekVersion] = useState(0);
     const [playing, setPlaying] = useState(true);
-    const visible = useDemoFocus("capture", viewportRef);
+    const focused = useDemoFocus("capture", viewportRef);
+    const visible = focused || staged;
     const [reducedMotion, setReducedMotion] = useState(false);
     const scale = useDemoScale(viewportRef);
     const step = STEPS.reduce((current, chapter, index) => time >= chapter.at ? index : current, 0);
@@ -144,7 +152,7 @@ export default function CaptureDemo() {
         });
     }, [page, scale, autoImportOpen, audioPhase, pdfScene]);
     useEffect(() => {
-        if (!playing || !visible)
+        if (!playing || !visible || staged)
             return;
         let frame: number;
         let previous = 0;
@@ -166,21 +174,25 @@ export default function CaptureDemo() {
         };
         frame = requestAnimationFrame(tick);
         return () => cancelAnimationFrame(frame);
-    }, [playing, visible]);
+    }, [playing, visible, staged]);
     function seek(value: number, resume = false, preserveAudio = false) { if (!preserveAudio) setAudioSeekVersion(version => version + 1); timeRef.current = value; setTime(value); setPlaying(resume); }
     function navigate(next: DemoPage) { const chapter = next === "vault" && time >= T.notesStart ? STEPS[STEPS.length - 1] : STEPS.find(s => s.page === next)!; seek(chapter.at); }
     const cursor = cursorAt(time, targetsRef.current);
     const clicking = [T.homeStart, T.autoImportOpen, 3000, 6200, T.queueStart, T.pdfVault, T.policyGroupOpen, T.policySubgroupOpen, T.docDetails, T.docPreview, T.docClose, T.queueReturn, T.notesStart, T.audioPlayback, T.noteSaved, T.entertainmentOpen, T.podcastsOpen, T.documentOpen].some(at => Math.abs(time - at) < 190);
-    return <section className={styles.section} id="capture" ref={sectionRef} aria-labelledby="capture-title">
-    <div className={styles.heading}><p className={styles.eyebrow}><span>01</span> CAPTURE &amp; ORGANIZE</p><h2 id="capture-title">Your notes and files.<br /><span>Organized for you.</span></h2><p>Save notes, files and links. Let AI summarize and sort them, or turn recordings into searchable transcripts.</p></div>
-    <DemoViewer label="Note & Voice"><div className={styles.demoTop}><span><i className={styles.liveDot}/>Inside NeuVault Desktop</span><span className={styles.demoLabel}>Product tour</span></div>
+    const desktop = (
       <div className={styles.viewport} ref={viewportRef} style={{ height: HEIGHT * scale }}>
         <div className={`nv-capture-desktop ${styles.canvas}`} ref={canvasRef} style={{ transform: `scale(${scale})`, "--demo-scale": scale } as CSSProperties}>
-          <DesktopInterface page={page} time={time} reduced={reducedMotion} onNavigate={navigate} audioActive={playing && visible} audioVisible={visible} onAudioInteract={onAudioInteract} seekTour={seek} audioSeekVersion={audioSeekVersion}/>
+          <DesktopInterface page={page} time={time} reduced={reducedMotion} onNavigate={navigate} audioActive={playing && visible && !staged} audioVisible={visible} onAudioInteract={onAudioInteract} seekTour={seek} audioSeekVersion={audioSeekVersion}/>
           {docWanted && <iframe ref={docFrame} className={styles.docFrame} data-open={docPhase !== "closed"} src={`/desktop-tour/capture-doc/index.html?v=${docBuild.version}`} title="NeuVault document details and preview" tabIndex={-1} aria-hidden={docPhase === "closed"}/>}
           {!reducedMotion && <div className={styles.cursor} aria-hidden="true" style={{ left: cursor.x, top: cursor.y }}><MousePointer2 size={30} fill="white" stroke="#101113" strokeWidth={1.5}/>{clicking && <span />}</div>}
         </div>
       </div>
+    );
+    if (staged) return desktop;
+    return <section className={styles.section} id="capture" ref={sectionRef} aria-labelledby="capture-title">
+    <div className={styles.heading}><p className={styles.eyebrow}><span>01</span> CAPTURE &amp; ORGANIZE</p><h2 id="capture-title">Your notes and files.<br /><span>Organized for you.</span></h2><p>Save notes, files and links. Let AI summarize and sort them, or turn recordings into searchable transcripts.</p></div>
+    <DemoViewer label="Note & Voice"><div className={styles.demoTop}><span><i className={styles.liveDot}/>Inside NeuVault Desktop</span><span className={styles.demoLabel}>Product tour</span></div>
+      {desktop}
       <div className={styles.playback}><button type="button" onClick={() => time >= DURATION ? seek(0, true) : setPlaying(!playing)} aria-label={playing ? "Pause capture tour" : time >= DURATION ? "Restart capture tour" : "Play capture tour"}>{playing ? <Pause size={16}/> : <Play size={16}/>}</button><input type="range" aria-label="Capture tour progress" min={0} max={DURATION} step={100} value={time} onChange={e => seek(Number(e.target.value))}/><span>{Math.floor(time / 1000 / TOUR_RATE).toString().padStart(2, "0")} / {Math.round(DURATION / 1000 / TOUR_RATE)}s</span><button type="button" onClick={() => seek(0, true)} aria-label="Replay capture tour"><RotateCcw size={16}/></button></div>
     </DemoViewer>
   </section>;

@@ -49,3 +49,6 @@ skills-lock.json
 
 /.native-reminders-build/
 /.native-capture-doc-build/
+
+# Voiceover recordings for the dev-only /video page
+/public/video-studio/
