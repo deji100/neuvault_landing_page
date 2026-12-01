@@ -34,6 +34,8 @@ const ASKS = [
 ];
 /** NeuVault's answer lands a moment after each request. */
 const REPLY = 420;
+/** The scene's moments and its voice lead-in, for a camera that follows them. */
+export const AIAPPS_MARKS = { ...T, lead: LEAD, asks: ASKS.map((item) => item.at), reply: REPLY };
 
 const ease = (x: number) => (x <= 0 ? 0 : x >= 1 ? 1 : x * x * (3 - 2 * x));
 const rise = (time: number, at: number, span = 360) => ease((time - at) / span);

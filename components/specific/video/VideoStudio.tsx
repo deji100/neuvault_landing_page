@@ -1,5 +1,5 @@
 "use client";
-import { useCallback, useEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { Pause, Play, RotateCcw } from "lucide-react";
 import DownloadsScene, { DOWNLOADS_CAPTIONS, DOWNLOADS_DURATION, DOWNLOADS_VOICE } from "./DownloadsScene";
 import TitleScene, { TITLE_CAPTIONS, TITLE_DURATION, TITLE_VOICE } from "./TitleScene";
@@ -9,6 +9,8 @@ import MeetingScene, { MEETING_CAPTIONS, MEETING_DURATION, MEETING_VOICE } from 
 import MapPlannerScene, { MAPPLANNER_CAPTIONS, MAPPLANNER_DURATION, MAPPLANNER_VOICE } from "./MapPlannerScene";
 import AiAppsScene, { AIAPPS_CAPTIONS, AIAPPS_DURATION, AIAPPS_VOICE } from "./AiAppsScene";
 import CloseScene, { CLOSE_CAPTIONS, CLOSE_DURATION, CLOSE_VOICE } from "./CloseScene";
+import { SHORTS, type SceneEntry } from "./shorts";
+import WordCaption from "./WordCaption";
 import styles from "./video.module.css";
 
 /**
@@ -17,11 +19,13 @@ import styles from "./video.module.css";
  *   /video               scene 1 with playback controls
  *   /video?scene=2       another scene
  *   /video?scene=all     every scene, one after another
+ *   /video?short=reminders       a short, tall (1080×1920) video for phones
+ *   /video?short=reminders-pan   the same story, filmed as a tall frame moving over the wide scenes
  *   /video?clean=1       no controls: what gets recorded
  *   /video?captions=0    without the on-screen caption
  *   /video?t=4200        frozen at 4.2 s, for checking a single frame
  */
-const SCENES = [
+const SCENES: SceneEntry[] = [
   { name: "Downloads", Scene: DownloadsScene, duration: DOWNLOADS_DURATION, voice: DOWNLOADS_VOICE, captions: DOWNLOADS_CAPTIONS },
   { name: "Title", Scene: TitleScene, duration: TITLE_DURATION, voice: TITLE_VOICE, captions: TITLE_CAPTIONS },
   { name: "Organizing", Scene: OrganizeScene, duration: ORGANIZE_DURATION, voice: ORGANIZE_VOICE, captions: ORGANIZE_CAPTIONS },
@@ -31,12 +35,7 @@ const SCENES = [
   { name: "ChatGPT and Claude", Scene: AiAppsScene, duration: AIAPPS_DURATION, voice: AIAPPS_VOICE, captions: AIAPPS_CAPTIONS },
   { name: "Close", Scene: CloseScene, duration: CLOSE_DURATION, voice: CLOSE_VOICE, captions: CLOSE_CAPTIONS },
 ];
-/** When each scene starts if they are played one after another. */
-const OFFSETS = SCENES.map((_, index) => SCENES.slice(0, index).reduce((sum, scene) => sum + scene.duration, 0));
-const TOTAL = OFFSETS[SCENES.length - 1] + SCENES[SCENES.length - 1].duration;
 const ALL = -1;
-const STAGE_W = 1920;
-const STAGE_H = 1080;
 
 const stamp = (ms: number) => `${Math.floor(ms / 60000)}:${String(Math.floor(ms / 1000) % 60).padStart(2, "0")}`;
 
@@ -50,15 +49,23 @@ export default function VideoStudio() {
   const [scale, setScale] = useState(0.5);
   const [options, setOptions] = useState({ clean: false, captions: true, ready: false });
   const [picked, setPicked] = useState(0);
+  const [short, setShort] = useState<string | null>(null);
+  // What is being made: the wide intro video, or one of the tall shorts.
+  const scenes = short ? SHORTS[short] : SCENES;
+  const STAGE_W = short ? 1080 : 1920;
+  const STAGE_H = short ? 1920 : 1080;
+  /** When each scene starts if they are played one after another. */
+  const OFFSETS = useMemo(() => scenes.map((_, index) => scenes.slice(0, index).reduce((sum, scene) => sum + scene.duration, 0)), [scenes]);
+  const TOTAL = OFFSETS[scenes.length - 1] + scenes[scenes.length - 1].duration;
   const all = picked === ALL;
-  const span = all ? TOTAL : SCENES[picked].duration;
+  const span = all ? TOTAL : scenes[picked].duration;
   // In "all scenes" the scene on stage is whichever one the position falls in.
   const sceneIndex = all ? Math.max(0, OFFSETS.findLastIndex((offset) => time >= offset)) : picked;
   const sceneTime = all ? time - OFFSETS[sceneIndex] : time;
-  const { voice, captions } = SCENES[sceneIndex];
+  const { voice, captions, words } = scenes[sceneIndex];
   // The scene after this one is drawn out of sight while this one plays, so its
   // app screens have loaded by the time it is needed.
-  const staged = all && sceneIndex + 1 < SCENES.length ? [sceneIndex, sceneIndex + 1] : [sceneIndex];
+  const staged = all && sceneIndex + 1 < scenes.length ? [sceneIndex, sceneIndex + 1] : [sceneIndex];
 
   const seek = useCallback((value: number, resume = false) => {
     clock.current = Math.max(0, Math.min(span, value));
@@ -71,9 +78,14 @@ export default function VideoStudio() {
     const clean = params.get("clean") === "1";
     const frozen = Number(params.get("t"));
     setOptions({ clean, captions: params.get("captions") !== "0", ready: true });
+    const wantedShort = params.get("short");
+    const tall = wantedShort && SHORTS[wantedShort] ? wantedShort : null;
+    setShort(tall);
+    const count = tall ? SHORTS[tall].length : SCENES.length;
     const wanted = Number(params.get("scene")) - 1;
-    if (params.get("scene") === "all") setPicked(ALL);
-    else if (Number.isInteger(wanted) && wanted >= 0 && wanted < SCENES.length) setPicked(wanted);
+    // A short is watched whole unless one of its scenes is asked for.
+    if (params.get("scene") === "all" || (tall && !params.has("scene"))) setPicked(ALL);
+    else if (Number.isInteger(wanted) && wanted >= 0 && wanted < count) setPicked(wanted);
     if (params.has("t") && Number.isFinite(frozen)) { clock.current = Math.max(0, frozen); setTime(clock.current); }
     // A browser will not play sound until the page has been clicked, so playback
     // waits at the first frame for the play button. The clean version is recorded
@@ -81,7 +93,7 @@ export default function VideoStudio() {
     else if (clean) setPlaying(true);
     const fit = () => {
       const reserve = clean ? 0 : 64;
-      setScale(Math.min(innerWidth / STAGE_W, (innerHeight - reserve) / STAGE_H));
+      setScale(Math.min(innerWidth / (tall ? 1080 : 1920), (innerHeight - reserve) / (tall ? 1920 : 1080)));
     };
     fit();
     addEventListener("resize", fit);
@@ -93,8 +105,9 @@ export default function VideoStudio() {
   useEffect(() => {
     const element = audio.current;
     if (!element || !voice) return;
-    const at = (sceneTime - voice.startsAt) / 1000;
-    const inVoice = at >= 0 && at < (element.duration || Infinity);
+    // A clip can start part-way into its recording (`clipFrom`).
+    const at = (sceneTime - voice.startsAt + (voice.clipFrom ?? 0)) / 1000;
+    const inVoice = sceneTime >= voice.startsAt && at < (element.duration || Infinity);
     if (!playing || !inVoice) { if (!element.paused) element.pause(); return; }
     if (Math.abs(element.currentTime - at) > 0.18) element.currentTime = at;
     if (element.paused) element.play().then(() => setSilent(false)).catch(() => setSilent(true));
@@ -124,17 +137,19 @@ export default function VideoStudio() {
     host.__nvSeek = (ms) => seek(ms);
     host.__nvTimeline = {
       total: TOTAL,
-      scenes: SCENES.map((scene, index) => ({ name: scene.name, offset: OFFSETS[index], duration: scene.duration, voice: scene.voice })),
+      width: STAGE_W,
+      height: STAGE_H,
+      scenes: scenes.map((scene, index) => ({ name: scene.name, offset: OFFSETS[index], duration: scene.duration, voice: scene.voice })),
     };
     return () => { delete host.__nvSeek; delete host.__nvTimeline; };
-  }, [seek]);
+  }, [seek, scenes, OFFSETS, TOTAL, STAGE_W, STAGE_H]);
 
   const pick = (next: number) => {
     setPicked(next);
     clock.current = 0;
     setTime(0);
     setPlaying(true);
-    history.replaceState(null, "", `?scene=${next === ALL ? "all" : next + 1}`);
+    history.replaceState(null, "", `?${short ? `short=${short}&` : ""}scene=${next === ALL ? "all" : next + 1}`);
   };
   const caption = options.captions ? captions.find((c) => sceneTime >= c.from && sceneTime < c.to) : undefined;
 
@@ -143,9 +158,9 @@ export default function VideoStudio() {
       {/* Keep the dev-server badge out of recordings. */}
       {options.clean ? <style>{"nextjs-portal{display:none!important}"}</style> : null}
       <div className={styles.stageBox} style={{ width: STAGE_W * scale, height: STAGE_H * scale }}>
-        <div className={styles.stage} style={{ transform: `scale(${scale})` }}>
+        <div className={styles.stage} data-vertical={short ? true : undefined} style={{ width: STAGE_W, height: STAGE_H, transform: `scale(${scale})` }}>
           {staged.map((index) => {
-            const { Scene, name } = SCENES[index];
+            const { Scene, name } = scenes[index];
             const onStage = index === sceneIndex;
             return (
               <div key={name} className={styles.layer} style={{ visibility: onStage ? "visible" : "hidden" }} aria-hidden={!onStage}>
@@ -154,6 +169,7 @@ export default function VideoStudio() {
             );
           })}
           {caption ? <p key={caption.text} className={styles.caption}>{caption.text}</p> : null}
+          {words && options.captions ? <WordCaption words={words} time={sceneTime} /> : null}
         </div>
       </div>
       {voice ? <audio key={voice.src} ref={audio} src={voice.src} preload="auto" /> : null}
@@ -161,7 +177,7 @@ export default function VideoStudio() {
         <div className={styles.controls}>
           <select className={styles.scenePick} aria-label="Scene" value={picked} onChange={(e) => pick(Number(e.target.value))}>
             <option value={ALL}>All scenes</option>
-            {SCENES.map((scene, index) => <option key={scene.name} value={index}>Scene {index + 1} · {scene.name}</option>)}
+            {scenes.map((scene, index) => <option key={scene.name} value={index}>Scene {index + 1} · {scene.name}</option>)}
           </select>
           <button type="button" onClick={() => (time >= span ? seek(0, true) : setPlaying(!playing))} aria-label={playing ? "Pause" : "Play"}>
             {playing ? <Pause size={16} /> : <Play size={16} />}

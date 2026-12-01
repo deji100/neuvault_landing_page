@@ -41,6 +41,9 @@ const PINS: Array<[number, number]> = [
   [ORGANIZE_DURATION, D.docPreview + (ORGANIZE_DURATION - word(22, 7320))],
 ];
 
+/** The scene's moments and its voice lead-in, for a camera that follows them. */
+export const ORGANIZE_MARKS = { lead: LEAD, add: word(0, 120), point: word(3, 670), folder: word(8, 1690), ai: word(9, 2500), summarizes: word(12, 3550), files: word(14, 5000), where: word(17, 5540), belongs: word(19, 5930), original: word(20, 6500), stays: word(22, 7320) };
+
 export function tourTimeAt(time: number) {
   for (let i = 1; i < PINS.length; i += 1) {
     const [toScene, toTour] = PINS[i];

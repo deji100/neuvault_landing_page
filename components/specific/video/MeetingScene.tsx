@@ -39,6 +39,9 @@ const T = {
   labels: word(35, 12050),   // "labels": Speaker 1 and 2 become Maya and Daniel
 };
 
+/** The scene's moments and its voice lead-in, for a camera that follows them. */
+export const MEETING_MARKS = { ...T, lead: LEAD, device: word(3, 950) };
+
 const ease = (x: number) => (x <= 0 ? 0 : x >= 1 ? 1 : x * x * (3 - 2 * x));
 const rise = (time: number, at: number, span = 380) => ease((time - at) / span);
 

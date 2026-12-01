@@ -212,3 +212,63 @@
 /* One scene's place on the stage. The next scene waits in its own layer, out of sight. */
 .layer{position:absolute;inset:0}
 .clock{min-width:150px}
+
+/* The tall (phone) version of the file window: no sidebar, six columns, larger. */
+.finder[data-vertical] .sidebar,.finder[data-vertical] .viewPill,.finder[data-vertical] .toolIcons,.finder[data-vertical] .toolSpacer{display:none}
+.finder[data-vertical] .toolbar{left:0;height:236px;flex-wrap:wrap;align-content:center;gap:22px 18px;padding:0 28px}
+.finder[data-vertical] .toolbar strong{font-size:44px;flex:1}
+.finder[data-vertical] .navPill{height:66px;gap:26px;padding:0 22px;border-radius:33px}
+.finder[data-vertical] .search{width:100%;height:76px;border-radius:38px;padding:0 26px;gap:14px}
+.finder[data-vertical] .search svg{width:30px;height:30px}
+.finder[data-vertical] .placeholder,.finder[data-vertical] .query{font-size:30px}
+.finder[data-vertical] .caret{height:36px;margin-left:-10px;width:2.5px}
+.finder[data-vertical] .files{left:0;top:236px}
+.finder[data-vertical] .grid{zoom:1.36;grid-template-columns:repeat(6,129.5px);padding-left:8.5px}
+.finder[data-vertical] .empty{padding-bottom:520px}
+.finder[data-vertical] .empty strong{font-size:68px}
+.finder[data-vertical] .empty span{font-size:30px}
+.finder[data-vertical] .empty svg{width:140px;height:140px}
+.finder[data-vertical] .note{padding:22px 28px;border-radius:22px}
+.finder[data-vertical] .note strong{font-size:36px}
+.finder[data-vertical] .note span{font-size:28px}
+
+/* Tall (1080×1920) scenes for phone-first video. The bottom fifth is left clear of
+   anything important: the apps that play these put their own buttons there. */
+.stage[data-vertical] .caption{bottom:420px;width:max-content;max-width:960px;padding:26px 36px;border-radius:28px;font-size:56px;line-height:1.2;white-space:normal;text-align:center}
+.shortScene{position:absolute;inset:0;background:radial-gradient(900px 900px at 50% 36%,#17202b 0%,#0b0b0f 72%);color:#f5f5f7;font-family:-apple-system,BlinkMacSystemFont,"SF Pro Display","Helvetica Neue",Arial,sans-serif}
+.shortHead{position:absolute;left:44px;right:44px;top:70px;display:flex;align-items:center;gap:20px}
+.shortHead strong{font-size:54px;font-weight:700;letter-spacing:-.02em}
+.shortHead>span:not(:global(.app-logo)){margin-left:auto;padding:12px 26px;border-radius:999px;background:#2a2110;color:#ffb340;font-size:32px;font-weight:650}
+.shortApp{position:absolute;left:0;top:196px;width:1080px;height:1100px;overflow:hidden;border-top:1px solid rgba(255,255,255,.1);border-bottom:1px solid rgba(255,255,255,.1)}
+.tallLadder{position:absolute;inset:0;display:flex;justify-content:center;padding-top:214px;background:rgba(6,7,10,.84)}
+.tallLadderCard{width:980px;height:max-content;padding:44px 48px 40px;border-radius:38px;background:#14171d;border:1px solid #2a2f3a;box-shadow:0 40px 110px rgba(0,0,0,.6)}
+.tallLadderCard .ladderDoc{margin-bottom:40px}
+.tallLadderCard .ladderDoc span{width:88px;height:88px;border-radius:22px}
+.tallLadderCard .ladderDoc strong{font-size:50px}
+.tallLadderCard .ladderDoc em{font-size:33px}
+.tallSteps{position:relative;display:flex;flex-direction:column;gap:30px}
+.tallLine{position:absolute;left:50px;top:50px;bottom:50px;width:5px;margin-left:-2.5px;border-radius:3px;background:#2a2f3a;transform-origin:50% 0}
+.tallStep{position:relative;display:flex;align-items:center;gap:30px}
+.tallStep span{display:grid;place-items:center;flex:none;width:100px;height:100px;border-radius:50%;background:#2a2110;border:4px solid #ffb340;color:#ffb340}
+.tallStep strong{font-size:46px;font-weight:650;letter-spacing:-.012em}
+.tallStep em{margin-left:auto;font-style:normal;font-size:40px;font-weight:500;color:#98989d}
+.tallStep[data-due] span{background:#ffb340;color:#1d1300}
+.tallClose{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;padding-top:400px;background:radial-gradient(900px 900px at 50% 34%,#17202b 0%,#0b0b0f 72%);color:#f5f5f7;font-family:-apple-system,BlinkMacSystemFont,"SF Pro Display","Helvetica Neue",Arial,sans-serif;text-align:center}
+.tallBrand{display:flex;flex-direction:column;align-items:center;gap:30px}
+.tallBrand strong{font-size:132px;font-weight:700;letter-spacing:-.03em;line-height:1}
+.tallFree{margin:50px 0 60px;font-size:88px;font-weight:650;letter-spacing:-.02em;color:#64d2ff}
+.tallPlatforms{display:grid;grid-template-columns:1fr 1fr;gap:24px;width:820px}
+.tallPlatforms span{padding:30px 0;border-radius:28px;background:#14171d;border:3px solid #2a2f3a;font-size:58px;font-weight:650}
+.tallUrl{margin:70px 0 0;font-size:68px;font-weight:650}
+.tallNote{position:absolute;left:90px;right:90px;bottom:330px;margin:0;font:500 31px/1.35 -apple-system,BlinkMacSystemFont,"SF Pro Text","Helvetica Neue",Arial,sans-serif;color:#8e8e93}
+
+/* A tall frame filming the wide scene. */
+.panShot{position:absolute;inset:0;overflow:hidden;background:#0b0b0f}
+.panWide{position:absolute;left:0;top:0;width:1920px;height:1080px;transform-origin:0 0;will-change:transform}
+.panVignette{position:absolute;inset:0;pointer-events:none;background:radial-gradient(120% 90% at 50% 45%,transparent 62%,rgba(0,0,0,.34) 100%)}
+
+/* Captions for short videos: a few big words, the spoken one picked out. Placed in the
+   part of the frame every app leaves clear (roughly the middle 900×1400 of 1080×1920). */
+.wordCaption{position:absolute;left:50%;top:1250px;margin:0;display:flex;flex-wrap:wrap;justify-content:center;column-gap:.3em;row-gap:0;width:max-content;max-width:960px;font:900 92px/1.1 -apple-system,BlinkMacSystemFont,"SF Pro Display","Helvetica Neue",Arial,sans-serif;letter-spacing:0;color:#fff;text-align:center;-webkit-text-stroke:9px #0b0b0f;paint-order:stroke fill;text-shadow:0 6px 22px rgba(0,0,0,.6);transform-origin:50% 50%}
+.wordCaption span{display:inline-block}
+.wordCaption span[data-now]{color:#ffd60a;transform:scale(1.05)}

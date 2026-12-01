@@ -36,30 +36,34 @@ const T = {
   clear: wordEnd(9, 3900) - 60,        // after "find it": search cleared, folder returns
   reveal: word(12, 4080),              // "renewal": the scan is singled out
 };
+/** The scene's moments and its voice lead-in, for a camera that follows them. */
+export const DOWNLOADS_MARKS = { ...T, lead: LEAD };
 export const DOWNLOADS_CAPTIONS = [
   { from: word(0, 60), to: word(4, 1650) - 80, text: "You saved the file." },
   { from: word(4, 1650), to: word(10, 3910) - 40, text: "Months later, you can't find it." },
   { from: word(10, 3910), to: DOWNLOADS_DURATION, text: "And the renewal date inside it passed last week." },
 ];
 
-const COLUMNS = 13;
-const GRID_LEFT = 232;
-const GRID_TOP = 112;
-const CELL_W = 129.5;
-const CELL_H = 150;
+/** Where things are on the stage: the wide video, and the tall one for phones. */
+type Layout = { columns: number; gridLeft: number; gridTop: number; filesTop: number; cellW: number; cellH: number; target: number; start: Point; drift: Point; field: Point; cursor: number };
+type Point = { x: number; y: number };
+const WIDE: Layout = { columns: 13, gridLeft: 232, gridTop: 112, filesTop: 92, cellW: 129.5, cellH: 150, target: TARGET_INDEX, start: { x: 1010, y: 640 }, drift: { x: 1060, y: 600 }, field: { x: 1668, y: 68 }, cursor: 1 };
+// The tall layout has no sidebar, six columns, and everything 1.36 times larger.
+const TALL_ZOOM = 1.36;
+const TALL: Layout = { columns: 6, gridLeft: 11.6, gridTop: 236 + 20 * TALL_ZOOM, filesTop: 236, cellW: 129.5 * TALL_ZOOM, cellH: 150 * TALL_ZOOM, target: 19, start: { x: 560, y: 1150 }, drift: { x: 620, y: 1040 }, field: { x: 330, y: 176 }, cursor: 1.6 };
+/** The same files, with the scan moved to where the tall layout points. */
+const TALL_FILES = DOWNLOAD_FILES.map((file, index) => (index === TALL.target ? DOWNLOAD_FILES[TARGET_INDEX] : index === TARGET_INDEX ? DOWNLOAD_FILES[TALL.target] : file));
 
 const ease = (x: number) => (x <= 0 ? 0 : x >= 1 ? 1 : x * x * (3 - 2 * x));
 const between = (time: number, from: number, to: number) => ease((time - from) / (to - from));
 const mix = (a: number, b: number, k: number) => a + (b - a) * k;
 
-function cursorAt(time: number) {
+function cursorAt(time: number, L: Layout) {
   const target = {
-    x: GRID_LEFT + (TARGET_INDEX % COLUMNS) * CELL_W + CELL_W / 2 + 44,
-    y: GRID_TOP + Math.floor(TARGET_INDEX / COLUMNS) * CELL_H + 118,
+    x: L.gridLeft + (L.target % L.columns) * L.cellW + L.cellW / 2 + 44 * L.cursor,
+    y: L.gridTop + Math.floor(L.target / L.columns) * L.cellH + 118 * L.cursor,
   };
-  const start = { x: 1010, y: 640 };
-  const drift = { x: 1060, y: 600 };
-  const field = { x: 1668, y: 68 };
+  const { start, drift, field } = L;
   if (time < T.toSearch) { const k = between(time, 0, T.toSearch); return { x: mix(start.x, drift.x, k), y: mix(start.y, drift.y, k) }; }
   if (time < T.clear) { const k = between(time, T.toSearch, T.click - 100); return { x: mix(drift.x, field.x, k), y: mix(drift.y, field.y, k) }; }
   const k = between(time, T.clear, T.reveal + 350);
@@ -97,18 +101,20 @@ const SIDEBAR: Array<{ title?: string; rows: Array<{ label: string; icon: React.
   ] },
 ];
 
-export default function DownloadsScene({ time }: { time: number }) {
+export default function DownloadsScene({ time, vertical = false }: { time: number; vertical?: boolean }) {
+  const L = vertical ? TALL : WIDE;
+  const files = vertical ? TALL_FILES : DOWNLOAD_FILES;
   const letters = Math.min(QUERY.length, Math.floor(((time - T.typeFrom) / (T.typeTo - T.typeFrom)) * QUERY.length) + 1);
   const typed = time < T.typeFrom || time >= T.clear ? "" : QUERY.slice(0, letters);
   const focused = time >= T.click && time < T.clear;
   const searching = time >= T.results && time < T.clear;
   const reveal = between(time, T.reveal, T.reveal + 500);
-  const cursor = cursorAt(time);
+  const cursor = cursorAt(time, L);
   const pressed = Math.abs(time - T.click) < 110;
   const caretOn = focused && Math.floor(time / 500) % 2 === 0;
 
   return (
-    <div className={styles.finder}>
+    <div className={styles.finder} data-vertical={vertical || undefined}>
       <aside className={styles.sidebar}>
         {SIDEBAR.map((group, g) => (
           <div key={g} className={styles.sideGroup}>
@@ -146,8 +152,8 @@ export default function DownloadsScene({ time }: { time: number }) {
           </div>
         ) : (
           <div className={styles.grid} style={{ "--dim": reveal } as React.CSSProperties}>
-            {DOWNLOAD_FILES.map((file, index) => {
-              const isTarget = index === TARGET_INDEX;
+            {files.map((file, index) => {
+              const isTarget = index === L.target;
               return (
                 <div key={file.name} className={styles.file} data-target={isTarget || undefined} style={isTarget ? ({ "--reveal": reveal } as React.CSSProperties) : undefined}>
                   <div className={styles.iconBox}><Icon file={file} /></div>
@@ -159,14 +165,14 @@ export default function DownloadsScene({ time }: { time: number }) {
           </div>
         )}
         {reveal > 0 ? (
-          <div className={styles.note} style={{ opacity: reveal, left: GRID_LEFT - 232 + (TARGET_INDEX % COLUMNS) * CELL_W + CELL_W + 4, top: Math.floor(TARGET_INDEX / COLUMNS) * CELL_H + 22, transform: `translateY(${(1 - reveal) * 10}px)` }}>
+          <div className={styles.note} style={{ opacity: reveal, left: L.gridLeft - (vertical ? 0 : 232) + (L.target % L.columns) * L.cellW + L.cellW + 4, top: L.gridTop - L.filesTop - 20 + Math.floor(L.target / L.columns) * L.cellH + 22 * L.cursor, transform: `translateY(${(1 - reveal) * 10}px)` }}>
             <strong>Car insurance policy</strong>
             <span>Renewal date: last week</span>
           </div>
         ) : null}
       </main>
 
-      <svg className={styles.cursor} style={{ transform: `translate(${cursor.x}px, ${cursor.y}px) scale(${pressed ? 0.88 : 1})` }} width="30" height="38" viewBox="0 0 30 38" aria-hidden="true">
+      <svg className={styles.cursor} style={{ transform: `translate(${cursor.x}px, ${cursor.y}px) scale(${(pressed ? 0.88 : 1) * L.cursor})` }} width="30" height="38" viewBox="0 0 30 38" aria-hidden="true">
         <path d="M3 2v27l7.2-6.6 4.9 12 5-2.1-4.9-11.8H25z" fill="#000" stroke="#fff" strokeWidth="2.2" strokeLinejoin="round" />
       </svg>
     </div>

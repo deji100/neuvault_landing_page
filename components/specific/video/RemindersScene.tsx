@@ -1,5 +1,6 @@
 import { useEffect, useRef } from "react";
 import { Bell, FileText } from "lucide-react";
+import AppLogo from "@/components/general/AppLogo";
 import nativeBuild from "@/public/desktop-tour/reminders/source-manifest.json";
 import { reminderFrame } from "@/components/specific/home/reminders/reminderProject";
 import { VOICE } from "./voiceCues";
@@ -67,10 +68,14 @@ const NOTICES = [
   { at: word(42, 14220), label: "On the due date", date: "Feb 3", due: true },
 ];
 
+/** The scene's moments and its voice lead-in, for a camera that follows them. */
+export const REMINDERS_MARKS = { lead: LEAD, like: word(5, 1650), renewal: word(7, 2010), sets: word(11, 3810), automatically: word(17, 5040), own: OWN, ladder: LADDER, notices: NOTICES.map((notice) => notice.at) };
+
 const ease = (x: number) => (x <= 0 ? 0 : x >= 1 ? 1 : x * x * (3 - 2 * x));
 const SCALE = 0.94;
+const TALL_APP = 1.02;
 
-export default function RemindersScene({ time }: { time: number }) {
+export default function RemindersScene({ time, vertical = false }: { time: number; vertical?: boolean }) {
   const frame = useRef<HTMLIFrameElement>(null);
   const tour = tourTimeAt(time);
   const latest = useRef(tour);
@@ -89,17 +94,56 @@ export default function RemindersScene({ time }: { time: number }) {
 
   const camera = reminderFrame(tour, false);
   const ladder = ease((time - LADDER) / 500);
+  const app = (
+    <iframe
+      ref={frame}
+      title="NeuVault desktop Reminders"
+      tabIndex={-1}
+      src={`/desktop-tour/reminders/index.html?v=${nativeBuild.version}`}
+      style={{ width: 1600, height: 1080, border: 0, display: "block", pointerEvents: "none", transformOrigin: "0 0", transform: `translate(${camera.x}px,${camera.y}px) scale(${camera.zoom})`, transition: "transform 300ms cubic-bezier(.2,.7,.2,1)" }}
+    />
+  );
+  // The tall version for phones: the app is cropped to its main column (the
+  // sidebar is left out) so its text stays readable, and the notices stack.
+  if (vertical) {
+    return (
+      <div className={styles.shortScene}>
+        <header className={styles.shortHead}><AppLogo size={76} /><strong>NeuVault</strong><span>Reminders</span></header>
+        <div className={styles.shortApp}>
+          <div style={{ width: 1600, height: 1080, transform: `translate(${-225 * TALL_APP}px,0) scale(${TALL_APP})`, transformOrigin: "0 0" }}>{app}</div>
+        </div>
+        {ladder > 0 ? (
+          <div className={styles.tallLadder} style={{ opacity: ladder }}>
+            <div className={styles.tallLadderCard} style={{ transform: `translateY(${(1 - ladder) * 24}px)` }}>
+              <div className={styles.ladderDoc}>
+                <span><FileText size={40} /></span>
+                <div><strong>Car insurance policy</strong><em>Renews February 3</em></div>
+              </div>
+              <div className={styles.tallSteps}>
+                <i className={styles.tallLine} />
+                <i className={styles.tallLine} style={{ background: "#ffb340", transform: `scaleY(${Math.max(0, Math.min(1, (time - NOTICES[0].at) / (NOTICES[4].at - NOTICES[0].at)))})` }} />
+                {NOTICES.map((notice) => {
+                  const on = ease((time - notice.at) / 320);
+                  return (
+                    <div key={notice.label} className={styles.tallStep} data-due={notice.due || undefined} style={{ opacity: 0.28 + on * 0.72 }}>
+                      <span style={{ transform: `scale(${0.7 + on * 0.3})` }}><Bell size={40} /></span>
+                      <strong>{notice.label}</strong>
+                      <em>{notice.date}</em>
+                    </div>
+                  );
+                })}
+              </div>
+            </div>
+          </div>
+        ) : null}
+      </div>
+    );
+  }
   return (
     <div className={styles.appScene}>
       <div className={styles.appWindow} style={{ width: 1600 * SCALE, height: 1080 * SCALE }}>
         <div style={{ width: 1600, height: 1080, transform: `scale(${SCALE})`, transformOrigin: "0 0", overflow: "hidden" }}>
-          <iframe
-            ref={frame}
-            title="NeuVault desktop Reminders"
-            tabIndex={-1}
-            src={`/desktop-tour/reminders/index.html?v=${nativeBuild.version}`}
-            style={{ width: 1600, height: 1080, border: 0, display: "block", pointerEvents: "none", transformOrigin: "0 0", transform: `translate(${camera.x}px,${camera.y}px) scale(${camera.zoom})`, transition: "transform 300ms cubic-bezier(.2,.7,.2,1)" }}
-          />
+          {app}
         </div>
       </div>
 
