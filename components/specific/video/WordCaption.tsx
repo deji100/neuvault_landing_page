@@ -20,13 +20,16 @@ export function captionWords(part: number, startsAt: number, clipFrom = 0, first
   });
 }
 
-/** Short groups: at most three words or about sixteen letters, and never across a comma or full stop. */
-function groups(words: CaptionWord[]) {
+/**
+ * Short groups, never across a comma or full stop: at most three words or about
+ * sixteen letters on a tall frame, five words or about thirty on a wide one.
+ */
+function groups(words: CaptionWord[], maxWords = 3, maxLetters = 16) {
   const out: CaptionWord[][] = [];
   let current: CaptionWord[] = [];
   for (const word of words) {
     const length = current.reduce((sum, w) => sum + w.text.length + 1, 0) + word.text.length;
-    if (current.length && (current.length >= 3 || length > 16)) { out.push(current); current = []; }
+    if (current.length && (current.length >= maxWords || length > maxLetters)) { out.push(current); current = []; }
     current.push(word);
     if (/[.,?!]$/.test(word.text)) { out.push(current); current = []; }
   }
@@ -34,8 +37,8 @@ function groups(words: CaptionWord[]) {
   return out;
 }
 
-export default function WordCaption({ words, time }: { words: CaptionWord[]; time: number }) {
-  const all = groups(words);
+export default function WordCaption({ words, time, wide = false }: { words: CaptionWord[]; time: number; wide?: boolean }) {
+  const all = wide ? groups(words, 5, 30) : groups(words);
   const index = all.findLastIndex((group) => time >= group[0].from - 60);
   if (index < 0) return null;
   const group = all[index];
@@ -46,7 +49,7 @@ export default function WordCaption({ words, time }: { words: CaptionWord[]; tim
   const age = time - (group[0].from - 60);
   const pop = Math.min(1, age / 110);
   return (
-    <p className={styles.wordCaption} style={{ opacity: pop, transform: `translateX(-50%) scale(${0.9 + pop * 0.1})` }}>
+    <p className={styles.wordCaption} data-wide={wide || undefined} style={{ opacity: pop, transform: `translateX(-50%) scale(${0.9 + pop * 0.1})` }}>
       {group.map((word) => {
         const spoken = time >= word.from - 40;
         const current = spoken && time < word.to + 40;

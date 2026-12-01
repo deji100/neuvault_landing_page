@@ -11,6 +11,7 @@
 //   FPS=30  FROM=0  TO=<ms>  FRAMES=<dir>   optional
 //   SHORT=reminders   a tall 1080×1920 short instead of the wide video
 //   MUSIC=<file>      a music bed, mixed under the voice and lowered while it speaks
+//   CAPTIONS=words    the wide video with the shorts' word-by-word captions in place of the caption bar
 const { chromium } = require("playwright-core");
 const { execFileSync, spawnSync } = require("node:child_process");
 const fs = require("node:fs");
@@ -18,9 +19,10 @@ const path = require("node:path");
 
 const root = path.resolve(__dirname, "../..");
 const short = process.env.SHORT || "";
-const out = path.resolve(process.argv[2] || path.join(root, "../intro-video", short ? `neuvault-short-${short}.mp4` : "neuvault-intro.mp4"));
+const captioned = process.env.CAPTIONS === "words" && !short;
+const out = path.resolve(process.argv[2] || path.join(root, "../intro-video", short ? `neuvault-short-${short}.mp4` : captioned ? "neuvault-intro-captions.mp4" : "neuvault-intro.mp4"));
 const fps = Number(process.env.FPS || 30);
-const frames = path.resolve(process.env.FRAMES || path.join(path.dirname(out), short ? `frames-${short}` : "frames"));
+const frames = path.resolve(process.env.FRAMES || path.join(path.dirname(out), short ? `frames-${short}` : captioned ? "frames-captions" : "frames"));
 const base = process.env.BASE_URL || "http://localhost:3000";
 
 (async () => {
@@ -30,7 +32,7 @@ const base = process.env.BASE_URL || "http://localhost:3000";
   const page = await browser.newPage({ viewport: short ? { width: 1080, height: 1920 } : { width: 1920, height: 1080 }, deviceScaleFactor: 1 });
   const problems = [];
   page.on("pageerror", (error) => problems.push(error.message));
-  await page.goto(`${base}/video?${short ? `short=${short}&` : ""}scene=all&clean=1&t=0`, { waitUntil: "networkidle" });
+  await page.goto(`${base}/video?${short ? `short=${short}&` : ""}${captioned ? "captions=words&" : ""}scene=all&clean=1&t=0`, { waitUntil: "networkidle" });
   await page.waitForFunction(() => typeof window.__nvSeek === "function");
   const timeline = await page.evaluate(() => window.__nvTimeline);
   const from = Number(process.env.FROM || 0);

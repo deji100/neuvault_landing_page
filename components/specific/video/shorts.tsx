@@ -17,6 +17,8 @@ export type SceneEntry = {
   captions: Array<{ from: number; to: number; text: string }>;
   /** Word-by-word captions, in place of the caption bar. */
   words?: CaptionWord[];
+  /** Which voiceover part the scene speaks, for captions made on request. */
+  part?: number;
 };
 
 const DownloadsTall = ({ time }: { time: number }) => <DownloadsScene time={time} vertical />;
