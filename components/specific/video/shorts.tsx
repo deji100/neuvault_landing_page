@@ -16,6 +16,7 @@ import { VAULTMAP_FEATURE, VAULTMAP_FEATURE_SHORT } from "./VaultMapFeature";
 import { NOTEVOICE_FEATURE, NOTEVOICE_FEATURE_SHORT } from "./NoteVoiceFeature";
 import { BACKUP_FEATURE, BACKUP_FEATURE_SHORT } from "./BackupFeature";
 import { AIVOICE_FEATURE, AIVOICE_FEATURE_SHORT } from "./AiVoiceFeature";
+import { AICHAT_FEATURE, AICHAT_FEATURE_SHORT } from "./AiChatFeature";
 
 /** Short, tall (1080×1920) videos: the hook, one feature, and the close. */
 export type Voice = { src: string; startsAt: number; clipFrom?: number } | null;
@@ -197,6 +198,8 @@ export const SHORTS: Record<string, SceneEntry[]> = {
   "feature-backup-short": BACKUP_FEATURE_SHORT,
   "feature-aivoice": AIVOICE_FEATURE,
   "feature-aivoice-short": AIVOICE_FEATURE_SHORT,
+  "feature-aichat": AICHAT_FEATURE,
+  "feature-aichat-short": AICHAT_FEATURE_SHORT,
   // The whole intro video, tall: every scene, at its full length.
   "full-pan": [
     hookEntry(),
@@ -226,4 +229,4 @@ export const SHORTS: Record<string, SceneEntry[]> = {
 };
 
 /** Entries above that are wide (1920×1080); every other one is tall. */
-export const WIDE_SHORTS = new Set(["feature-reminders", "feature-organization", "feature-planner", "feature-vaultmap", "feature-notevoice", "feature-backup", "feature-aivoice"]);
+export const WIDE_SHORTS = new Set(["feature-reminders", "feature-organization", "feature-planner", "feature-vaultmap", "feature-notevoice", "feature-backup", "feature-aivoice", "feature-aichat"]);
