@@ -91,11 +91,12 @@ export const youtubeShorts: YouTubeVideo[] = [
     vertical: true,
   },
   {
-    id: "CQos4GV7zkU",
+    // The full voice tour in tall format. At 3:23 it is over YouTube's 3-minute limit for Shorts, so YouTube plays it as an ordinary video.
+    id: "ntqX_OJDheI",
     title: "Just ask ChatGPT or Claude: find a file, set a reminder, set a plan, build a canvas map in NeuVault",
     summary: "Ask by voice and watch NeuVault do it.",
-    uploadDate: "2026-12-02T11:14:54-08:00",
-    duration: "1:33",
+    uploadDate: "2026-12-03T12:01:36-08:00",
+    duration: "3:23",
     vertical: true,
   },
   {
@@ -179,7 +180,7 @@ export const videoJsonLd = (video: YouTubeVideo) => ({
 /** Each wide video's tall twin, for phones. */
 const SHORT_OF: Record<string, string> = {
   iuNZ5rGjYvw: "PGIi3iMUZ7Q",
-  "367egfKjapM": "CQos4GV7zkU",   // ChatGPT and Claude: the Short is the earlier 1:33 voice video (Deji 2026-12-03), until a new one is uploaded
+  "367egfKjapM": "ntqX_OJDheI",   // ChatGPT and Claude: the same tour in tall format
   _r7QQmXf6j4: "8nsuUAQiPbk",
   dyi3jaXQOms: "UyHw3bDOLls",
   MxJNm5h2Gls: "I66ZEWssS-8",
