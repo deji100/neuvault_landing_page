@@ -179,7 +179,7 @@ export const videoJsonLd = (video: YouTubeVideo) => ({
 /** Each wide video's tall twin, for phones. */
 const SHORT_OF: Record<string, string> = {
   iuNZ5rGjYvw: "PGIi3iMUZ7Q",
-  // 367egfKjapM (ChatGPT and Claude, the full tour) has no tall twin yet: the older Short is a different, shorter video.
+  "367egfKjapM": "CQos4GV7zkU",   // ChatGPT and Claude: the Short is the earlier 1:33 voice video (Deji 2026-12-03), until a new one is uploaded
   _r7QQmXf6j4: "8nsuUAQiPbk",
   dyi3jaXQOms: "UyHw3bDOLls",
   MxJNm5h2Gls: "I66ZEWssS-8",
