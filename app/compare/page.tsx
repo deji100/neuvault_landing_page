@@ -43,7 +43,7 @@ export default function ComparePage() {
           <h1>NeuVault, next to the apps you might already use.</h1>
           <p className={styles.lede}>
             One honest page per app: where it shines, where NeuVault is different, what each costs, and which one fits
-            how you work. See how NeuVault connects notes, files, and Planner tasks in a local-first workspace.
+            how you work. The difference you will see on every page: NeuVault organizes what you save and finds the dates inside it automatically, with nothing to set up.
           </p>
         </header>
 

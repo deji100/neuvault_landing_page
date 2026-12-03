@@ -1,6 +1,11 @@
 "use client";
 
-import { ArrowRight, BellRing, Laptop, LockKeyhole, ServerOff, WifiOff, type LucideIcon } from "lucide-react";
+import { ArrowRight, BellRing, Laptop, LockKeyhole, Play, ServerOff, WifiOff, type LucideIcon } from "lucide-react";
+import { useState } from "react";
+
+import { getYouTubeVideo, shortOf, type YouTubeVideo } from "@/lib/youtube-videos";
+
+import { VideoModal } from "./VideoCarousel";
 import styles from "./HomeHero.module.css";
 import { useStoreUrl } from "./useStoreUrl";
 
@@ -18,7 +23,11 @@ const ASSISTANTS = [
   { name: "Nova AI", tone: "green" },
 ] as const;
 
+/** The ChatGPT and Claude video. */
+const AI_VIDEO = getYouTubeVideo("l5JrAmLgwcs");
+
 export default function HomeHero() {
+  const [video, setVideo] = useState<YouTubeVideo | null>(null);
   const storeUrl = useStoreUrl();
   const external = storeUrl.startsWith("http");
 
@@ -49,6 +58,17 @@ export default function HomeHero() {
           <ul className={styles.assistants} aria-label="Works with">
             {ASSISTANTS.map(({ name, tone }) => <li key={name} data-tone={tone}>{name}</li>)}
           </ul>
+          {AI_VIDEO && (
+            <button
+              type="button"
+              className={styles.aiVideo}
+              onClick={() => setVideo(window.matchMedia("(max-width: 640px)").matches ? shortOf(AI_VIDEO) ?? AI_VIDEO : AI_VIDEO)}
+            >
+              <span aria-hidden="true"><Play size={11} fill="currentColor" strokeWidth={0} /></span>
+              Watch ChatGPT and Claude work with NeuVault
+              <em>{AI_VIDEO.duration}</em>
+            </button>
+          )}
           <p className={styles.syncNote}>AI features send relevant content for online processing. <a href="#privacy-at-a-glance">How local-first works</a></p>
 
           <div className={styles.actions}>
@@ -79,6 +99,7 @@ export default function HomeHero() {
         </div>
 
       </div>
+      <VideoModal video={video} onClose={() => setVideo(null)} />
     </header>
   );
 }

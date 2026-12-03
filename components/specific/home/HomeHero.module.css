@@ -54,3 +54,11 @@
 :global(.dark) .assistants li[data-tone=blue],:global([data-theme=dark]) .assistants li[data-tone=blue]{background:rgba(10,132,255,.18);color:#7db8ff}
 :global(.dark) .assistants li[data-tone=purple],:global([data-theme=dark]) .assistants li[data-tone=purple]{background:rgba(124,92,252,.22);color:#b7a6ff}
 :global(.dark) .assistants li[data-tone=green],:global([data-theme=dark]) .assistants li[data-tone=green]{background:rgba(52,168,83,.22);color:#7fd99a}
+
+.aiVideo{display:inline-flex;align-items:center;gap:9px;margin:14px auto 0;border:0;background:none;padding:6px 4px;color:var(--deep);font:inherit;font-size:.95rem;font-weight:650;cursor:pointer}
+.aiVideo span{display:grid;flex:none;width:24px;height:24px;place-items:center;border-radius:50%;background:var(--teal);padding-left:2px;color:#fff;transition:transform .2s ease}
+.aiVideo:hover{text-decoration:underline;text-underline-offset:3px}
+.aiVideo:hover span{transform:scale(1.1)}
+.aiVideo em{color:var(--soft);font-style:normal;font-weight:500;font-variant-numeric:tabular-nums}
+.aiVideo:focus-visible{outline:2px solid var(--teal);outline-offset:3px;border-radius:8px}
+@media(prefers-reduced-motion:reduce){.aiVideo span{transition:none}}

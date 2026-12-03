@@ -15,6 +15,9 @@ export const metadata: Metadata = buildMetadata({
 });
 
 export default function UseCasesPage() {
+  // ChatGPT and Claude lead this page; the rest keep the order in lib/workflows.ts.
+  const ordered = [...workflows].sort((a, b) => Number(b.id === "ask-ai-about-your-files") - Number(a.id === "ask-ai-about-your-files"));
+
   return (
     <main className={styles.page}>
       <JsonLd data={buildBreadcrumbJsonLd([{ name: "Home", path: "/" }, { name: "Use cases", path: "/use-cases" }])} />
@@ -32,7 +35,7 @@ export default function UseCasesPage() {
         </header>
         <section className={styles.section} aria-label="Use cases">
           <ul className={styles.grid2}>
-            {workflows.map((workflow) => {
+            {ordered.map((workflow) => {
               const Icon = useCaseIcons[workflow.icon];
               return (
                 <li key={workflow.id}>

@@ -1,6 +1,7 @@
 import { comparisonPages } from "@/lib/comparisons";
 import { guidePages } from "@/lib/guides";
 import { workflows } from "@/lib/workflows";
+import { SHOW_VIDEOS } from "@/lib/youtube-videos";
 
 export type SiteLink = { href: string; label: string };
 export type SiteLinkGroup = { title: string; links: SiteLink[] };
@@ -47,6 +48,7 @@ export const companyLinks: SiteLink[] = [
   { href: "/business", label: "Business" },
   { href: "/guides", label: "Help" },
   { href: "/blog", label: "Blog" },
+  ...(SHOW_VIDEOS ? [{ href: "/videos", label: "Videos" }] : []),
   { href: "/feedback", label: "Feedback" },
   { href: "/contact", label: "Contact" },
 ];

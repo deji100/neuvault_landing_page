@@ -1,21 +1,22 @@
 "use client";
 
-import { ExternalLink, Play, X } from "lucide-react";
+import { ArrowRight, ExternalLink, Play, X } from "lucide-react";
+import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
 
-import { visibleYouTubeVideos as videos, type YouTubeVideo } from "@/lib/youtube-videos";
+import { visibleYouTubeVideos as videos, youtubeWatchUrl, type YouTubeVideo } from "@/lib/youtube-videos";
 
 import { CarouselControls, useCarousel } from "./carousel";
 import styles from "./VideoCarousel.module.css";
 
 const INTERVAL = 6000;
 
-function VideoCard({ video, onPlay }: { video: YouTubeVideo; onPlay: () => void }) {
-  const [thumb, setThumb] = useState(`https://i.ytimg.com/vi/${video.id}/maxresdefault.jpg`);
+export function VideoCard({ video, onPlay }: { video: YouTubeVideo; onPlay: () => void }) {
+  const [thumb, setThumb] = useState(`https://i.ytimg.com/vi/${video.id}/${video.vertical ? "oardefault" : "maxresdefault"}.jpg`);
 
   return (
     <article className={styles.card}>
-      <div className={styles.media}>
+      <div className={styles.media} data-vertical={video.vertical || undefined}>
         {!video.id ? (
           <div className={styles.placeholder} aria-hidden="true">
             <span className={styles.playBadge}><Play size={20} fill="currentColor" strokeWidth={0} /></span>
@@ -32,6 +33,8 @@ function VideoCard({ video, onPlay }: { video: YouTubeVideo; onPlay: () => void 
               draggable={false}
               style={video.thumbZoom ? { transform: `scale(${video.thumbZoom})` } : undefined}
               // maxresdefault is missing for some uploads; YouTube serves a 120px gray stub instead.
+              // Some Shorts have no tall thumbnail; the wide one is cropped to its middle instead.
+              onError={() => setThumb(`https://i.ytimg.com/vi/${video.id}/hqdefault.jpg`)}
               onLoad={(event) => {
                 if (event.currentTarget.naturalWidth <= 120) setThumb(`https://i.ytimg.com/vi/${video.id}/hqdefault.jpg`);
               }}
@@ -51,7 +54,7 @@ function VideoCard({ video, onPlay }: { video: YouTubeVideo; onPlay: () => void 
 }
 
 /** Plays one walkthrough in a native modal dialog: Esc, focus trapping and the backdrop come free. */
-function VideoModal({ video, onClose }: { video: YouTubeVideo | null; onClose: () => void }) {
+export function VideoModal({ video, onClose }: { video: YouTubeVideo | null; onClose: () => void }) {
   const dialogRef = useRef<HTMLDialogElement | null>(null);
 
   useEffect(() => {
@@ -75,6 +78,7 @@ function VideoModal({ video, onClose }: { video: YouTubeVideo | null; onClose: (
     <dialog
       ref={dialogRef}
       className={styles.modal}
+      data-vertical={video?.vertical || undefined}
       aria-label={video ? `Video: ${video.title}` : undefined}
       onClose={onClose}
       // A click on the backdrop lands on the dialog element itself.
@@ -86,14 +90,14 @@ function VideoModal({ video, onClose }: { video: YouTubeVideo | null; onClose: (
         <div className={styles.modalInner}>
           <div className={styles.modalBar}>
             <div>
-              <p className={styles.source}>NeuVault walkthrough{video.duration ? ` · ${video.duration}` : ""}</p>
+              <p className={styles.source}>NeuVault{video.duration ? ` · ${video.duration}` : ""}</p>
               <h3>{video.title}</h3>
             </div>
             <button type="button" className={styles.close} onClick={onClose} aria-label="Close video">
               <X size={18} strokeWidth={2.4} aria-hidden="true" />
             </button>
           </div>
-          <div className={styles.player}>
+          <div className={styles.player} data-vertical={video.vertical || undefined}>
             <iframe
               src={`https://www.youtube-nocookie.com/embed/${video.id}?autoplay=1&rel=0&modestbranding=1&playsinline=1`}
               title={video.title}
@@ -103,7 +107,7 @@ function VideoModal({ video, onClose }: { video: YouTubeVideo | null; onClose: (
           </div>
           <div className={styles.modalFoot}>
             <p>{video.summary}</p>
-            <a href={`https://www.youtube.com/watch?v=${video.id}`} target="_blank" rel="noopener noreferrer">
+            <a href={youtubeWatchUrl(video)} target="_blank" rel="noopener noreferrer">
               Watch on YouTube <ExternalLink size={14} aria-hidden="true" />
             </a>
           </div>
@@ -180,12 +184,13 @@ export default function VideoCarousel() {
   if (videos.length === 0) return null;
 
   return (
-    <div className={styles.carousel} aria-roledescription="carousel" aria-label="NeuVault video walkthroughs" {...rootProps}>
+    <div className={styles.carousel} aria-roledescription="carousel" aria-label="NeuVault videos" {...rootProps}>
       <div className={styles.head}>
         <div>
-          <p className={styles.kicker}>Walkthroughs</p>
+          <p className={styles.kicker}>Videos</p>
           <h2>Watch it work.</h2>
-          <p>Short videos of the real app, start to finish.</p>
+          <p>Short videos of the real app, one feature at a time.</p>
+          <Link href="/videos" className={styles.all}>See all videos <ArrowRight size={15} aria-hidden="true" /></Link>
         </div>
         {stops > 1 && (
           <CarouselControls

@@ -5,11 +5,13 @@ import { ArrowRight, ChevronRight } from "lucide-react";
 
 import JsonLd from "@/components/seo/JsonLd";
 import DownloadLink from "@/components/specific/compare/DownloadLink";
+import WatchVideoButton from "@/components/specific/videos/WatchVideoButton";
 import UseCaseFlow from "@/components/specific/use-cases/UseCaseFlow";
 import { useCaseIcons } from "@/components/specific/use-cases/icons";
 import styles from "@/components/specific/solutions/Solution.module.css";
 import { buildBreadcrumbJsonLd, buildMetadata } from "@/lib/seo";
 import { getWorkflow, workflows } from "@/lib/workflows";
+import { getYouTubeVideo, videoJsonLd } from "@/lib/youtube-videos";
 
 import local from "../UseCases.module.css";
 
@@ -27,11 +29,13 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 export default async function UseCasePage({ params }: Props) {
   const workflow = getWorkflow((await params).slug);
   if (!workflow) notFound();
+  const video = getYouTubeVideo(workflow.videoId);
   const others = workflows.filter((item) => item.id !== workflow.id).slice(0, 3);
 
   return (
     <main className={styles.page}>
       <JsonLd data={buildBreadcrumbJsonLd([{ name: "Home", path: "/" }, { name: "Use cases", path: "/use-cases" }, { name: workflow.linkLabel, path: `/use-cases/${workflow.id}` }])} />
+      {video ? <JsonLd data={videoJsonLd(video)} /> : null}
       <div className={styles.glow} aria-hidden="true" />
 
       <div className={styles.wrap}>
@@ -51,6 +55,7 @@ export default async function UseCasePage({ params }: Props) {
             <DownloadLink className={styles.primary} location="use_case_hero" workflowId={workflow.id}>
               Download free
             </DownloadLink>
+            <WatchVideoButton videoId={workflow.videoId} className={styles.secondary} />
             <Link className={styles.secondary} href="/pricing">
               See plans
             </Link>

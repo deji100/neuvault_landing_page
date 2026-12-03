@@ -10,95 +10,184 @@ export type YouTubeVideo = {
   duration?: string;
   /** Scale for thumbnails with black side bars baked in (a recording narrower than 16:9). */
   thumbZoom?: number;
+  /** A 9:16 Short: tall card, tall player. */
+  vertical?: boolean;
 };
 
 /**
- * Home page walkthroughs, in page order. Entries without an `id` show as
- * placeholders in development and are left out of production builds, so the
- * section only goes live once a real video is filled in.
+ * The feature videos, in page order: the home page carousel and /videos both show these.
+ * Titles match the ones on YouTube. Entries without an `id` show as placeholders in
+ * development and are left out of production builds.
  */
 export const youtubeVideos: YouTubeVideo[] = [
   {
-    // YouTube title: "Five apps to keep your life in order. NeuVault makes it one."
-    id: "pllDhJnnRt8",
-    title: "Meet NeuVault",
-    summary: "Five apps to keep your life in order. NeuVault makes it one: save anything, let it sort itself, and get it back when it matters.",
-    uploadDate: "2026-09-30T02:47:55-07:00",
-    duration: "3:38",
-    thumbZoom: 1.15,
+    id: "iuNZ5rGjYvw",
+    title: "Fix messy files & missed deadlines in a smarter Finder & File Explorer",
+    summary: "NeuVault in under two minutes: files named and filed for you, reminders from the dates inside them, and your notes, tasks and meetings in the same place.",
+    uploadDate: "2026-12-02T06:17:26-08:00",
+    duration: "1:39",
   },
   {
-    // YouTube title: "Your calendar only knows what you type in. NeuVault finds the dates for you."
-    id: "W-dSpJ9bl_w",
-    title: "Dates that come back to you",
-    summary: "Your calendar only knows what you type in. NeuVault finds the dates inside your documents and reminds you before they pass.",
-    uploadDate: "2026-09-30T03:34:14-07:00",
-    duration: "1:08",
-    thumbZoom: 1.15,
+    id: "AAUvAH6AlRo",
+    title: "Stop missing deadlines hidden inside your PDFs",
+    summary: "NeuVault reads the expiry, renewal and payment dates inside your documents and reminds you before they pass.",
+    uploadDate: "2026-12-02T09:44:36-08:00",
+    duration: "0:40",
   },
   {
-    // YouTube title: "Your files come to you. Notion and Obsidian can't do this."
-    id: "X5NXOh_vrdQ",
-    title: "How your vault organizes itself",
-    summary: "Files arrive on their own, and Nova sorts them into the right groups.",
-    uploadDate: "2026-09-27T17:43:25-07:00",
-    duration: "2:06",
-    thumbZoom: 1.16,
+    // YouTube title ends "videos and webpages, youtube link"; tidied here.
+    id: "dyi3jaXQOms",
+    title: "Keep everything for one project in one place: notes, PDFs, photos, videos, webpages and YouTube links",
+    summary: "Vault Map puts a project's notes, files and links on one canvas on Mac and Windows, so you see all of it together.",
+    uploadDate: "2026-12-02T12:22:58-08:00",
+    duration: "0:36",
   },
   {
-    // YouTube title: "The app that organizes itself. Here's the 60-second tour."
-    id: "nLAeQd2HmMQ",
-    title: "Quick-start guide",
-    summary: "How NeuVault organizes itself, in about a minute and a half.",
-    uploadDate: "2026-09-27T16:45:35-07:00",
+    id: "MxJNm5h2Gls",
+    title: "How to organize your files automatically: documents, webpages, YouTube links, audio and notes",
+    summary: "Add anything. NeuVault names it, summarizes it and files it in the right group for you.",
+    uploadDate: "2026-12-02T09:52:25-08:00",
+    duration: "0:33",
+  },
+  {
+    id: "P7r_RgjH5oE",
+    title: "A task & event planner that actually keeps your files attached",
+    summary: "Plan tasks and events by agenda, week or board, each one with the files it needs attached.",
+    uploadDate: "2026-12-02T09:41:12-08:00",
+    duration: "0:35",
+  },
+  {
+    id: "_r7QQmXf6j4",
+    title: "Stop letting AI bots join your calls just to take notes",
+    summary: "Record a meeting on your own device and get an overview, action items and the full transcript. No bot joins the call.",
+    uploadDate: "2026-12-02T09:37:01-08:00",
+    duration: "0:31",
+  },
+  {
+    id: "DeWQHZFZkf8",
+    title: "Encrypted backups that even NeuVault can't open",
+    summary: "Back up your whole vault as one encrypted file, locked with a key only you hold, and keep it in any folder.",
+    uploadDate: "2026-12-02T09:26:21-08:00",
+    duration: "0:38",
+  },
+  {
+    id: "l5JrAmLgwcs",
+    title: "Connect ChatGPT & Claude to your files, reminders, and canvas maps in NeuVault",
+    summary: "Ask ChatGPT or Claude by voice to find a file, set a reminder, add a task or build a map, and watch NeuVault do it.",
+    uploadDate: "2026-12-02T09:19:14-08:00",
     duration: "1:33",
-    thumbZoom: 1.16,
+  },
+];
+
+/** The vertical Shorts, shown in their own section on /videos. Titles match the ones on YouTube. */
+export const youtubeShorts: YouTubeVideo[] = [
+  {
+    id: "PGIi3iMUZ7Q",
+    title: "A smarter Finder for macOS and File Explorer for Windows that organizes itself",
+    summary: "NeuVault in under two minutes, start to finish.",
+    uploadDate: "2026-12-02T10:25:07-08:00",
+    duration: "1:38",
+    vertical: true,
   },
   {
-    // YouTube title: "Notion exports a pile of files. NeuVault restores your whole workspace."
-    id: "7K_2dVGhj4s",
-    title: "Encrypted backup and restore",
-    summary: "Back up your whole vault as one encrypted bundle and restore it exactly as you left it.",
-    uploadDate: "2026-09-28T16:40:15-07:00",
-    duration: "2:27",
-    thumbZoom: 1.16,
+    id: "CQos4GV7zkU",
+    title: "Just ask ChatGPT or Claude: find a file, set a reminder, set a plan, build a canvas map in NeuVault",
+    summary: "Ask by voice and watch NeuVault do it.",
+    uploadDate: "2026-12-02T11:14:54-08:00",
+    duration: "1:33",
+    vertical: true,
   },
   {
-    // YouTube title: "Notion saves your links. NeuVault files them for you."
-    id: "48EyjvDwszo",
-    title: "Bookmarks and YouTube links",
-    summary: "Save a link once, and Nova summarizes it and files it for you.",
-    uploadDate: "2026-09-27T23:13:52-07:00",
-    duration: "1:44",
-    thumbZoom: 1.16,
+    id: "8nsuUAQiPbk",
+    title: "Record and summarize meetings without a bot joining the call",
+    summary: "An overview, action items and the full transcript, recorded on your own device.",
+    uploadDate: "2026-12-02T11:29:23-08:00",
+    duration: "0:31",
+    vertical: true,
   },
   {
-    // YouTube title: "Your meeting app gives you a transcript. NeuVault connects it to everything else."
-    id: "GI9tpvkWKNk",
-    title: "From a recording to a structured note",
-    summary: "Record a meeting, get a structured note, and connect it to the rest of your vault.",
-    uploadDate: "2026-09-28T15:51:07-07:00",
-    duration: "2:02",
-    thumbZoom: 1.16,
+    id: "UyHw3bDOLls",
+    title: "Keep everything for one project in one place: notes, PDFs, photos, videos and webpages",
+    summary: "A project's notes, files and links on one canvas.",
+    uploadDate: "2026-12-02T11:33:44-08:00",
+    duration: "0:36",
+    vertical: true,
   },
   {
-    // YouTube title: "Every file for one project, on one canvas. And an AI that's read them all."
-    id: "4fkAT0_JKL8",
-    title: "Connect related documents on a map",
-    summary: "Put everything for one project on one canvas, then ask Nova about all of it.",
-    uploadDate: "2026-09-28T16:05:51-07:00",
-    duration: "2:23",
-    thumbZoom: 1.16,
+    id: "I66ZEWssS-8",
+    title: "How to organize your files automatically: documents, webpages, YouTube links, audio and notes",
+    summary: "Add anything. NeuVault names it, summarizes it and files it.",
+    uploadDate: "2026-12-02T12:28:09-08:00",
+    duration: "0:33",
+    vertical: true,
+  },
+  {
+    id: "lhy_YyqV1JI",
+    title: "A task & event planner that actually keeps your files attached",
+    summary: "Tasks and events, each with the files it needs.",
+    uploadDate: "2026-12-02T12:56:55-08:00",
+    duration: "0:35",
+    vertical: true,
+  },
+  {
+    id: "_hYAClyg1PE",
+    title: "Stop missing deadlines hidden inside your PDFs",
+    summary: "NeuVault finds the dates in your documents and reminds you in time.",
+    uploadDate: "2026-12-02T15:00:32-08:00",
+    duration: "0:40",
+    vertical: true,
+  },
+  {
+    id: "I7-jB0NXD_Y",
+    title: "Encrypted backups that even NeuVault can't open",
+    summary: "One encrypted file, locked with a key only you hold.",
+    uploadDate: "2026-12-02T15:05:36-08:00",
+    duration: "0:38",
+    vertical: true,
   },
 ];
 
 /**
- * The home page's video section (Deji 2026-11-30): hidden until the new videos are made.
- * Set true to bring it back, with its search-engine video data and the "Watch the tour" links.
+ * The video section on the home page, the /videos page, their search-engine video data and
+ * the "Watch the tour" links. Back on 2026-12-03 with the new feature videos; false hides all of it.
  */
-export const SHOW_VIDEOS = false;
+export const SHOW_VIDEOS = true;
 
 /** What the page actually shows: nothing while hidden; placeholders only outside production. */
 export const visibleYouTubeVideos = !SHOW_VIDEOS
   ? []
   : process.env.NODE_ENV === "production" ? youtubeVideos.filter((video) => video.id) : youtubeVideos;
+export const visibleYouTubeShorts = !SHOW_VIDEOS ? [] : youtubeShorts.filter((video) => video.id);
+
+/** Where a video opens on YouTube. */
+export const youtubeWatchUrl = (video: YouTubeVideo) =>
+  video.vertical ? `https://www.youtube.com/shorts/${video.id}` : `https://www.youtube.com/watch?v=${video.id}`;
+
+/** VideoObject structured data for one video; uploadDate is required for it to be valid. */
+export const videoJsonLd = (video: YouTubeVideo) => ({
+  "@context": "https://schema.org",
+  "@type": "VideoObject",
+  name: video.title,
+  description: video.summary,
+  embedUrl: `https://www.youtube.com/embed/${video.id}`,
+  contentUrl: youtubeWatchUrl(video),
+  uploadDate: video.uploadDate,
+  thumbnailUrl: [`https://i.ytimg.com/vi/${video.id}/hqdefault.jpg`],
+});
+
+/** Each wide video's tall twin, for phones. */
+const SHORT_OF: Record<string, string> = {
+  iuNZ5rGjYvw: "PGIi3iMUZ7Q",
+  l5JrAmLgwcs: "CQos4GV7zkU",
+  _r7QQmXf6j4: "8nsuUAQiPbk",
+  dyi3jaXQOms: "UyHw3bDOLls",
+  MxJNm5h2Gls: "I66ZEWssS-8",
+  P7r_RgjH5oE: "lhy_YyqV1JI",
+  AAUvAH6AlRo: "_hYAClyg1PE",
+  DeWQHZFZkf8: "I7-jB0NXD_Y",
+};
+
+/** A wide video by id; undefined while videos are hidden. */
+export const getYouTubeVideo = (id: string) => visibleYouTubeVideos.find((video) => video.id === id);
+/** The tall cut of a wide video, if there is one. */
+export const shortOf = (video: YouTubeVideo) => visibleYouTubeShorts.find((short) => short.id === SHORT_OF[video.id]);

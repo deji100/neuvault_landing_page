@@ -5,8 +5,10 @@ import { comparisonPages } from "@/lib/comparisons";
 import { workflows } from "@/lib/workflows";
 import { blogPosts } from "@/lib/blog";
 import { SITE_URL, solutionPages } from "@/lib/seo";
+import { SHOW_VIDEOS } from "@/lib/youtube-videos";
 
 const staticRoutes = [
+  ...(SHOW_VIDEOS ? [{ path: "/videos", changeFrequency: "weekly" as const, priority: 0.75 }] : []),
   {
     path: "/",
     changeFrequency: "weekly" as const,

@@ -1,89 +1,55 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { Building2, CheckCircle2, CloudCog, Database, LockKeyhole, Network, ShieldCheck } from "lucide-react";
-import { buildMetadata } from "@/lib/seo";
-import styles from "./BusinessPage.module.css";
+import { ChevronRight, Clock3 } from "lucide-react";
+
+import JsonLd from "@/components/seo/JsonLd";
+import styles from "@/components/specific/solutions/Solution.module.css";
+import { buildBreadcrumbJsonLd, buildMetadata } from "@/lib/seo";
+
+import local from "./BusinessPage.module.css";
 
 export const metadata: Metadata = buildMetadata({
-  title: "Private Document Intelligence for Teams",
-  description: "Run NeuVault on storage your organization controls, with private deployment and connected document workflows for your team. Talk to us about NeuVault Business.",
+  title: "NeuVault Enterprise: Coming Soon",
+  absoluteTitle: true,
+  description: "NeuVault Enterprise is a separate product for organizations, built to run on your own servers. Coming soon. Tell us about your organization and we will let you know when it is ready.",
   path: "/business",
 });
 
-const capabilities = [
-  { title: "Email and folder ingestion", description: "Bring new documents into controlled workflows from the places where teams already receive them.", status: "Available" },
-  { title: "Document intelligence", description: "Summaries, classifications, extracted information, dates and linked context make records usable.", status: "Available" },
-  { title: "Linked-document workspaces", description: "Connect related documents and notes around a client, case, project or compliance requirement.", status: "Available" },
-  { title: "Organization-controlled storage", description: "Deploy around organization-owned storage rather than a NeuVault-hosted document repository.", status: "In development" },
-  { title: "Organization-provided services", description: "Use organization-managed credentials for supported AI, OCR and web-search workflows.", status: "In development" },
-  { title: "Roles and administration", description: "Role-based access, administrative controls and shared document workflows for managed teams.", status: "Planned" },
-  { title: "Audit logging", description: "Review supported activity for governance, oversight and operational accountability.", status: "Planned" },
-  { title: "Compliance and reminders", description: "Track renewals, expirations, evidence and follow-ups across linked document groups.", status: "In development" },
-];
-
+/**
+ * Deliberately brief (Deji 2026-12-03): what NeuVault Enterprise does is not disclosed publicly yet.
+ * Say only that it is a separate product for organizations, on their own servers, and coming soon.
+ */
 export default function BusinessPage() {
-  const controls = [
-    [Database, "Organization-controlled storage"],
-    [CloudCog, "On-premises or organization-cloud models"],
-    [LockKeyhole, "Organization-managed service credentials"],
-    [ShieldCheck, "Private deployment architecture"],
-  ] as const;
-
   return (
     <main className={styles.page}>
-      <section className={styles.hero}>
-        <div className={`${styles.wrap} ${styles.heroGrid}`}>
-          <div>
-            <p className={styles.eyebrow}>NeuVault Business</p>
-            <h1>Private document intelligence on infrastructure your organization controls.</h1>
-            <p className={styles.heroCopy}>Bring email attachments, folder documents, notes and records into a connected workspace without requiring NeuVault to become your organization’s central document-storage provider.</p>
-            <Link href="/contact" className={styles.primaryButton}>Request an organizational demo</Link>
-          </div>
+      <JsonLd data={buildBreadcrumbJsonLd([{ name: "Home", path: "/" }, { name: "For business", path: "/business" }])} />
+      <div className={styles.glow} aria-hidden="true" />
 
-          <div className={styles.controlCard}>
-            <span className={styles.buildingIcon}><Building2 size={23} /></span>
-            <h2>A deployment model built around control</h2>
-            <div className={styles.controlList}>
-              {controls.map(([Icon, label]) => <div key={label} className={styles.controlItem}><Icon size={18} />{label}</div>)}
-            </div>
-          </div>
-        </div>
-      </section>
+      <div className={styles.wrap}>
+        <nav className={styles.crumbs} aria-label="Breadcrumb">
+          <Link href="/">Home</Link>
+          <ChevronRight size={14} aria-hidden="true" />
+          <span aria-current="page">For business</span>
+        </nav>
 
-      <section className={styles.roadmap}>
-        <div className={styles.wrap}>
-          <div className={styles.roadmapIntro}>
-            <p className={styles.sectionLabel}>Capability roadmap</p>
-            <h2>Clear about what is ready—and what comes next.</h2>
-            <p className={styles.roadmapCopy}>Deployment scope and feature availability are confirmed during discovery. Planned capabilities are not represented as production-ready.</p>
-          </div>
+        <header className={styles.hero}>
+          <p className={styles.eyebrow}>NeuVault Enterprise</p>
+          <h1>NeuVault for organizations is on the way.</h1>
+          <p className={styles.lede}>
+            NeuVault Enterprise is a separate product for organizations, built to run on your own servers so your
+            documents stay inside your organization. We will share more when it is ready.
+          </p>
+          <p className={local.soon}><Clock3 size={16} aria-hidden="true" /> Coming soon</p>
+        </header>
 
-          <div className={styles.capabilityGrid}>
-            {capabilities.map((item) => {
-              const statusClass = item.status === "Available" ? styles.available : item.status === "In development" ? styles.development : styles.planned;
-              return (
-                <article key={item.title} className={styles.capability}>
-                  <div className={styles.capabilityTop}>
-                    <CheckCircle2 size={22} />
-                    <span className={`${styles.status} ${statusClass}`}>{item.status}</span>
-                  </div>
-                  <h3>{item.title}</h3>
-                  <p>{item.description}</p>
-                </article>
-              );
-            })}
+        <section className={styles.cta} aria-labelledby="cta-title">
+          <h2 id="cta-title">Want to hear when it is ready?</h2>
+          <p>Tell us a little about your organization and we will be in touch.</p>
+          <div className={styles.actions}>
+            <Link href="/contact" className={styles.ctaPrimary}>Get in touch</Link>
           </div>
-        </div>
-      </section>
-
-      <section className={styles.contact}>
-        <div className={styles.contactInner}>
-          <span className={styles.contactIcon}><Network size={22} /></span>
-          <h2>Discuss NeuVault for your organization.</h2>
-          <p>Tell us about your document sources, deployment constraints, storage model and workflow requirements.</p>
-          <Link href="/contact" className={styles.primaryButton}>Request an organizational demo</Link>
-        </div>
-      </section>
+        </section>
+      </div>
     </main>
   );
 }

@@ -38,11 +38,14 @@ export type Workflow = {
   gets: { kind: "reminder" | "task" | "search" | "answer"; title: string; note: string };
   steps: { title: string; copy: string }[];
   links: { href: string; label: string }[];
+  /** The feature video that shows this use case (an id from lib/youtube-videos.ts). */
+  videoId: string;
 };
 
 export const workflows: Workflow[] = [
   {
     id: "track-expiry-dates",
+    videoId: "AAUvAH6AlRo",
     label: "Passports & IDs",
     linkLabel: "Track passport, visa and ID expiry dates",
     audience: "Travel and identity",
@@ -67,6 +70,7 @@ export const workflows: Workflow[] = [
   },
   {
     id: "car-and-insurance-renewals",
+    videoId: "AAUvAH6AlRo",
     label: "Car & insurance",
     linkLabel: "Stay ahead of car, home and insurance renewals",
     audience: "Household",
@@ -91,6 +95,7 @@ export const workflows: Workflow[] = [
   },
   {
     id: "go-paperless",
+    videoId: "MxJNm5h2Gls",
     label: "Paperwork",
     linkLabel: "Scan and organize household paperwork",
     audience: "Home paperwork",
@@ -115,6 +120,7 @@ export const workflows: Workflow[] = [
   },
   {
     id: "run-a-business",
+    videoId: "AAUvAH6AlRo",
     label: "Business records",
     linkLabel: "Keep business licenses, permits and contracts current",
     audience: "Small business",
@@ -139,6 +145,7 @@ export const workflows: Workflow[] = [
   },
   {
     id: "meeting-notes",
+    videoId: "_r7QQmXf6j4",
     label: "Meetings",
     linkLabel: "Turn meetings into notes and next steps",
     audience: "Work",
@@ -163,6 +170,7 @@ export const workflows: Workflow[] = [
   },
   {
     id: "study-smarter",
+    videoId: "P7r_RgjH5oE",
     label: "Coursework",
     linkLabel: "Keep coursework and assignment deadlines in view",
     audience: "Students",
@@ -187,6 +195,7 @@ export const workflows: Workflow[] = [
   },
   {
     id: "ask-ai-about-your-files",
+    videoId: "l5JrAmLgwcs",
     label: "ChatGPT & Claude",
     linkLabel: "Ask ChatGPT or Claude about your own files",
     audience: "AI apps",
@@ -211,6 +220,7 @@ export const workflows: Workflow[] = [
   },
   {
     id: "organize-research",
+    videoId: "dyi3jaXQOms",
     label: "Research",
     linkLabel: "Keep research papers, notes and sources connected",
     audience: "Researchers",

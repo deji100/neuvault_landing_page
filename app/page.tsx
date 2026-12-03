@@ -3,7 +3,7 @@ import type { Metadata } from "next";
 import LandingPage from "@/components/specific/home/LandingPage";
 
 import { LOGO_URL } from "@/lib/brand";
-import { visibleYouTubeVideos } from "@/lib/youtube-videos";
+import { videoJsonLd as toVideoJsonLd, visibleYouTubeVideos } from "@/lib/youtube-videos";
 import {
   ANDROID_PLAY_STORE_URL,
   IOS_APP_STORE_URL,
@@ -70,18 +70,7 @@ export default function Home() {
   const breadcrumbJsonLd = buildBreadcrumbJsonLd([{ name: "Home", path: "/" }]);
 
   // uploadDate is required for a valid VideoObject, so a video without one is left out.
-  const videoJsonLd = visibleYouTubeVideos
-    .filter((video) => video.id && video.uploadDate)
-    .map((video) => ({
-      "@context": "https://schema.org",
-      "@type": "VideoObject",
-      name: `NeuVault — ${video.title}`,
-      description: video.summary,
-      embedUrl: `https://www.youtube.com/embed/${video.id}`,
-      contentUrl: `https://www.youtube.com/watch?v=${video.id}`,
-      uploadDate: video.uploadDate,
-      thumbnailUrl: [`https://i.ytimg.com/vi/${video.id}/hqdefault.jpg`],
-    }));
+  const videoJsonLd = visibleYouTubeVideos.filter((video) => video.id && video.uploadDate).map(toVideoJsonLd);
 
   const workflowsJsonLd = {
     "@context": "https://schema.org",

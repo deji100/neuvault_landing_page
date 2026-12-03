@@ -85,18 +85,18 @@ export const comparisonPages: ComparisonPage[] = [
     tone: "#1d1d1f",
     metaTitle: "NeuVault vs Notion: A Local-First Notion Alternative",
     description:
-      "Notion gives you building blocks. NeuVault organizes your notes for you, finds the dates inside them, and keeps everything on your device.",
+      "Notion gives you building blocks. NeuVault organizes your notes automatically, finds the dates inside them, and keeps everything on your device.",
     headline: "NeuVault vs Notion",
-    subheadline: "Notion is a flexible workspace you build yourself. NeuVault organizes your notes for you, privately, on your device.",
+    subheadline: "Notion is a flexible workspace you build yourself. NeuVault organizes your notes automatically, privately, on your device.",
     intro:
       "Notion is one of the most popular productivity tools in the world, and for good reason. But if you spend more time building your system than using it, or you'd rather your notes didn't live on someone else's servers, NeuVault takes a different approach. Here's an honest look at how the two compare, and which one fits you.",
     verdict:
-      "Notion is built for teams and for people who enjoy designing their own system. NeuVault is built for individuals who want their notes organized for them and kept on their own device.",
+      "Notion is built for teams and for people who enjoy designing their own system. NeuVault is built for individuals who want their notes organized automatically and kept on their own device.",
     glance: [
       {
         label: "Best for",
         them: "Teams, and people who like building custom pages and databases",
-        us: "Individuals who want notes, files, scans and dates organized for them, privately",
+        us: "Individuals who want notes, files, scans and dates organized automatically, privately",
       },
       {
         label: "Where your notes live",
@@ -111,7 +111,7 @@ export const comparisonPages: ComparisonPage[] = [
       {
         label: "Organizing",
         them: "You design pages, databases and templates",
-        us: "Nova summarizes, tags and sorts what you save into groups",
+        us: "Automatic: Nova summarizes, tags and sorts what you save into groups",
       },
       {
         label: "AI output",
@@ -121,7 +121,7 @@ export const comparisonPages: ComparisonPage[] = [
       {
         label: "Reminders",
         them: "Set manually with @remind or a date property",
-        us: "Finds dates inside your notes, documents, scans and recordings, or set your own",
+        us: "Automatic: finds the dates inside your notes, documents, scans and recordings and reminds you; or set your own",
       },
       {
         label: "Seeing how things connect",
@@ -372,7 +372,7 @@ export const comparisonPages: ComparisonPage[] = [
       {
         label: "Reminders",
         them: "To-do lists and Google or Apple Calendar sync",
-        us: "Finds dates inside notes, documents, scans and recordings, or set your own",
+        us: "Automatic: finds the dates inside notes, documents, scans and recordings and reminds you; or set your own",
       },
       {
         label: "Connecting information",
@@ -574,19 +574,19 @@ export const comparisonPages: ComparisonPage[] = [
     tone: "#1d1d1f",
     metaTitle: "NeuVault vs Obsidian: Local-First Notes, With AI Built In",
     description:
-      "Both keep your notes on your device. Obsidian lets you build your own system; NeuVault organizes it for you and finds the dates inside.",
+      "Both keep your notes on your device. Obsidian lets you build your own system; NeuVault organizes it automatically and finds the dates inside.",
     headline: "NeuVault vs Obsidian",
     subheadline:
-      "Both keep your notes on your device. Obsidian gives you a powerful system to build yourself; NeuVault organizes everything for you, with AI built in.",
+      "Both keep your notes on your device. Obsidian gives you a powerful system to build yourself; NeuVault organizes everything automatically, with AI built in.",
     intro:
       "Obsidian is one of the most loved note-taking apps, especially among people who care about owning their data. NeuVault shares that local-first belief, but takes a different approach to everything else. Here's an honest comparison to help you choose.",
     verdict:
-      "Obsidian is free and endlessly customizable if you enjoy building your own system. NeuVault is ready to use, with AI that organizes, transcribes and finds dates for you.",
+      "Obsidian is free and endlessly customizable if you enjoy building your own system. NeuVault is ready to use, with AI that organizes, transcribes and finds dates automatically.",
     glance: [
       {
         label: "Best for",
         them: "People who enjoy designing their own linked-notes system",
-        us: "People who want notes, files, scans and dates organized for them",
+        us: "People who want notes, files, scans and dates organized automatically",
       },
       {
         label: "Where your notes live",
@@ -611,7 +611,7 @@ export const comparisonPages: ComparisonPage[] = [
       {
         label: "Reminders",
         them: "Through community plugins",
-        us: "Finds dates inside notes, documents, scans and recordings, or set your own",
+        us: "Automatic: finds the dates inside notes, documents, scans and recordings and reminds you; or set your own",
       },
       {
         label: "Visual canvas",
@@ -825,19 +825,19 @@ export const comparisonPages: ComparisonPage[] = [
     metaTitle: "NeuVault vs Octarine: Local-First Notes, Two Takes on AI",
     metaDescription: "Both keep notes on your device. Octarine is a lean Markdown workspace with your own AI key; NeuVault organizes files, scans and recordings with AI included.",
     description:
-      "Both keep your notes on your device. Octarine is a lean Markdown workspace where you bring your own AI key; NeuVault organizes files, scans and recordings for you, with AI included.",
+      "Both keep your notes on your device. Octarine is a lean Markdown workspace where you bring your own AI key; NeuVault organizes files, scans and recordings automatically, with AI included.",
     headline: "NeuVault vs Octarine",
     subheadline:
-      "Both keep your notes on your device. Octarine is a lean Markdown workspace with AI you bring your own key for; NeuVault organizes everything for you, with AI included.",
+      "Both keep your notes on your device. Octarine is a lean Markdown workspace with AI you bring your own key for; NeuVault organizes everything automatically, with AI included.",
     intro:
       "Octarine is a rising alternative for people who like Obsidian's local Markdown files but not its plugins. NeuVault shares the local-first belief and the built-in AI, then goes further into files, scans, recordings and dates. Here's an honest comparison to help you choose.",
     verdict:
-      "Octarine is a fast, private Markdown notebook for writers who want built-in essentials and their own AI key. NeuVault is a vault for everything you save, organized for you, with AI included.",
+      "Octarine is a fast, private Markdown notebook for writers who want built-in essentials and their own AI key. NeuVault is a vault for everything you save, organized automatically, with AI included.",
     glance: [
       {
         label: "Best for",
         them: "Writing and linking Markdown notes in files you control, without plugins",
-        us: "Keeping notes, files, scans and dates organized for you, privately",
+        us: "Keeping notes, files, scans and dates organized automatically, privately",
       },
       {
         label: "Where your notes live",
@@ -847,7 +847,7 @@ export const comparisonPages: ComparisonPage[] = [
       {
         label: "Organizing",
         them: "Folders, tags, properties, saved views and daily notes you set up",
-        us: "Save something, and Nova summarizes, tags and sorts it into groups",
+        us: "Automatic: save something, and Nova summarizes, tags and sorts it into groups",
       },
       {
         label: "AI",
@@ -862,7 +862,7 @@ export const comparisonPages: ComparisonPage[] = [
       {
         label: "Reminders",
         them: "Tasks and daily notes with natural-language dates",
-        us: "Finds dates inside notes, documents, scans and recordings, or set your own",
+        us: "Automatic: finds the dates inside notes, documents, scans and recordings and reminds you; or set your own",
       },
       {
         label: "Visual canvas",
@@ -1087,19 +1087,19 @@ export const comparisonPages: ComparisonPage[] = [
     tone: "#1d1d1f",
     metaTitle: "NeuVault vs Evernote: A Local-First Evernote Alternative",
     description:
-      "Evernote now limits notes and devices on its cheaper plans. NeuVault keeps your notes on your device, organizes them with AI and finds the dates inside.",
+      "Evernote now limits notes and devices on its cheaper plans. NeuVault keeps your notes on your device, organizes them automatically and finds the dates inside.",
     headline: "NeuVault vs Evernote",
     subheadline:
-      "Evernote keeps your notes in its cloud, with limits on notes and devices below its top plan. NeuVault keeps them on your device and organizes them for you.",
+      "Evernote keeps your notes in its cloud, with limits on notes and devices below its top plan. NeuVault keeps them on your device and organizes them automatically.",
     intro:
       "For many people, Evernote was their first notes app. It's still a capable, mature product, but its plans have changed a lot, and many long-time users are looking at alternatives. Here's an honest look at how NeuVault compares, and which one fits you.",
     verdict:
-      "Evernote is a mature cloud notebook with excellent search and clipping. NeuVault keeps your notes on your device, with no note limits, and organizes them for you.",
+      "Evernote is a mature cloud notebook with excellent search and clipping. NeuVault keeps your notes on your device, with no note limits, and organizes them automatically.",
     glance: [
       {
         label: "Best for",
         them: "Clipping, scanning and searching a large archive across many devices",
-        us: "Keeping notes, files, scans and dates organized for you, privately",
+        us: "Keeping notes, files, scans and dates organized automatically, privately",
       },
       {
         label: "Where your notes live",
@@ -1114,7 +1114,7 @@ export const comparisonPages: ComparisonPage[] = [
       {
         label: "Organizing",
         them: "Notebooks, tags and stacks you manage",
-        us: "Nova summarizes, tags and sorts what you save into groups, or it waits in your Inbox",
+        us: "Automatic: Nova summarizes, tags and sorts what you save into groups, or it waits in your Inbox",
       },
       {
         label: "Search",
@@ -1124,7 +1124,7 @@ export const comparisonPages: ComparisonPage[] = [
       {
         label: "Reminders",
         them: "Reminders you add to notes",
-        us: "Finds dates inside notes, documents, scans and recordings, or set your own",
+        us: "Automatic: finds the dates inside notes, documents, scans and recordings and reminds you; or set your own",
       },
       {
         label: "Seeing how things connect",
@@ -1278,7 +1278,7 @@ export const comparisonPages: ComparisonPage[] = [
       {
         question: "Is NeuVault a good Evernote alternative?",
         answer:
-          "Yes, if you want your notes on your own device, without note limits, and organized for you. If you rely on cloud sync to many devices or a web app, Evernote may suit you better.",
+          "Yes, if you want your notes on your own device, without note limits, and organized automatically. If you rely on cloud sync to many devices or a web app, Evernote may suit you better.",
       },
       {
         question: "Does NeuVault limit how many notes I can keep?",
@@ -1326,19 +1326,19 @@ export const comparisonPages: ComparisonPage[] = [
     metaTitle: "NeuVault vs UpNote: A Local-First Notes App With AI Built In",
     metaDescription: "UpNote is a tidy, low-cost notebook synced through its cloud. NeuVault keeps notes, files and scans on your device, organizes them and finds the dates inside.",
     description:
-      "UpNote is a tidy, inexpensive notebook synced through its cloud. NeuVault keeps notes, files and scans on your device, organizes them for you and finds the dates inside.",
+      "UpNote is a tidy, inexpensive notebook synced through its cloud. NeuVault keeps notes, files and scans on your device, organizes them automatically and finds the dates inside.",
     headline: "NeuVault vs UpNote",
     subheadline:
-      "UpNote is a clean notebook synced through its cloud, with a one-time price. NeuVault keeps everything on your device and organizes it for you, with AI built in.",
+      "UpNote is a clean notebook synced through its cloud, with a one-time price. NeuVault keeps everything on your device and organizes it automatically, with AI built in.",
     intro:
       "UpNote has become a favorite for people leaving Evernote: it's fast, tidy, works on every platform and costs very little. NeuVault takes a different approach to where your notes live and how much organizing you do yourself. Here's an honest comparison to help you choose.",
     verdict:
-      "UpNote is a polished, low-cost notebook that syncs through its cloud. NeuVault keeps notes, files and scans on your device, organizes them for you, and finds the dates inside.",
+      "UpNote is a polished, low-cost notebook that syncs through its cloud. NeuVault keeps notes, files and scans on your device, organizes them automatically, and finds the dates inside.",
     glance: [
       {
         label: "Best for",
         them: "Writing and organizing text notes by hand, cheaply, on every platform",
-        us: "Keeping notes, files, scans and dates organized for you, privately",
+        us: "Keeping notes, files, scans and dates organized automatically, privately",
       },
       {
         label: "Where your notes live",
@@ -1353,7 +1353,7 @@ export const comparisonPages: ComparisonPage[] = [
       {
         label: "Organizing",
         them: "Notebooks, nested notebooks, hashtags and filters you manage",
-        us: "Nova summarizes, tags and sorts what you save into groups, or it waits in your Inbox",
+        us: "Automatic: Nova summarizes, tags and sorts what you save into groups, or it waits in your Inbox",
       },
       {
         label: "AI",
@@ -1368,7 +1368,7 @@ export const comparisonPages: ComparisonPage[] = [
       {
         label: "Reminders",
         them: "Not offered; checklists with a Todo filter",
-        us: "Finds dates inside notes, documents, scans and recordings, or set your own",
+        us: "Automatic: finds the dates inside notes, documents, scans and recordings and reminds you; or set your own",
       },
       {
         label: "Capture",
@@ -1551,7 +1551,7 @@ export const comparisonPages: ComparisonPage[] = [
       {
         question: "Which one is better for leaving Evernote?",
         answer:
-          "For an old archive, UpNote imports ENEX files directly today and NeuVault doesn't yet. For everything you save from now on, including PDFs, scans and recordings, NeuVault organizes it for you and finds the dates inside.",
+          "For an old archive, UpNote imports ENEX files directly today and NeuVault doesn't yet. For everything you save from now on, including PDFs, scans and recordings, NeuVault organizes it automatically and finds the dates inside.",
       },
       {
         question: "Does NeuVault have a lifetime plan like UpNote?",
@@ -1592,19 +1592,19 @@ export const comparisonPages: ComparisonPage[] = [
     tone: "#1d1d1f",
     metaTitle: "NeuVault vs Apple Notes: Smarter Notes on Any Device",
     description:
-      "Apple Notes is great for quick notes on Apple devices. NeuVault organizes your notes and files, finds the dates inside, and works on Windows and Android too.",
+      "Apple Notes is great for quick notes on Apple devices. NeuVault organizes your notes and files automatically, finds the dates inside, and works on Windows and Android too.",
     headline: "NeuVault vs Apple Notes",
     subheadline:
-      "Apple Notes is the easiest place to jot something down on an iPhone. NeuVault is where your notes, files and deadlines get organized for you, on any device.",
+      "Apple Notes is the easiest place to jot something down on an iPhone. NeuVault is where your notes, files and deadlines get organized automatically, on any device.",
     intro:
       "Apple Notes is free, fast and already on your iPhone, and for quick notes it's hard to beat. But once your notes, PDFs, screenshots and recordings start piling up, or you use a Windows PC or Android phone, you may need more. Here's an honest comparison.",
     verdict:
-      "Apple Notes is the quickest free notepad for Apple devices. NeuVault organizes notes, files and dates for you, on Apple, Windows and Android.",
+      "Apple Notes is the quickest free notepad for Apple devices. NeuVault organizes notes, files and dates automatically, on Apple, Windows and Android.",
     glance: [
       {
         label: "Best for",
         them: "Quick notes, lists and scans on iPhone, iPad and Mac",
-        us: "Keeping notes, files, scans and dates organized for you, privately",
+        us: "Keeping notes, files, scans and dates organized automatically, privately",
       },
       {
         label: "Where your notes live",
@@ -1619,7 +1619,7 @@ export const comparisonPages: ComparisonPage[] = [
       {
         label: "Organizing",
         them: "Folders, tags and Smart Folders you set up",
-        us: "Nova summarizes, tags and sorts what you save into groups, or it waits in your Inbox",
+        us: "Automatic: Nova summarizes, tags and sorts what you save into groups, or it waits in your Inbox",
       },
       {
         label: "Voice and calls",
@@ -1629,7 +1629,7 @@ export const comparisonPages: ComparisonPage[] = [
       {
         label: "Reminders",
         them: "Through the separate Reminders app",
-        us: "Finds dates inside notes, documents, scans and recordings, or set your own",
+        us: "Automatic: finds the dates inside notes, documents, scans and recordings and reminds you; or set your own",
       },
       {
         label: "Seeing how things connect",
@@ -1744,7 +1744,7 @@ export const comparisonPages: ComparisonPage[] = [
         },
       ],
       footnote:
-        "If you only need quick notes on Apple devices, Apple Notes costs nothing. If you want your notes and files organized for you, with dates found automatically, on any device, NeuVault starts at $4.99 a month. NeuVault's app-store prices may vary by region.",
+        "If you only need quick notes on Apple devices, Apple Notes costs nothing. If you want your notes and files organized automatically, with the dates inside them found for you, on any device, NeuVault starts at $4.99 a month. NeuVault's app-store prices may vary by region.",
     },
     choose: {
       lede: "Pick by the devices you use and how much you want organized for you.",
@@ -1768,7 +1768,7 @@ export const comparisonPages: ComparisonPage[] = [
       {
         question: "Is NeuVault an Apple Notes alternative?",
         answer:
-          "Yes, especially if you use Windows or Android, or want your notes and files organized for you. For quick jots on Apple devices, Apple Notes works well alongside it.",
+          "Yes, especially if you use Windows or Android, or want your notes and files organized automatically. For quick jots on Apple devices, Apple Notes works well alongside it.",
       },
       {
         question: "Can I use NeuVault on Windows and Android?",
@@ -1862,7 +1862,7 @@ export const comparisonPages: ComparisonPage[] = [
       {
         label: "Reminders",
         them: "Not a focus",
-        us: "Finds dates inside notes, documents, scans and recordings, or set your own",
+        us: "Automatic: finds the dates inside notes, documents, scans and recordings and reminds you; or set your own",
       },
       {
         label: "Limits",
@@ -2091,7 +2091,7 @@ export const comparisonPages: ComparisonPage[] = [
       {
         label: "Reminders",
         them: "Not a focus",
-        us: "Finds dates inside notes, documents, scans and recordings, or set your own",
+        us: "Automatic: finds the dates inside notes, documents, scans and recordings and reminds you; or set your own",
       },
       {
         label: "Team features",
@@ -2326,7 +2326,7 @@ export const comparisonPages: ComparisonPage[] = [
       {
         label: "Reminders",
         them: "Not a focus",
-        us: "Finds dates inside notes, documents, scans and recordings, or set your own",
+        us: "Automatic: finds the dates inside notes, documents, scans and recordings and reminds you; or set your own",
       },
       {
         label: "Integrations",

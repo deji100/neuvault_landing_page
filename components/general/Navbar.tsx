@@ -6,18 +6,21 @@ import { Menu, X } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
 import { useAnyDemoFocused } from "./demoFocus";
 import AppLogo from "./AppLogo";
+import { SHOW_VIDEOS } from "@/lib/youtube-videos";
 import styles from "./Navbar.module.css";
 
-/** The only destinations the header offers, on every page. */
+/**
+ * The header's destinations, in the order a visitor decides: what it does, see it, how it
+ * compares, what it costs, then who else it is for and where to get help. Kept to six.
+ * Blog, Feedback, Contact and Privacy are in the footer (lib/siteLinks.ts).
+ */
 const siteLinks = [
-  { label: "Pricing", href: "/pricing" },
+  { label: "Use cases", href: "/use-cases" },
+  ...(SHOW_VIDEOS ? [{ label: "Videos", href: "/videos" }] : []),
   { label: "Compare", href: "/compare" },
+  { label: "Pricing", href: "/pricing" },
+  { label: "For business", href: "/business" },
   { label: "Help", href: "/guides" },
-  { label: "Blog", href: "/blog" },
-  { label: "B2B", href: "/business" },
-  { label: "Feedback", href: "/feedback" },
-  { label: "Contact", href: "/contact" },
-  { label: "Privacy", href: "/privacy-policy" },
 ];
 
 export default function Navbar() {
@@ -44,6 +47,8 @@ export default function Navbar() {
     return () => window.removeEventListener("scroll", onScroll);
   }, []);
 
+  /** A section's link stays marked on its inner pages too (/compare/notion marks Compare). */
+  const isCurrent = (href: string) => pathname === href || pathname.startsWith(`${href}/`);
   const downloadHref = pathname === "/" ? "#download" : "/#download";
 
   // The brand banner is a capture surface, so it shows no site chrome.
@@ -69,6 +74,7 @@ export default function Navbar() {
               key={item.label}
               href={item.href}
               className={styles.link}
+              aria-current={isCurrent(item.href) ? "page" : undefined}
               onMouseEnter={(event) => moveLamp(event.currentTarget)}
               onFocus={(event) => moveLamp(event.currentTarget)}
             >
@@ -96,7 +102,7 @@ export default function Navbar() {
       {mobileOpen && (
         <div className={styles.panel}>
           {siteLinks.map((item) => (
-            <Link key={item.label} href={item.href} onClick={() => setMobileOpen(false)} className={styles.panelLink}>
+            <Link key={item.label} href={item.href} onClick={() => setMobileOpen(false)} className={styles.panelLink} aria-current={isCurrent(item.href) ? "page" : undefined}>
               {item.label}
             </Link>
           ))}

@@ -128,13 +128,22 @@ export default async function ComparisonPage({ params }: ComparePageProps) {
               <span className={styles.playDot} aria-hidden="true">
                 <Play size={12} fill="currentColor" strokeWidth={0} />
               </span>
-              {SHOW_VIDEOS ? "Watch the 3-minute tour" : "See it in action"}
+              {SHOW_VIDEOS ? "Watch the 2-minute tour" : "See it in action"}
             </Link>
           </div>
           <div className={styles.meta}>
             <span className={styles.pill}>
               <CalendarDays size={14} aria-hidden="true" /> Last updated {updated}
             </span>
+          </div>
+          {/* The one difference every comparison shares: nothing here needs setting up. No linking claim: links are made by hand. */}
+          <div className={styles.auto}>
+            <p><Sparkles size={16} aria-hidden="true" /> Automatic in NeuVault</p>
+            <ul>
+              <li><strong>Organized automatically.</strong> What you save is named, summarized and filed in the right group.</li>
+              <li><strong>Dates found automatically.</strong> Expiry, renewal and due dates inside your files become reminders.</li>
+              <li><strong>Nothing to set up.</strong> No templates, folders or rules to build first.</li>
+            </ul>
           </div>
         </header>
 
@@ -278,7 +287,7 @@ export default async function ComparisonPage({ params }: ComparePageProps) {
                   Download NeuVault free <ArrowRight size={15} aria-hidden="true" />
                 </DownloadLink>
                 <Link href={SHOW_VIDEOS ? "/#videos" : "/#capture"} className={styles.ctaSecondary}>
-                  <Play size={13} fill="currentColor" strokeWidth={0} aria-hidden="true" /> {SHOW_VIDEOS ? "Watch the 3-minute tour" : "See it in action"}
+                  <Play size={13} fill="currentColor" strokeWidth={0} aria-hidden="true" /> {SHOW_VIDEOS ? "Watch the 2-minute tour" : "See it in action"}
                 </Link>
               </div>
             </section>
