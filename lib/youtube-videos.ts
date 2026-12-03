@@ -43,6 +43,20 @@ export const youtubeVideos: YouTubeVideo[] = [
     duration: "3:23",
   },
   {
+    id: "P7r_RgjH5oE",
+    title: "A task & event planner that actually keeps your files attached",
+    summary: "Plan tasks and events by agenda, week or board, each one with the files it needs attached.",
+    uploadDate: "2026-12-02T09:41:12-08:00",
+    duration: "0:35",
+  },
+  {
+    id: "_r7QQmXf6j4",
+    title: "Stop letting AI bots join your calls just to take notes",
+    summary: "Record a meeting on your own device and get an overview, action items and the full transcript. No bot joins the call.",
+    uploadDate: "2026-12-02T09:37:01-08:00",
+    duration: "0:31",
+  },
+  {
     // YouTube title ends "videos and webpages, youtube link"; tidied here.
     id: "dyi3jaXQOms",
     title: "Keep everything for one project in one place: notes, PDFs, photos, videos, webpages and YouTube links",
@@ -56,20 +70,6 @@ export const youtubeVideos: YouTubeVideo[] = [
     summary: "Add anything. NeuVault names it, summarizes it and files it in the right group for you.",
     uploadDate: "2026-12-02T09:52:25-08:00",
     duration: "0:33",
-  },
-  {
-    id: "P7r_RgjH5oE",
-    title: "A task & event planner that actually keeps your files attached",
-    summary: "Plan tasks and events by agenda, week or board, each one with the files it needs attached.",
-    uploadDate: "2026-12-02T09:41:12-08:00",
-    duration: "0:35",
-  },
-  {
-    id: "_r7QQmXf6j4",
-    title: "Stop letting AI bots join your calls just to take notes",
-    summary: "Record a meeting on your own device and get an overview, action items and the full transcript. No bot joins the call.",
-    uploadDate: "2026-12-02T09:37:01-08:00",
-    duration: "0:31",
   },
   {
     id: "DeWQHZFZkf8",
