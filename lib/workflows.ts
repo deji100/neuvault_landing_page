@@ -195,7 +195,7 @@ export const workflows: Workflow[] = [
   },
   {
     id: "ask-ai-about-your-files",
-    videoId: "l5JrAmLgwcs",
+    videoId: "367egfKjapM",
     label: "ChatGPT & Claude",
     linkLabel: "Ask ChatGPT or Claude about your own files",
     audience: "AI apps",

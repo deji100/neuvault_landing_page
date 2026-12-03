@@ -24,7 +24,7 @@ const ASSISTANTS = [
 ] as const;
 
 /** The ChatGPT and Claude video. */
-const AI_VIDEO = getYouTubeVideo("l5JrAmLgwcs");
+const AI_VIDEO = getYouTubeVideo("367egfKjapM");
 
 export default function HomeHero() {
   const [video, setVideo] = useState<YouTubeVideo | null>(null);

@@ -71,11 +71,12 @@ export const youtubeVideos: YouTubeVideo[] = [
     duration: "0:38",
   },
   {
-    id: "l5JrAmLgwcs",
+    // The full tour by voice: 24 requests, from finding a file to a split screen on a Vault Map.
+    id: "367egfKjapM",
     title: "Connect ChatGPT & Claude to your files, reminders, and canvas maps in NeuVault",
-    summary: "Ask ChatGPT or Claude by voice to find a file, set a reminder, add a task or build a map, and watch NeuVault do it.",
-    uploadDate: "2026-12-02T09:19:14-08:00",
-    duration: "1:33",
+    summary: "Just talk to ChatGPT or Claude: find a file, save a link, set a reminder, plan a task and build on a Vault Map, and watch NeuVault do each one.",
+    uploadDate: "2026-12-03T11:51:54-08:00",
+    duration: "3:23",
   },
 ];
 
@@ -178,7 +179,7 @@ export const videoJsonLd = (video: YouTubeVideo) => ({
 /** Each wide video's tall twin, for phones. */
 const SHORT_OF: Record<string, string> = {
   iuNZ5rGjYvw: "PGIi3iMUZ7Q",
-  l5JrAmLgwcs: "CQos4GV7zkU",
+  // 367egfKjapM (ChatGPT and Claude, the full tour) has no tall twin yet: the older Short is a different, shorter video.
   _r7QQmXf6j4: "8nsuUAQiPbk",
   dyi3jaXQOms: "UyHw3bDOLls",
   MxJNm5h2Gls: "I66ZEWssS-8",
