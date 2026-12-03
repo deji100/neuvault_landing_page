@@ -35,6 +35,14 @@ export const youtubeVideos: YouTubeVideo[] = [
     duration: "0:40",
   },
   {
+    // The full tour by voice: 24 requests, from finding a file to a split screen on a Vault Map.
+    id: "367egfKjapM",
+    title: "Connect ChatGPT & Claude to your files, reminders, and canvas maps in NeuVault",
+    summary: "Just talk to ChatGPT or Claude: find a file, save a link, set a reminder, plan a task and build on a Vault Map, and watch NeuVault do each one.",
+    uploadDate: "2026-12-03T11:51:54-08:00",
+    duration: "3:23",
+  },
+  {
     // YouTube title ends "videos and webpages, youtube link"; tidied here.
     id: "dyi3jaXQOms",
     title: "Keep everything for one project in one place: notes, PDFs, photos, videos, webpages and YouTube links",
@@ -69,14 +77,6 @@ export const youtubeVideos: YouTubeVideo[] = [
     summary: "Back up your whole vault as one encrypted file, locked with a key only you hold, and keep it in any folder.",
     uploadDate: "2026-12-02T09:26:21-08:00",
     duration: "0:38",
-  },
-  {
-    // The full tour by voice: 24 requests, from finding a file to a split screen on a Vault Map.
-    id: "367egfKjapM",
-    title: "Connect ChatGPT & Claude to your files, reminders, and canvas maps in NeuVault",
-    summary: "Just talk to ChatGPT or Claude: find a file, save a link, set a reminder, plan a task and build on a Vault Map, and watch NeuVault do each one.",
-    uploadDate: "2026-12-03T11:51:54-08:00",
-    duration: "3:23",
   },
 ];
 
