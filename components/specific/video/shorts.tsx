@@ -16,6 +16,8 @@ import { VAULTMAP_FEATURE, VAULTMAP_FEATURE_SHORT } from "./VaultMapFeature";
 import { NOTEVOICE_FEATURE, NOTEVOICE_FEATURE_SHORT } from "./NoteVoiceFeature";
 import { BACKUP_FEATURE, BACKUP_FEATURE_SHORT } from "./BackupFeature";
 import { AIVOICE_FEATURE, AIVOICE_FEATURE_SHORT } from "./AiVoiceFeature";
+import { AIVOICE_PHONE_FEATURE, AIVOICE_PHONE_FEATURE_SHORT } from "./AiVoicePhoneFeature";
+import { AITOUR_CUT_FEATURE, AITOUR_CUT_FEATURE_SHORT, AITOUR_FEATURE, AITOUR_FEATURE_SHORT } from "./AiTourFeature";
 import { AICHAT_FEATURE, AICHAT_FEATURE_SHORT } from "./AiChatFeature";
 
 /** Short, tall (1080×1920) videos: the hook, one feature, and the close. */
@@ -198,6 +200,12 @@ export const SHORTS: Record<string, SceneEntry[]> = {
   "feature-backup-short": BACKUP_FEATURE_SHORT,
   "feature-aivoice": AIVOICE_FEATURE,
   "feature-aivoice-short": AIVOICE_FEATURE_SHORT,
+  "feature-aivoice-phone": AIVOICE_PHONE_FEATURE,
+  "feature-aivoice-phone-short": AIVOICE_PHONE_FEATURE_SHORT,
+  "feature-aitour": AITOUR_FEATURE,
+  "feature-aitour-short": AITOUR_FEATURE_SHORT,
+  "feature-aitour-cut": AITOUR_CUT_FEATURE,
+  "feature-aitour-cut-short": AITOUR_CUT_FEATURE_SHORT,
   "feature-aichat": AICHAT_FEATURE,
   "feature-aichat-short": AICHAT_FEATURE_SHORT,
   // The whole intro video, tall: every scene, at its full length.
@@ -229,4 +237,4 @@ export const SHORTS: Record<string, SceneEntry[]> = {
 };
 
 /** Entries above that are wide (1920×1080); every other one is tall. */
-export const WIDE_SHORTS = new Set(["feature-reminders", "feature-organization", "feature-planner", "feature-vaultmap", "feature-notevoice", "feature-backup", "feature-aivoice", "feature-aichat"]);
+export const WIDE_SHORTS = new Set(["feature-reminders", "feature-organization", "feature-planner", "feature-vaultmap", "feature-notevoice", "feature-backup", "feature-aivoice", "feature-aivoice-phone", "feature-aitour", "feature-aitour-cut", "feature-aichat"]);

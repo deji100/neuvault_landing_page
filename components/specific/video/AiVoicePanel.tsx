@@ -14,6 +14,8 @@ export type Exchange = {
   did: string;
   /** A file found in the vault, shown as a card in the chat. */
   file?: { name: string; where: string };
+  /** A link the user pasted just before speaking, shown as their own message above the request. */
+  link?: { title: string; url: string };
 };
 /** When each line is spoken, in scene time: [start, end] for the request and for the reply. */
 export type Spoken = { you: [number, number]; ai: [number, number] };
