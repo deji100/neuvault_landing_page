@@ -66,7 +66,6 @@ export default function HomeHero() {
             >
               <span aria-hidden="true"><Play size={11} fill="currentColor" strokeWidth={0} /></span>
               Watch ChatGPT and Claude work with NeuVault
-              <em>{AI_VIDEO.duration}</em>
             </button>
           )}
           <p className={styles.syncNote}>AI features send relevant content for online processing. <a href="#privacy-at-a-glance">How local-first works</a></p>
