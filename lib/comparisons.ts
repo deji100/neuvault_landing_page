@@ -352,7 +352,7 @@ export const comparisonPages: ComparisonPage[] = [
       {
         label: "Sync",
         them: "Real-time sync across web, iPhone, Android, iPad, Apple Watch and Chrome",
-        us: "No cloud sync; move your vault with an encrypted backup",
+        us: "Planner and reminders sync through your account; files and notes stay on each device and move with an encrypted backup",
       },
       {
         label: "Capture",
@@ -531,7 +531,7 @@ export const comparisonPages: ComparisonPage[] = [
       {
         question: "Does NeuVault sync between my devices?",
         answer:
-          "Not through the cloud. Your vault lives on each device, and you move or restore it with an encrypted backup, opened only by your Recovery Key.",
+          "Partly. Your Planner tasks and reminders sync through your account. Your files and notes live on each device, and you move or restore them with an encrypted backup, opened only by your Recovery Key.",
       },
       {
         question: "Can NeuVault record my meetings?",
@@ -626,7 +626,7 @@ export const comparisonPages: ComparisonPage[] = [
       {
         label: "Sync",
         them: "Obsidian Sync (paid, end-to-end encrypted) or your own sync service",
-        us: "No cloud sync; move your vault with an encrypted backup",
+        us: "Planner and reminders sync through your account; files and notes stay on each device and move with an encrypted backup",
       },
       {
         label: "Apps",
@@ -702,7 +702,7 @@ export const comparisonPages: ComparisonPage[] = [
         paragraphs: [
           "Obsidian stores your notes as Markdown files in a folder on your device, so everything works offline. To use them on several devices, you can pay for Obsidian Sync, which is end-to-end encrypted by default, so not even Obsidian can read your notes, and keeps version history: 1 month on Standard, 12 months on Plus ([Obsidian Sync plans](https://obsidian.md/sync)). Or you can use your own sync service, like iCloud or Dropbox.",
           "NeuVault keeps your vault on your device, and notes, files, scans, recordings, search and backup all work without internet. AI features (organizing, transcription and Nova) and signing in need a connection. When you use AI, the content you choose is sent to our AI provider to be processed; NeuVault doesn't store it, and it's never used to train AI models. Our provider may keep processing logs for up to 30 days for safety monitoring, then deletes them ([NeuVault privacy policy](/privacy-policy)). There's no cloud sync: to move your vault, you make one encrypted backup file, save it where you choose (Google Drive, iCloud, OneDrive, Dropbox, a USB drive or your device), and restore it on any of your devices with your Recovery Key.",
-          "In short: if you want your notes always in sync across devices, Obsidian Sync does that today. If you mainly use one device at a time and want backups only you can open, NeuVault fits.",
+          "In short: if you want your notes always in sync across devices, Obsidian Sync does that today. If you are happy for files and notes to stay on each device, with your Planner and reminders in step across them and backups only you can open, NeuVault fits.",
         ],
       },
       {
@@ -726,7 +726,7 @@ export const comparisonPages: ComparisonPage[] = [
         {
           label: "Sync",
           them: "Optional. Standard: $4 a month billed annually or $5 monthly, 1 GB. Plus: $8 a month billed annually or $10 monthly, 10 GB",
-          us: "No cloud sync; encrypted backups are included",
+          us: "Planner and reminders sync at no extra cost; files move with encrypted backups, also included",
         },
         {
           label: "Publishing notes as a website",
@@ -788,7 +788,7 @@ export const comparisonPages: ComparisonPage[] = [
       },
       {
         question: "Can I sync NeuVault between devices like Obsidian Sync?",
-        answer: "Not yet. You move your vault with an encrypted backup, restored with your Recovery Key on any of your devices.",
+        answer: "Partly. Your Planner tasks and reminders sync through your account. Your files and notes stay on each device, and you move them with an encrypted backup, restored with your Recovery Key on any of your devices.",
       },
       {
         question: "Does NeuVault have something like Obsidian Canvas?",
@@ -877,7 +877,7 @@ export const comparisonPages: ComparisonPage[] = [
       {
         label: "Sync",
         them: "Your own file sync (iCloud, Dropbox, OneDrive, Google Drive, Syncthing) or built-in Git sync",
-        us: "No cloud sync; move your vault with an encrypted backup",
+        us: "Planner and reminders sync through your account; files and notes stay on each device and move with an encrypted backup",
       },
       {
         label: "Apps",
@@ -957,7 +957,7 @@ export const comparisonPages: ComparisonPage[] = [
         paragraphs: [
           "Octarine stores your notes as Markdown files in a workspace folder you choose, works fully offline, and says it does not upload note content to its servers; its network use is limited to update checks, an anonymous install count, license activation, sharing you ask for, and the AI providers you choose ([Octarine FAQ](https://octarine.app/faq)). To use notes on several devices, you sync the folder with iCloud, Dropbox, OneDrive, Google Drive or Syncthing, or use the built-in Git sync. The iPhone app is a TestFlight beta for Pro users ([Octarine for iOS](https://octarine.app/testflight)); Android is on the roadmap ([Octarine roadmap](https://octarine.app/roadmap)).",
           "NeuVault keeps your vault on your device, and notes, files, scans, recordings, search and backup all work without internet. AI features (organizing, transcription and Nova) and signing in need a connection. When you use AI, the content you choose is sent to our AI provider to be processed; NeuVault doesn't store it, and it's never used to train AI models. Our provider may keep processing logs for up to 30 days for safety monitoring, then deletes them ([NeuVault privacy policy](/privacy-policy)). There's no cloud sync: to move your vault, you make one encrypted backup file, save it where you choose, and restore it on any of your devices with your Recovery Key.",
-          "In short: if you want files you can sync any way you like, Octarine does that today. If you mainly use one device at a time and want backups only you can open, NeuVault fits.",
+          "In short: if you want files you can sync any way you like, Octarine does that today. If you are happy for files and notes to stay on each device, with your Planner and reminders in step across them and backups only you can open, NeuVault fits.",
         ],
       },
       {
@@ -1060,7 +1060,7 @@ export const comparisonPages: ComparisonPage[] = [
       },
       {
         question: "Does NeuVault sync between devices?",
-        answer: "Not through the cloud. You move your vault with an encrypted backup, restored with your Recovery Key on any of your devices.",
+        answer: "Partly. Your Planner tasks and reminders sync through your account. Your files and notes stay on each device, and you move them with an encrypted backup, restored with your Recovery Key on any of your devices.",
       },
       {
         question: "Is NeuVault free?",
@@ -1212,7 +1212,7 @@ export const comparisonPages: ComparisonPage[] = [
           "Evernote stores your notes in its cloud, hosted on Google Cloud ([Evernote security](https://evernote.com/security)). Since version 10, local-only notebooks are no longer supported: new notebooks sync to your Evernote account ([Evernote on legacy versions](https://evernote.com/blog/legacy-decommissioning)). Data is encrypted in transit and at rest.",
           "NeuVault keeps your vault on your device, so your files aren't kept on our servers, and notes, files, scans, recordings, search and backup all work without internet. AI features (organizing, transcription and Nova) and signing in need a connection. When you use AI, the content you choose is sent to our AI provider to be processed; NeuVault doesn't store it, and it's never used to train AI models. Our provider may keep processing logs for up to 30 days for safety monitoring, then deletes them ([NeuVault privacy policy](/privacy-policy)).",
           "Your backup is one encrypted file, saved where you choose: Google Drive, iCloud, OneDrive, Dropbox, a USB drive or your own device. Only your Recovery Key opens it, and it restores on any of your devices.",
-          "The trade-off: Evernote syncs your notes to every device automatically; NeuVault doesn't sync through the cloud, so you move your vault with a backup.",
+          "The trade-off: Evernote syncs your notes to every device automatically; NeuVault syncs your Planner and reminders through your account, but your files and notes stay on each device, so you move them with a backup.",
         ],
       },
       {
@@ -1292,7 +1292,7 @@ export const comparisonPages: ComparisonPage[] = [
       {
         question: "Does NeuVault sync between devices like Evernote?",
         answer:
-          "Not through the cloud. You move or restore your vault with an encrypted backup, opened only by your Recovery Key.",
+          "Partly. Your Planner tasks and reminders sync through your account. Your files and notes stay on each device, and you move or restore them with an encrypted backup, opened only by your Recovery Key.",
       },
       {
         question: "Can NeuVault record and summarize meetings like Evernote's AI Transcribe?",
@@ -1383,7 +1383,7 @@ export const comparisonPages: ComparisonPage[] = [
       {
         label: "Sync",
         them: "Automatic, through UpNote's cloud, on unlimited devices",
-        us: "No cloud sync; move your vault with an encrypted backup",
+        us: "Planner and reminders sync through your account; files and notes stay on each device and move with an encrypted backup",
       },
       {
         label: "Apps",
@@ -1460,7 +1460,7 @@ export const comparisonPages: ComparisonPage[] = [
           "UpNote stores your notes on a central server so they can sync across your devices. Its privacy policy says the server is Firebase, located in the United States, that data is encrypted in transit and at rest, and that your notes are never sold or used for advertising or AI training ([UpNote privacy](https://getupnote.com/privacy.html)). Notes are not end-to-end encrypted, so the protection is the server's, not a key only you hold. You can lock notebooks or the app with a password.",
           "NeuVault keeps your vault on your device, so your files aren't kept on our servers, and notes, files, scans, recordings, search and backup all work without internet. AI features (organizing, transcription and Nova) and signing in need a connection. When you use AI, the content you choose is sent to our AI provider to be processed; NeuVault doesn't store it, and it's never used to train AI models. Our provider may keep processing logs for up to 30 days for safety monitoring, then deletes them ([NeuVault privacy policy](/privacy-policy)).",
           "Your backup is one encrypted file, saved where you choose: Google Drive, iCloud, OneDrive, Dropbox, a USB drive or your own device. Only your Recovery Key opens it, and it restores on any of your devices.",
-          "The trade-off: UpNote syncs your notes to every device automatically; NeuVault doesn't sync through the cloud, so you move your vault with a backup.",
+          "The trade-off: UpNote syncs your notes to every device automatically; NeuVault syncs your Planner and reminders through your account, but your files and notes stay on each device, so you move them with a backup.",
         ],
       },
       {
@@ -1561,7 +1561,7 @@ export const comparisonPages: ComparisonPage[] = [
       {
         question: "Does NeuVault sync between devices like UpNote?",
         answer:
-          "Not through the cloud. You move or restore your vault with an encrypted backup, opened only by your Recovery Key.",
+          "Partly. Your Planner tasks and reminders sync through your account. Your files and notes stay on each device, and you move or restore them with an encrypted backup, opened only by your Recovery Key.",
       },
       {
         question: "Does NeuVault work offline?",
@@ -1711,7 +1711,7 @@ export const comparisonPages: ComparisonPage[] = [
           "Apple Notes saves notes on your device and syncs them through iCloud. By default, Apple encrypts iCloud data but can access some categories, including Notes; turning on Advanced Data Protection, where it's available, extends end-to-end encryption to Notes, so only your trusted devices can read them ([Apple Support](https://support.apple.com/en-us/102651)). Outside Apple devices, you reach your notes through iCloud.com in a browser.",
           "NeuVault keeps your vault on your device, on Mac, Windows, iPhone and Android, so your files aren't kept on our servers, and notes, files, scans, recordings, search and backup all work without internet. AI features (organizing, transcription and Nova) and signing in need a connection. When you use AI, the content you choose is sent to our AI provider to be processed; NeuVault doesn't store it, and it's never used to train AI models. Our provider may keep processing logs for up to 30 days for safety monitoring, then deletes them ([NeuVault privacy policy](/privacy-policy)).",
           "Your backup is one encrypted file, saved where you choose: Google Drive, iCloud, OneDrive, Dropbox, a USB drive or your own device. Only your Recovery Key opens it, and it restores on any of your devices, including moving from iPhone to Android or Mac to Windows.",
-          "The trade-off: Apple Notes syncs automatically across Apple devices; NeuVault doesn't sync through the cloud, so you move your vault with a backup.",
+          "The trade-off: Apple Notes syncs automatically across Apple devices; NeuVault syncs your Planner and reminders through your account, but your files and notes stay on each device, so you move them with a backup.",
         ],
       },
       {
@@ -1782,7 +1782,7 @@ export const comparisonPages: ComparisonPage[] = [
       {
         question: "Does NeuVault sync like iCloud?",
         answer:
-          "Not through the cloud. You move or restore your vault with an encrypted backup, which you can store in iCloud, Google Drive, OneDrive, Dropbox or a USB drive, opened only by your Recovery Key.",
+          "Partly. Your Planner tasks and reminders sync through your account. Your files and notes stay on each device, and you move or restore them with an encrypted backup, which you can store in iCloud, Google Drive, OneDrive, Dropbox or a USB drive, opened only by your Recovery Key.",
       },
       {
         question: "Can NeuVault record and transcribe like Apple Notes?",
