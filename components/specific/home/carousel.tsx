@@ -14,12 +14,12 @@ const IN_VIEW = 0.6;
  * should not have to know that hovering stops it); it stops for keyboard focus,
  * the pause button, a hidden tab or an off-screen carousel, and resumes where it
  * left off.
- * It starts paused for visitors who ask for reduced motion.
+ * It starts paused for visitors who ask for reduced motion, and when `autoStart` is false.
  */
-export function useCarousel(count: number, interval: number) {
+export function useCarousel(count: number, interval: number, { autoStart = true }: { /** false: stay on the first slide until something calls setPlaying(true). */ autoStart?: boolean } = {}) {
   const rootRef = useRef<HTMLDivElement | null>(null);
   const [index, setIndex] = useState(0);
-  const [playing, setPlaying] = useState(true);
+  const [playing, setPlaying] = useState(autoStart);
   const [focused, setFocused] = useState(false);
   const [visible, setVisible] = useState(false);
   const [pageVisible, setPageVisible] = useState(true);

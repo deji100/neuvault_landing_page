@@ -118,16 +118,19 @@ export function VideoModal({ video, onClose }: { video: YouTubeVideo | null; onC
 }
 
 /**
- * Walkthrough cards on a native scroll-snap track, so touch swipes and
- * trackpads feel right. Autoplay steps one card at a time, pauses while a
- * video is open, and picks up again when it closes.
+ * Video cards on a native scroll-snap track, so touch swipes and trackpads feel
+ * right. The carousel does not move by itself until the visitor has watched a
+ * video; from then on autoplay steps one card at a time, pauses while a video
+ * is open, and picks up again when it closes.
  */
 export default function VideoCarousel() {
   const trackRef = useRef<HTMLUListElement | null>(null);
   const [stops, setStops] = useState(videos.length);
   const [open, setOpen] = useState<YouTubeVideo | null>(null);
   const resumeRef = useRef(false);
-  const carousel = useCarousel(stops, INTERVAL);
+  // The cards stay put, first video first, until the visitor has watched one; after that they may move on.
+  const watchedRef = useRef(false);
+  const carousel = useCarousel(stops, INTERVAL, { autoStart: false });
   const { index, go, rootProps, playing, setPlaying } = carousel;
 
   // How many start positions the track has, given how many cards fit at once.
@@ -221,7 +224,10 @@ export default function VideoCarousel() {
         video={open}
         onClose={() => {
           setOpen(null);
-          if (resumeRef.current) setPlaying(true);
+          const first = !watchedRef.current;
+          watchedRef.current = true;
+          // After the first video the carousel starts moving, unless the visitor asked for reduced motion.
+          if (resumeRef.current || (first && !window.matchMedia?.("(prefers-reduced-motion: reduce)").matches)) setPlaying(true);
           resumeRef.current = false;
         }}
       />
