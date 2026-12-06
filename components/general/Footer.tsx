@@ -13,6 +13,8 @@ import styles from "./Footer.module.css";
  * The site footer. The root layout renders it once, so every page gets it; it needs no props.
  * Pass `groups` only to show a different set of link columns (lib/siteLinks.ts holds the default).
  */
+const PRODUCT_HUNT_URL = "https://www.producthunt.com/products/neuvault?embed=true&utm_source=badge-featured&utm_medium=badge&utm_campaign=badge-neuvault";
+
 export default function Footer({ groups = siteLinkGroups }: { groups?: SiteLinkGroup[] }) {
   const year = new Date().getFullYear();
 
@@ -35,6 +37,15 @@ export default function Footer({ groups = siteLinkGroups }: { groups?: SiteLinkG
                   <li key={link.href}><Link href={link.href}>{link.label}</Link></li>
                 ))}
               </ul>
+              {/* Product Hunt's own badge, at a smaller size so the column stays quiet; one picture per theme. */}
+              <a className={styles.hunt} href={PRODUCT_HUNT_URL} target="_blank" rel="noopener noreferrer">
+                {(["light", "dark"] as const).map((theme) => (
+                  // eslint-disable-next-line @next/next/no-img-element -- a remote SVG that Product Hunt updates itself
+                  <img key={theme} data-theme-art={theme} loading="lazy" width={188} height={41}
+                    alt="NeuVault on Product Hunt: a smarter Finder and File Explorer that organizes itself"
+                    src={`https://api.producthunt.com/widgets/embed-image/v1/featured.svg?post_id=1329455&theme=${theme}`} />
+                ))}
+              </a>
             </div>
 
             <nav className={styles.columns} aria-label="Site">
