@@ -21,6 +21,14 @@ export type YouTubeVideo = {
  */
 export const youtubeVideos: YouTubeVideo[] = [
   {
+    // The full tour by voice: 24 requests, from finding a file to a split screen on a Vault Map.
+    id: "367egfKjapM",
+    title: "Connect ChatGPT & Claude to your files, reminders, and canvas maps in NeuVault",
+    summary: "Just talk to ChatGPT or Claude: find a file, save a link, set a reminder, plan a task and build on a Vault Map, and watch NeuVault do each one.",
+    uploadDate: "2026-12-03T11:51:54-08:00",
+    duration: "3:23",
+  },
+  {
     id: "iuNZ5rGjYvw",
     title: "Fix messy files & missed deadlines in a smarter Finder & File Explorer",
     summary: "NeuVault in under two minutes: files named and filed for you, reminders from the dates inside them, and your notes, tasks and meetings in the same place.",
@@ -33,14 +41,6 @@ export const youtubeVideos: YouTubeVideo[] = [
     summary: "NeuVault reads the expiry, renewal and payment dates inside your documents and reminds you before they pass.",
     uploadDate: "2026-12-02T09:44:36-08:00",
     duration: "0:40",
-  },
-  {
-    // The full tour by voice: 24 requests, from finding a file to a split screen on a Vault Map.
-    id: "367egfKjapM",
-    title: "Connect ChatGPT & Claude to your files, reminders, and canvas maps in NeuVault",
-    summary: "Just talk to ChatGPT or Claude: find a file, save a link, set a reminder, plan a task and build on a Vault Map, and watch NeuVault do each one.",
-    uploadDate: "2026-12-03T11:51:54-08:00",
-    duration: "3:23",
   },
   {
     id: "P7r_RgjH5oE",
@@ -83,20 +83,20 @@ export const youtubeVideos: YouTubeVideo[] = [
 /** The vertical Shorts, shown in their own section on /videos. Titles match the ones on YouTube. */
 export const youtubeShorts: YouTubeVideo[] = [
   {
-    id: "PGIi3iMUZ7Q",
-    title: "A smarter Finder for macOS and File Explorer for Windows that organizes itself",
-    summary: "NeuVault in under two minutes, start to finish.",
-    uploadDate: "2026-12-02T10:25:07-08:00",
-    duration: "1:38",
-    vertical: true,
-  },
-  {
     // The full voice tour in tall format. At 3:23 it is over YouTube's 3-minute limit for Shorts, so YouTube plays it as an ordinary video.
     id: "ntqX_OJDheI",
     title: "Just ask ChatGPT or Claude: find a file, set a reminder, set a plan, build a canvas map in NeuVault",
     summary: "Ask by voice and watch NeuVault do it.",
     uploadDate: "2026-12-03T12:01:36-08:00",
     duration: "3:23",
+    vertical: true,
+  },
+  {
+    id: "PGIi3iMUZ7Q",
+    title: "A smarter Finder for macOS and File Explorer for Windows that organizes itself",
+    summary: "NeuVault in under two minutes, start to finish.",
+    uploadDate: "2026-12-02T10:25:07-08:00",
+    duration: "1:38",
     vertical: true,
   },
   {
