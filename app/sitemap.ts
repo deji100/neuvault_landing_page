@@ -20,6 +20,11 @@ const staticRoutes = [
     priority: 0.85,
   },
   {
+    path: "/faq",
+    changeFrequency: "monthly" as const,
+    priority: 0.8,
+  },
+  {
     path: "/guides",
     changeFrequency: "weekly" as const,
     priority: 0.85,

@@ -47,6 +47,7 @@ export const companyLinks: SiteLink[] = [
   { href: "/pricing", label: "Pricing" },
   { href: "/business", label: "Business" },
   { href: "/guides", label: "Help" },
+  { href: "/faq", label: "FAQ" },
   { href: "/blog", label: "Blog" },
   ...(SHOW_VIDEOS ? [{ href: "/videos", label: "Videos" }] : []),
   { href: "/feedback", label: "Feedback" },
