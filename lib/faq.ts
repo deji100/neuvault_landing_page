@@ -38,12 +38,12 @@ export const faqGroups: FaqGroup[] = [
       {
         question: "Where are my files kept?",
         answer:
-          "On the device you saved them on. NeuVault keeps its own copy in your vault and leaves the original where it was. Nothing is uploaded to a NeuVault file store.",
+          "On the device you saved them on. When you add a file, NeuVault makes a copy inside its own vault folder on that same device, and leaves your original exactly where it was. Neither one is uploaded to NeuVault: there is no NeuVault file store in the cloud.",
       },
       {
         question: "Can ChatGPT or Claude see my whole vault?",
         answer:
-          "No. Your vault stays on your computer, and the AI app asks NeuVault for what it needs, one request at a time. You choose what each app may do (search, read, save, get files), and items you mark as protected stay closed to AI apps.",
+          "No. Your vault stays on your computer, and the AI app asks NeuVault for what it needs, one request at a time. You choose what each app may do (search, read, save, get files), and items you mark as protected stay closed to AI apps. They only have access while NeuVault is open, signed in and unlocked on your computer: sign out or lock it, and they get nothing until you sign in again.",
         more: { label: "How it works with ChatGPT and Claude", href: "/connectors" },
       },
     ],

@@ -11,7 +11,7 @@ import styles from "./Navbar.module.css";
 
 /**
  * The header's destinations, in the order a visitor decides: what it does, see it, how it
- * compares, what it costs, then who else it is for and where to get help. Kept to six.
+ * compares, what it costs, then who else it is for, where to get help, and quick answers.
  * Blog, Feedback, Contact and Privacy are in the footer (lib/siteLinks.ts).
  */
 const siteLinks = [
@@ -21,6 +21,7 @@ const siteLinks = [
   { label: "Pricing", href: "/pricing" },
   { label: "For business", href: "/business" },
   { label: "Help", href: "/guides" },
+  { label: "FAQ", href: "/faq" },
 ];
 
 export default function Navbar() {
