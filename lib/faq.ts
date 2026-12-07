@@ -71,7 +71,7 @@ export const faqGroups: FaqGroup[] = [
       {
         question: "Can I edit my Word, Excel and PowerPoint files?",
         answer:
-          "Yes, on Mac and Windows. Open the file from NeuVault in the app you already use, such as Word, Excel or PowerPoint, make your changes and save. The saved file goes back into your vault as the same document, so there is no second copy in NeuVault and none left on your computer. NeuVault shows you how to save so that no duplicate is made.",
+          "Yes, on Mac and Windows. Open the file from NeuVault in the app you already use, such as Word, Excel or PowerPoint, make your changes, and save with Command + S on a Mac or Ctrl + S on Windows. Use Save, not Save As: Save puts your changes back into the same document in your vault, so there is no second copy in NeuVault and none left on your computer. Save As would make a separate file. NeuVault shows this reminder when you open a file to edit.",
       },
       {
         question: "Which devices does it run on?",
