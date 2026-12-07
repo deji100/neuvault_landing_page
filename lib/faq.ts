@@ -66,7 +66,12 @@ export const faqGroups: FaqGroup[] = [
       {
         question: "Does it work offline?",
         answer:
-          "Yes. You can open your vault, read, edit notes, search and manage your Planner with no connection. AI features (organizing, transcription and Nova) and signing in need the internet.",
+          "Yes. You can open your vault, read, edit notes and documents, search and manage your Planner with no connection. AI features (organizing, transcription and Nova) and signing in need the internet.",
+      },
+      {
+        question: "Can I edit my Word, Excel and PowerPoint files?",
+        answer:
+          "Yes, on Mac and Windows. Open the file from NeuVault in the app you already use, such as Word, Excel or PowerPoint, make your changes and save. The saved file goes back into your vault as the same document, so there is no second copy in NeuVault and none left on your computer. NeuVault shows you how to save so that no duplicate is made.",
       },
       {
         question: "Which devices does it run on?",
