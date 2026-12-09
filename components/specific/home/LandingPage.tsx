@@ -1,12 +1,12 @@
 import AiApps from "./AiApps";
 import AppTour from "./AppTour";
-import { ChevronDown } from "lucide-react";
+import Link from "next/link";
+import { ArrowRight } from "lucide-react";
 import CaptureDemo from "./CaptureDemo";
 import PlannerDemo from "./PlannerDemo";
 import VaultMapDemo from "./VaultMapDemo";
 import RemindersDemo from "./RemindersDemo";
 import Closing from "./Closing";
-import Features from "./Features";
 import HomeHero from "./HomeHero";
 import UseCases from "./UseCases";
 import GettingStarted from "./GettingStarted";
@@ -30,10 +30,9 @@ export default function LandingPage() {
       <section id="problem" className={styles.problemSection}>
         <div className={styles.wrap}>
           <Problem />
-          <details id="product-details" className={styles.productDetails}>
-            <summary><span>More about privacy, backups and imports</span><ChevronDown size={18} aria-hidden="true"/></summary>
-            <div className={styles.productDetailsBody}><Features /></div>
-          </details>
+          <Link id="product-details" href="/privacy-and-backups" className={styles.productDetails}>
+            <span>More about privacy, backups and imports</span><ArrowRight size={18} aria-hidden="true" />
+          </Link>
         </div>
       </section>
 
