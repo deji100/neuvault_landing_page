@@ -1319,6 +1319,247 @@ export const comparisonPages: ComparisonPage[] = [
     factsCheckedOn: "2026-11-30",
   },
   {
+    slug: "devonthink",
+    competitor: "DEVONthink",
+    competitorSummary: "A powerful Mac document manager for people who like to build their own system.",
+    tone: "#2f6f4f",
+    metaTitle: "NeuVault vs DEVONthink: A DEVONthink Alternative for Mac and Windows",
+    description:
+      "DEVONthink is a deep, scriptable document manager for Mac and iPhone. NeuVault organizes what you save automatically, finds the dates inside, and runs on Mac, Windows, iPhone and Android.",
+    headline: "NeuVault vs DEVONthink",
+    subheadline:
+      "DEVONthink gives power users a toolkit to build their own document system on a Mac. NeuVault organizes your files for you, on Mac, Windows, iPhone and Android.",
+    intro:
+      "DEVONthink has been the serious Mac app for storing and searching documents for many years, and version 4 added AI, versioning and revision-proof archives. If you're weighing it against NeuVault, the real question is how much of the organizing you want to do yourself. Here's an honest look.",
+    verdict:
+      "DEVONthink is a deep, scriptable toolkit for Mac users who want to design their own system. NeuVault does the organizing for you, finds the dates inside your documents, and works on Mac, Windows, iPhone and Android.",
+    glance: [
+      {
+        label: "Best for",
+        them: "Researchers, lawyers and power users who want full control over a large document archive on a Mac",
+        us: "People who want files, notes and dates organized for them, without building a system",
+      },
+      {
+        label: "Where your files live",
+        them: "In databases on your Mac; sync is encrypted",
+        us: "On your device; your files aren't kept on NeuVault's servers",
+      },
+      {
+        label: "Organizing",
+        them: "Groups, hierarchical tags, smart groups and smart rules you set up; Classify suggests where things go",
+        us: "Automatic: Nova names, tags and files what you save into groups, or it waits in your Inbox",
+      },
+      {
+        label: "Reminders",
+        them: "Reminders you set on documents",
+        us: "Automatic: finds the dates inside documents, scans and recordings and reminds you; or set your own",
+      },
+      {
+        label: "AI",
+        them: "Pro and Server: connect your own AI provider account (such as ChatGPT, Claude or Gemini) or a local model",
+        us: "Built in, paid with credits; no AI account or API key to set up",
+      },
+      {
+        label: "Works with ChatGPT and Claude apps",
+        them: "Connects to AI apps through MCP",
+        us: "Connects to ChatGPT and Claude, by text or voice, from the computer or the phone app",
+      },
+      {
+        label: "Seeing how things connect",
+        them: "Item links, a personal wiki and a Graph inspector",
+        us: "Vault Map: one visual canvas per project, course or trip",
+      },
+      {
+        label: "Meetings",
+        them: "Pro and Server transcribe speech in audio and video files",
+        us: "Records meetings and gives an overview, key points, action items and a transcript with speakers labeled",
+      },
+      {
+        label: "Apps",
+        them: "Mac; iPhone and iPad with DEVONthink To Go",
+        us: "Mac, Windows, iPhone, Android",
+      },
+      {
+        label: "Price",
+        them: "One-time license from $99, with a year of updates; updates after that are optional, from $49 a year",
+        us: "Free to start with 500 credits; paid from $4.99 a month",
+      },
+    ],
+    theirStrengths: {
+      lede: "DEVONthink is one of the most capable document managers on the Mac, and it rewards people who like to tune their own system.",
+      points: [
+        {
+          title: "Deep search and a huge feature set",
+          body: "Powerful search across every document, item links to build your own wiki, annotations, custom metadata, email archiving, newsfeeds and a Graph inspector to explore connections.",
+        },
+        {
+          title: "Automation for power users",
+          body: "Smart groups, smart rules and batch processing, plus AppleScript and JavaScript for Automation. You can run AI prompts inside your own rules.",
+        },
+        {
+          title: "Archiving built for records",
+          body: "Encrypted databases, automatic versioning, revision-proof databases that log changes, and conversion to the PDF/A archive format.",
+        },
+        {
+          title: "Your choice of AI, including local models",
+          body: "In Pro and Server, connect ChatGPT, Claude, Gemini, Mistral or Perplexity with your own account, or run a model on your Mac with tools like Ollama or LM Studio. The chat assistant summarizes, tags, transforms text and can act on your documents.",
+        },
+        {
+          title: "A license you own",
+          body: "You buy DEVONthink once. Each license covers two Macs and a year of updates, and the app keeps working if you stop paying for updates.",
+        },
+      ],
+      closing: "If you enjoy building and tuning your own system on a Mac, DEVONthink is hard to beat.",
+    },
+    ourDifferences: {
+      lede: "DEVONthink gives you the tools to organize. NeuVault does the organizing, and tells you when something inside a document is due.",
+      points: [
+        {
+          title: "No system to build",
+          body: "In DEVONthink, you design the groups, tags and smart rules. In NeuVault, you save something and choose: organize it with AI on the spot, and Nova names, tags and files it into the right group; or save it to your Inbox and sort it later. Point NeuVault at a folder and new files are organized as they arrive.",
+        },
+        {
+          title: "It finds the dates for you",
+          body: "DEVONthink reminds you when you set a reminder. NeuVault reads the documents, scans and recordings you organize and finds the dates inside, like a renewal, an expiry or a payment deadline, then reminds you a month, two weeks, two days and a day before, and again on the day.",
+        },
+        {
+          title: "AI without the setup",
+          body: "DEVONthink's AI needs Pro or Server and an account with an AI provider, or a local model you install. NeuVault's AI is built in on every paid plan and paid with credits, so there is nothing to configure.",
+        },
+        {
+          title: "On Windows and Android too",
+          body: "DEVONthink is for Mac, with DEVONthink To Go on iPhone and iPad. NeuVault runs on Mac, Windows, iPhone and Android.",
+        },
+        {
+          title: "Planner, Vault Map and meetings in the same place",
+          body: "Plan tasks with their documents attached, put everything for one project on a Vault Map canvas, and record meetings to get an overview, key points, action items and a transcript with speakers labeled.",
+        },
+      ],
+    },
+    deepDives: [
+      {
+        id: "privacy",
+        title: "Privacy, offline and where your files live",
+        lede: "Both keep your documents on your own device. The differences are in how AI and syncing work.",
+        paragraphs: [
+          "DEVONthink stores your databases locally on your Mac, not on its servers. When you sync between devices, the connection and the data you put on a cloud service are encrypted, and the database on your Mac can be encrypted too ([DEVONthink](https://www.devontechnologies.com/apps/devonthink)). If you turn on generative AI, the content you send goes to the provider you chose, or stays on your Mac with a local model.",
+          "NeuVault keeps your vault on your device, so your files aren't kept on our servers, and notes, files, scans, recordings, search and backup all work without internet. AI features (organizing, transcription and Nova) and signing in need a connection. When you use AI, the content you choose is sent to our AI provider to be processed; NeuVault doesn't store it, and it's never used to train AI models. Our provider may keep processing logs for up to 30 days for safety monitoring, then deletes them ([NeuVault privacy policy](/privacy-policy)).",
+          "Your NeuVault backup is one encrypted file, saved where you choose: Google Drive, iCloud, OneDrive, Dropbox, a USB drive or your own device. Only your Recovery Key opens it, and it restores on any of your devices.",
+          "The trade-off: DEVONthink syncs whole databases between your Macs and iPhones; NeuVault syncs your Planner and reminders through your account, but your files and notes stay on each device, so you move them with a backup.",
+        ],
+      },
+      {
+        id: "ai",
+        title: "AI, automation and meeting notes",
+        lede: "DEVONthink lets you wire AI into your own rules. NeuVault applies it for you as you save.",
+        paragraphs: [
+          "DEVONthink 4 adds a chat assistant that summarizes, transforms text, tags, searches in natural language and can generate images, and you can call AI from smart rules and scripts. These features are in the Pro and Server editions and use the AI provider or local model you connect ([DEVONthink editions](https://www.devontechnologies.com/apps/devonthink/editions), [New in DEVONthink 4](https://www.devontechnologies.com/apps/devonthink/new)). DEVONthink can also connect its databases to AI apps through MCP.",
+          "NeuVault includes every AI feature on every paid plan, from $4.99 a month, using credits. Nova organizes everything you save, finds the dates inside it and answers questions from your own vault. Record or upload a meeting or voice note and get an overview, key points, action items and a full transcript with speakers labeled. You can also ask ChatGPT or Claude, by text or voice, to find files, save new ones, set reminders, plan tasks and build on a Vault Map, while NeuVault is open on your computer.",
+        ],
+      },
+    ],
+    pricing: {
+      lede: "DEVONthink is a one-time license with optional yearly updates; NeuVault is free to start, with monthly plans from $4.99.",
+      rows: [
+        {
+          label: "Free",
+          them: "No free edition",
+          us: "Explorer: 500 credits for 14 days, with every feature; your vault stays usable afterwards",
+        },
+        {
+          label: "Entry",
+          them: "Standard: $99 once, two Macs, one year of updates",
+          us: "Starter: $4.99 a month; 2,000 credits a month, every feature",
+        },
+        {
+          label: "With AI",
+          them: "Pro: $199 once, plus your own AI provider's charges or a local model",
+          us: "Every paid plan; AI paid with credits",
+        },
+        {
+          label: "Updates after year one",
+          them: "Optional: $49 a year for Standard, $99 for Pro; the app keeps working without them",
+          us: "Included while you're on a plan",
+        },
+        {
+          label: "Phone",
+          them: "DEVONthink To Go: included with Pro and Server while updates are current, or $2.99 a month / $19 a year",
+          us: "iPhone and Android apps included",
+        },
+        {
+          label: "Windows",
+          them: "Not available",
+          us: "Included",
+        },
+      ],
+      footnote: "Prices are in US dollars. NeuVault's app-store prices may vary by region.",
+    },
+    choose: {
+      lede: "Pick by how much of the system you want to build yourself, and which devices you use.",
+      them: [
+        "Use only Apple devices and want everything in one Mac app",
+        "Enjoy designing groups, tags, smart rules and scripts",
+        "Need revision-proof archives or a team server",
+        "Want to pick your own AI provider, or run AI locally",
+        "Prefer a one-time license",
+      ],
+      us: [
+        "Want files organized for you, with no system to build",
+        "Lose track of due dates hidden in documents and scans",
+        "Use Windows or Android, or switch between platforms",
+        "Want AI included, without setting up an AI account",
+        "Want meetings, a Planner and a Vault Map in the same app",
+      ],
+      both: "You can also use both: DEVONthink for the deep archive you've built on your Mac, NeuVault for everyday files and the dates inside them, on every device.",
+    },
+    closing: "Save it once. Find it when it matters. Keep it yours.",
+    faqs: [
+      {
+        question: "Is NeuVault a good DEVONthink alternative?",
+        answer:
+          "Yes, if you want your files organized automatically, reminders from the dates inside them, and apps for Windows and Android as well as Apple devices. If you like building your own system with smart rules and scripts on a Mac, DEVONthink may suit you better.",
+      },
+      {
+        question: "Does NeuVault run on Windows?",
+        answer: "Yes. NeuVault runs on Mac, Windows, iPhone and Android. DEVONthink is for Mac, with DEVONthink To Go on iPhone and iPad.",
+      },
+      {
+        question: "Do I need my own AI account to use NeuVault's AI?",
+        answer:
+          "No. AI is built into every paid plan and paid with credits. DEVONthink's AI features need Pro or Server and an account with an AI provider, or a local model.",
+      },
+      {
+        question: "Does NeuVault keep my files on my device like DEVONthink?",
+        answer:
+          "Yes. Your vault stays on your device and your files aren't kept on NeuVault's servers. Backups are one encrypted file that only your Recovery Key opens.",
+      },
+      {
+        question: "Can NeuVault find deadlines inside my documents?",
+        answer:
+          "Yes. When NeuVault organizes a document, scan or recording, it finds the dates that need action, such as an expiry, a renewal or a payment, and reminds you before they pass. You can also set your own reminders.",
+      },
+      {
+        question: "Does NeuVault work offline?",
+        answer: "Yes. Files, notes, scans, recordings, search and backup work without internet. AI features need a connection.",
+      },
+      {
+        question: "Is NeuVault free?",
+        answer:
+          "You start with 500 free credits for 14 days, with every feature available, and your vault stays usable afterwards. After the trial, AI features need a paid plan, from $4.99 a month.",
+      },
+    ],
+    sources: [
+      { label: "DEVONthink", url: "https://www.devontechnologies.com/apps/devonthink" },
+      { label: "DEVONthink editions", url: "https://www.devontechnologies.com/apps/devonthink/editions" },
+      { label: "DEVONthink pricing", url: "https://www.devontechnologies.com/apps/devonthink/pricing" },
+      { label: "New in DEVONthink 4", url: "https://www.devontechnologies.com/apps/devonthink/new" },
+      { label: "DEVONthink To Go pricing", url: "https://www.devontechnologies.com/apps/devonthinktogo/pricing" },
+      { label: "NeuVault pricing", url: "/pricing" },
+      { label: "NeuVault privacy policy", url: "/privacy-policy" },
+    ],
+    factsCheckedOn: "2026-12-09",
+  },
+  {
     slug: "upnote",
     competitor: "UpNote",
     competitorSummary: "A clean, inexpensive cloud notebook with a lifetime plan, popular with people leaving Evernote.",
