@@ -7,6 +7,22 @@ import { blogPosts } from "@/lib/blog";
 import { SITE_URL, solutionPages } from "@/lib/seo";
 import { SHOW_VIDEOS } from "@/lib/youtube-videos";
 
+/**
+ * When a page's content last really changed. Only pages listed here get a lastModified date; update the
+ * date whenever you change that page, so search engines know what to fetch again (never a future date).
+ */
+const STATIC_LAST_MODIFIED: Record<string, string> = {
+  "/": "2026-12-09",
+  "/about": "2026-12-09",
+  "/privacy-and-backups": "2026-12-09",
+  "/faq": "2026-12-09",
+  "/videos": "2026-12-09",
+  "/business": "2026-12-09",
+  "/use-cases": "2026-12-09",
+  "/compare": "2026-12-09",
+  "/privacy-policy": "2026-12-09",
+};
+
 const staticRoutes = [
   ...(SHOW_VIDEOS ? [{ path: "/videos", changeFrequency: "weekly" as const, priority: 0.75 }] : []),
   {
@@ -116,6 +132,7 @@ const staticRoutes = [
 export default function sitemap(): MetadataRoute.Sitemap {
   const staticEntries: MetadataRoute.Sitemap = staticRoutes.map((route) => ({
     url: `${SITE_URL}${route.path}`,
+    ...(STATIC_LAST_MODIFIED[route.path] ? { lastModified: STATIC_LAST_MODIFIED[route.path] } : {}),
     changeFrequency: route.changeFrequency,
     priority: route.priority,
   }));
@@ -132,8 +149,10 @@ export default function sitemap(): MetadataRoute.Sitemap {
     priority: 0.7,
   }));
 
+  // Each comparison is re-checked against the vendor's site on a known date.
   const comparisonEntries: MetadataRoute.Sitemap = comparisonPages.map((page) => ({
     url: `${SITE_URL}/compare/${page.slug}`,
+    lastModified: page.factsCheckedOn,
     changeFrequency: "monthly" as const,
     priority: 0.8,
   }));
