@@ -7,6 +7,7 @@ import {
   HardDrive,
   ListChecks,
   MessageCircle,
+  Mic,
   Minus,
   Network,
   X,
@@ -29,6 +30,7 @@ const tools = [
  *  - naming and filing, and the dates: AI organizing on save (credits; without them files wait in Inbox),
  *    reminders a month, two weeks, two days and a day before;
  *  - one canvas: Vault Map (Mac and Windows);
+ *  - meetings: recorded on the device, diarized transcription with speaker labels (gpt-4o-transcribe-diarize), summary + key points;
  *  - tasks with files: Planner attachments;
  *  - on your device: the vault folder; NeuVault has no file storage in the cloud;
  *  - ChatGPT and Claude: the connector, while NeuVault is open and signed in.
@@ -54,6 +56,13 @@ const rows: { label: string; detail: string; icon: LucideIcon; tone: string; mar
     detail: "Everything about one project side by side on a Vault Map.",
     icon: Network,
     tone: "#bf5af2",
+    marks: { finder: "no", notes: "some", cloud: "no" },
+  },
+  {
+    label: "Records meetings, with a transcript and speaker labels",
+    detail: "No bot joins the call. Get a summary, key points and who said what.",
+    icon: Mic,
+    tone: "#ff6b3d",
     marks: { finder: "no", notes: "some", cloud: "no" },
   },
   {
@@ -124,7 +133,7 @@ export default function Comparison() {
           ))}
           <span className={`${styles.toolHead} ${styles.nvHead}`} role="columnheader">
             <strong>NeuVault</strong>
-            <small>does all six</small>
+            <small>does all seven</small>
           </span>
         </div>
 
@@ -151,8 +160,8 @@ export default function Comparison() {
 
       <div className={styles.foot}>
         <p>
-          &ldquo;Some apps&rdquo; means some tools in that group do it. Naming, filing and finding dates use NeuVault AI
-          credits; without credits, new files wait in your Inbox. Vault Map is on Mac and Windows. ChatGPT and Claude reach
+          &ldquo;Some apps&rdquo; means some tools in that group do it. Naming, filing, finding dates and transcribing use
+          NeuVault AI credits; without credits, new files wait in your Inbox. Vault Map is on Mac and Windows. ChatGPT and Claude reach
           your vault while NeuVault is open on your computer.
         </p>
         <Link href="/compare" className={styles.more}>
