@@ -59,12 +59,13 @@ export const blogPosts: BlogPost[] = [
   {
     slug: "how-early-to-renew-passport",
     title: "How early should you renew your passport?",
-    metaTitle: "How Early Should You Renew Your Passport?",
+    metaTitle: "How Early to Renew a Passport: 9–12 Months Before",
     metaDescription:
       "Renew your passport 9 to 12 months before it expires if you travel. Many countries want 3 to 6 months of validity left. Here is how to plan it.",
     topic: "Expiry dates",
     keyword: "how early to renew passport",
     datePublished: "2026-11-30",
+    dateModified: "2026-12-09",
     cover: cover("how-early-to-renew-passport", "A passport with its expiry date marked and a reminder set nine months earlier"),
     answer:
       "Start nine to twelve months before the expiry date if you travel abroad. Many countries will not let you in unless your passport stays valid for three to six months beyond your trip, and a renewal can take weeks.",
@@ -128,6 +129,7 @@ export const blogPosts: BlogPost[] = [
       paragraphs: [
         "Scan your passport with your phone and organize it with AI. NeuVault reads the expiry date from the page and reminds you a month, two weeks, two days and a day before, and again on the day.",
         "That is too late to renew, so set your own reminder as well: open the passport, pick a date nine to twelve months before it expires, and NeuVault brings the document back to you on that day.",
+        "It works the same way for a driver's license, an ID card or an insurance policy: see [document expiry reminders](/document-expiry-reminder-app).",
       ],
       link: { href: "/passport-visa-expiry-reminder", label: "Passport and visa expiry reminders" },
     },

@@ -8,12 +8,13 @@ export const blogBatch10: BlogPost[] = [
   {
     slug: "how-to-check-when-your-passport-expires",
     title: "How to check when your passport expires",
-    metaTitle: "How to Check When Your Passport Expires",
+    metaTitle: "How to Check Your Passport Expiry Date",
     metaDescription:
       "The expiry date is on your passport's photo page, labeled Date of expiry. How to read it correctly, and the second date some countries also check.",
     topic: "Expiry dates",
     keyword: "when does my passport expire",
     datePublished: "2026-11-30",
+    dateModified: "2026-12-09",
     cover: cover("how-to-check-when-your-passport-expires", "A passport photo page with the date of expiry line highlighted"),
     answer:
       "Open your passport to the page with your photo and find the line labeled Date of expiry, or Expiration date. That is the last day it is valid. While you are there, read the Date of issue too, because some countries check how old the passport is.",
@@ -63,6 +64,7 @@ export const blogBatch10: BlogPost[] = [
       paragraphs: [
         "Scan the photo page with your phone and organize it with AI. NeuVault reads the expiry date and reminds you a month, two weeks, two days and a day before, and again on the day. Check the date it found against the page once, especially if the month is printed in numbers.",
         "Then set your own reminder on the passport for nine to twelve months before it expires. The scan stays on your device, and it is there if you need the passport number.",
+        "It works the same way for a driver's license, an ID card or an insurance policy: see [document expiry reminders](/document-expiry-reminder-app).",
       ],
       link: { href: "/passport-visa-expiry-reminder", label: "Passport and visa expiry reminders" },
     },

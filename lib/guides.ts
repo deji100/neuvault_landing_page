@@ -124,12 +124,12 @@ const baseGuides: GuidePage[] = [
   {
     slug: "how-to-scan-and-organize-documents",
     title: "How to scan and organize documents without losing them later",
-    metaTitle: "How to Scan and Organize Documents",
-    metaDescription: "Learn to scan, group, and find documents in NeuVault’s local-first vault, with optional online AI organization, reminders, and encrypted backups.",
+    metaTitle: "Scan and Organize Documents: A Simple System",
+    metaDescription: "Scan each document to one PDF, name it by date and type, file it in a few clear folders and set a reminder for any date inside. A system that stays tidy.",
     description:
       "Learn how to scan and organize documents so paperwork becomes searchable, grouped, remembered, and ready for reminders or private backup later.",
     intro:
-      "Scanning a document is easy. Keeping it useful later is harder. This guide shows how to move from simple capture into a system where scanned paperwork stays organized, searchable, connected, and ready when life asks for it again.",
+      "The short version: scan each document to a single PDF on the day it arrives, name it with the date and what it is, file it in a few clear folders by area of life, and set a reminder for any date inside it. Scanning is easy; keeping scans useful later is the hard part. This guide walks through a system that stays organized, searchable and ready when you need a document again.",
     primaryKeyword: "scan and organize documents",
     secondaryKeywords: [
       "organize scanned documents",
@@ -170,6 +170,21 @@ const baseGuides: GuidePage[] = [
         description:
           "If the document has a renewal date, due date, expiration date, or follow-up step, make sure a reminder is attached before you move on. That is how scans stay useful instead of being forgotten.",
       },
+      {
+        title: "Name each file so it sorts itself",
+        description:
+          "Start the name with the date in year-month-day order, then what the document is and who it is from, for example 2026-03-14 Car insurance policy Acme.pdf. Files then line up by date in any folder, and the name tells you what is inside without opening it.",
+      },
+      {
+        title: "Choose the right format and quality",
+        description:
+          "Save each document as one PDF, with all its pages together, rather than a pile of photos. Around 300 dpi keeps text sharp without huge files; use color for IDs, photos and anything with stamps or signatures, and grayscale for plain letters.",
+      },
+      {
+        title: "Keep the paper originals you still need",
+        description:
+          "A scan is a copy, not a replacement, for documents like passports, birth and marriage certificates, property deeds, wills and some tax and legal records. Keep those originals somewhere safe, and check what your country or the issuer requires before shredding anything.",
+      },
     ],
     faqs: [
       {
@@ -181,6 +196,21 @@ const baseGuides: GuidePage[] = [
         question: "Should I keep scanned documents in photo folders?",
         answer:
           "Only temporarily. Camera rolls and generic folders can store images, but they are weak for retrieval, document context, reminders, and long-term recovery.",
+      },
+      {
+        question: "What resolution should I scan documents at?",
+        answer:
+          "About 300 dpi for text documents. It keeps small print readable and the files a reasonable size. Go higher only for photos or documents you may need to print at full size.",
+      },
+      {
+        question: "How should I name scanned files?",
+        answer:
+          "Date first in year-month-day order, then what it is and who it is from, such as 2026-03-14 Car insurance policy Acme.pdf. The files then sort by date on their own.",
+      },
+      {
+        question: "Can I throw away the paper after scanning?",
+        answer:
+          "For everyday letters and receipts, often yes. Keep originals of passports, certificates, deeds, wills and records you may need to present in person, and check local rules and the issuer before shredding anything official.",
       },
     ],
     ctaLabel: "See NeuVault scan organization",

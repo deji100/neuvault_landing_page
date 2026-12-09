@@ -252,12 +252,13 @@ export const blogBatch2: BlogPost[] = [
   {
     slug: "expiry-date-vs-renewal-date",
     title: "Expiry date, renewal date, issue date: what each means",
-    metaTitle: "Expiry Date vs Renewal Date vs Issue Date",
+    metaTitle: "Expiry vs Renewal Date: What's the Difference?",
     metaDescription:
       "The issue date is when a document started, the expiry date is when it ends, and the renewal date is when you must act. Which one to put in your calendar.",
     topic: "Expiry dates",
     keyword: "expiry date vs renewal date",
     datePublished: "2026-11-30",
+    dateModified: "2026-12-09",
     cover: cover("expiry-date-vs-renewal-date", "Three dates on a document labeled issue, renewal and expiry"),
     answer:
       "The issue date is when the document became valid. The expiry date is the last day it is valid. The renewal date is the day you need to act so there is no gap. For reminders, the renewal date is the one that matters.",

@@ -135,7 +135,7 @@ export const solutionPages: SolutionPage[] = [
     ],
     metaTitle: "Document Expiry Reminder App & Renewal Tracker",
     metaDescription:
-      "A document expiry reminder app for passports, licenses, insurance and contracts. NeuVault’s AI finds expiry and renewal dates and reminds you before they pass.",
+      "Free to start. Save a passport, license or insurance policy and NeuVault finds the expiry date, then reminds you a month, two weeks, two days and a day before.",
     title: "Get reminders before important documents expire.",
     description:
       "Save a passport, license, insurance policy or contract and NeuVault’s AI finds the expiry, renewal and due dates inside it. You get a reminder before the date, with the document attached.",

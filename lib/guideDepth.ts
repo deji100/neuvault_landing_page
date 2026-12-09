@@ -19,7 +19,7 @@ export type GuideDepth = {
 
 export const guideDepth: Record<string, GuideDepth> = {
   "how-to-scan-and-organize-documents": {
-    dateModified: "2026-11-02",
+    dateModified: "2026-12-09",
     steps: {
       "Capture into one destination": {
         details: [
@@ -56,6 +56,16 @@ export const guideDepth: Record<string, GuideDepth> = {
           "Choose Add to planner on a reminder, or open Planner and use Plan from reminders. Plan the follow-up with the scan attached.",
           "When you organize a document with AI and NeuVault finds a date such as an expiration, renewal or due date, it shows up in Reminders on its own.",
           "To add your own, open the document, go to Resurface this later? and pick a date, or set it to Recurring.",
+        ],
+      },
+      "Name each file so it sorts itself": {
+        inApp: [
+          "When you organize a scan with AI, NeuVault gives it a clear title from what it reads, so you rarely need to rename it yourself.",
+        ],
+      },
+      "Choose the right format and quality": {
+        inApp: [
+          "A phone scan in NeuVault keeps all the pages of one document together as a single PDF.",
         ],
       },
     },
