@@ -83,15 +83,6 @@ export const youtubeVideos: YouTubeVideo[] = [
 /** The vertical Shorts, shown in their own section on /videos. Titles match the ones on YouTube. */
 export const youtubeShorts: YouTubeVideo[] = [
   {
-    // The full voice tour in tall format. At 3:23 it is over YouTube's 3-minute limit for Shorts, so YouTube plays it as an ordinary video.
-    id: "ntqX_OJDheI",
-    title: "Just ask ChatGPT or Claude: find a file, set a reminder, set a plan, build a canvas map in NeuVault",
-    summary: "Ask by voice and watch NeuVault do it.",
-    uploadDate: "2026-12-03T12:01:36-08:00",
-    duration: "3:23",
-    vertical: true,
-  },
-  {
     id: "PGIi3iMUZ7Q",
     title: "A smarter Finder for macOS and File Explorer for Windows that organizes itself",
     summary: "NeuVault in under two minutes, start to finish.",
@@ -180,7 +171,7 @@ export const videoJsonLd = (video: YouTubeVideo) => ({
 /** Each wide video's tall twin, for phones. */
 const SHORT_OF: Record<string, string> = {
   iuNZ5rGjYvw: "PGIi3iMUZ7Q",
-  "367egfKjapM": "ntqX_OJDheI",   // ChatGPT and Claude: the same tour in tall format
+  // 367egfKjapM (ChatGPT and Claude) has no tall copy: ntqX_OJDheI was removed from YouTube on 2026-12-09, so phones play the wide one.
   _r7QQmXf6j4: "8nsuUAQiPbk",
   dyi3jaXQOms: "UyHw3bDOLls",
   MxJNm5h2Gls: "I66ZEWssS-8",
