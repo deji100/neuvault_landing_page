@@ -56,6 +56,10 @@ export default function HomeHero() {
             NeuVault organizes your files by itself and reminds you before the dates inside them pass. Ask ChatGPT or
             Claude to find, save and plan for you, by voice or text.
           </p>
+          <p className={styles.local}>
+            <LockKeyhole size={15} strokeWidth={2.4} aria-hidden="true" />
+            Everything you save stays on your device. No cloud storage.
+          </p>
 
           <div className={styles.actions}>
             <a

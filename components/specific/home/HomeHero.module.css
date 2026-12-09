@@ -83,3 +83,7 @@
 .freeLine strong{color:var(--ink);font-weight:600}
 .freeLine a{color:var(--deep);font-weight:600;text-decoration:underline;text-underline-offset:3px}
 .freeLine a:focus-visible{outline:2px solid var(--teal);outline-offset:3px;border-radius:3px}
+
+.local{display:inline-flex;align-items:center;gap:8px;margin:18px auto 0;padding:7px 14px 7px 12px;border-radius:999px;background:color-mix(in srgb,#30d158 14%,transparent);box-shadow:inset 0 0 0 1px color-mix(in srgb,#30d158 40%,transparent);color:var(--ink);font-size:.92rem;font-weight:600}
+.local svg{flex:none;color:#30d158}
+:global(html[data-theme="light"]) .local svg{color:#1f9d45}
