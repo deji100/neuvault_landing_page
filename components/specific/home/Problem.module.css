@@ -1,4 +1,53 @@
-.problem{display:grid;gap:34px}.head{max-width:760px}.kicker{margin-bottom:14px;color:var(--teal);font-size:11px;letter-spacing:.14em;text-transform:uppercase;font-weight:700}.head h2{font-family:var(--font-bricolage),system-ui,sans-serif;font-size:clamp(30px,4vw,46px);font-weight:650;letter-spacing:-.04em;line-height:1.12}.head h2 span{color:var(--soft)}.head>p:last-child{max-width:58ch;margin-top:20px;font-size:17px;line-height:1.7;color:var(--soft)}
-.comparison{scroll-margin-top:110px}.columnLabels,.pair{display:grid;grid-template-columns:minmax(0,.85fr) 24px minmax(0,1.15fr);column-gap:28px}.columnLabels{padding:0 30px 13px;color:var(--soft);font-size:11px;font-weight:650;text-transform:uppercase;letter-spacing:.1em}.columnLabels>span:last-child{padding-left:22px;color:var(--teal)}.pairs{list-style:none;margin:0;padding:0;border:1px solid var(--line);border-radius:19px;background:var(--surface);overflow:hidden}.pair{padding:28px 30px;align-items:start}.pair+.pair{border-top:1px solid var(--line)}.friction{display:flex;gap:15px;align-items:flex-start}.icon{display:grid;place-items:center;width:36px;height:36px;flex-shrink:0;border:1px solid var(--line);border-radius:10px;color:var(--soft)}.pair h3{font-size:19px;font-weight:650;line-height:1.4;letter-spacing:-.02em;color:var(--ink)}.pair p{max-width:52ch;margin-top:7px;font-size:15px;line-height:1.65;color:var(--soft)}.arrow{margin-top:6px;color:var(--teal)}.solution{padding-left:22px;border-left:2px solid color-mix(in srgb,var(--teal) 36%,transparent)}.solution h3{color:var(--ink)}.links{display:flex;flex-wrap:wrap;gap:10px 20px;margin-top:13px}.links a{display:inline-flex;align-items:center;gap:5px;color:var(--teal);font-size:13px;font-weight:600;text-decoration:none;text-underline-offset:4px}.links a:hover{text-decoration:underline}.links a:focus-visible{outline:2px solid var(--teal);outline-offset:5px;border-radius:3px}.mobileLabel{display:none}.connectionNote{margin-top:-16px;font-size:12px;color:var(--soft);line-height:1.6}
-@media(max-width:760px){.problem{gap:27px}.head>p:last-child{font-size:16px}.columnLabels{display:none}.pair{grid-template-columns:1fr;gap:20px;padding:23px}.arrow{display:none}.friction{gap:12px}.icon{width:32px;height:32px}.icon svg{width:17px;height:17px}.pair h3{font-size:18px}.pair p{font-size:15px;line-height:1.7}.solution{margin-left:44px;padding-left:16px}.mobileLabel{display:block;color:var(--soft);font-size:11px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;margin-bottom:7px}.solution .mobileLabel{color:var(--teal)}.connectionNote{margin-top:-9px}.links{gap:12px 18px}.links a{font-size:13px}}
-@media(max-width:420px){.pair{padding:21px 18px}.icon{display:none}.solution{margin-left:0}.pair h3{font-size:17px}}
+/* Inherits --ink, --soft, --surface, --line, --teal from LandingPage .page (light and dark). Matches Comparison.module.css. */
+.problem{position:relative;isolation:isolate;display:grid;gap:34px;padding:56px 40px 34px;overflow:hidden;border:1px solid var(--line);border-radius:32px;background:var(--surface)}
+.glow{position:absolute;inset:-20%;z-index:-1;pointer-events:none;background:
+  radial-gradient(26rem 18rem at 8% 6%,rgba(255,69,58,.12),transparent 70%),
+  radial-gradient(26rem 18rem at 94% 12%,rgba(10,132,255,.16),transparent 70%),
+  radial-gradient(24rem 16rem at 80% 98%,rgba(48,209,88,.11),transparent 70%),
+  radial-gradient(22rem 16rem at 10% 96%,rgba(255,159,10,.11),transparent 70%)}
+:global(html[data-theme="dark"]) .problem{background:color-mix(in srgb,var(--surface) 70%,#000)}
+
+.head{max-width:760px;margin:0 auto;text-align:center}
+.kicker{margin-bottom:14px;background:linear-gradient(90deg,#ff453a,#ff9f0a,#0a84ff);-webkit-background-clip:text;background-clip:text;color:transparent;font-size:.72rem;font-weight:750;letter-spacing:.14em;text-transform:uppercase}
+.head h2{font-family:var(--font-bricolage),system-ui,sans-serif;font-size:clamp(1.9rem,4.2vw,3rem);font-weight:700;letter-spacing:-.04em;line-height:1.08;text-wrap:balance}
+.head h2 span{background:linear-gradient(100deg,#0a84ff 5%,#30b0c7 50%,#30d158 95%);-webkit-background-clip:text;background-clip:text;color:transparent}
+.head>p:last-child{max-width:58ch;margin:16px auto 0;font-size:1.02rem;line-height:1.6;color:var(--soft);text-wrap:pretty}
+
+.comparison{scroll-margin-top:110px}
+.pairs{display:grid;gap:14px;list-style:none;margin:0;padding:0}
+.pair{display:grid;grid-template-columns:minmax(0,.9fr) 44px minmax(0,1.1fr);align-items:stretch;gap:14px}
+
+/* The problem: quiet, with a little red. */
+.friction{display:flex;gap:15px;align-items:flex-start;padding:22px 22px 24px;border:1px dashed color-mix(in srgb,#ff453a 30%,var(--line));border-radius:20px;background:color-mix(in srgb,#ff453a 5%,transparent)}
+.icon{display:grid;place-items:center;width:40px;height:40px;flex-shrink:0;border-radius:12px;background:color-mix(in srgb,#ff453a 13%,transparent);color:#ff453a}
+.label{display:block;margin-bottom:6px;color:#e5342a;font-size:.68rem;font-weight:750;letter-spacing:.12em;text-transform:uppercase}
+:global(html[data-theme="dark"]) .label{color:#ff6961}
+.pair h3{font-size:1.15rem;font-weight:650;line-height:1.35;letter-spacing:-.02em;color:var(--ink)}
+.pair p{max-width:52ch;margin-top:6px;font-size:.94rem;line-height:1.6;color:var(--soft)}
+
+.arrow{align-self:center;display:grid;place-items:center;width:44px;height:44px;border-radius:50%;background:linear-gradient(135deg,#ff453a,var(--tone));color:#fff;box-shadow:0 10px 22px -10px var(--tone)}
+
+/* With NeuVault: the row's own colour. */
+.solution{display:flex;gap:15px;align-items:flex-start;padding:22px 22px 24px;border:1px solid color-mix(in srgb,var(--tone) 40%,var(--line));border-radius:20px;background:linear-gradient(135deg,color-mix(in srgb,var(--tone) 14%,var(--surface)),var(--surface) 70%);box-shadow:0 20px 40px -32px var(--tone);transition:transform .2s ease,box-shadow .2s ease}
+.pair:hover .solution{transform:translateY(-2px);box-shadow:0 24px 44px -26px var(--tone)}
+.fixIcon{display:grid;place-items:center;width:40px;height:40px;flex-shrink:0;border-radius:12px;background:var(--tone);color:#fff;box-shadow:0 8px 18px -8px var(--tone)}
+.labelFix{color:var(--tone)}
+:global(html[data-theme="dark"]) .labelFix{color:var(--tone)}
+.links{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.links a{display:inline-flex;align-items:center;gap:5px;padding:6px 12px;border-radius:999px;background:color-mix(in srgb,var(--tone) 16%,transparent);color:var(--ink);font-size:.8rem;font-weight:600;text-decoration:none;transition:background-color .18s ease}
+.links a svg{color:var(--tone)}
+.links a:hover{background:color-mix(in srgb,var(--tone) 28%,transparent)}
+.links a:focus-visible{outline:2px solid var(--tone);outline-offset:3px}
+
+.connectionNote{margin-top:-10px;text-align:center;font-size:.76rem;color:var(--soft);line-height:1.6}
+
+@media(max-width:860px){
+  .problem{gap:26px;padding:36px 16px 24px;border-radius:24px}
+  .pair{grid-template-columns:1fr;gap:0}
+  .arrow{justify-self:center;width:36px;height:36px;margin:-6px 0;position:relative;z-index:1;transform:rotate(90deg)}
+  .friction,.solution{padding:18px}
+  .icon,.fixIcon{width:34px;height:34px}
+  .pair h3{font-size:1.05rem}
+}
+@media(max-width:420px){.friction,.solution{gap:12px;padding:16px}}
+@media(prefers-reduced-motion:reduce){.solution,.links a{transition:none}.pair:hover .solution{transform:none}}

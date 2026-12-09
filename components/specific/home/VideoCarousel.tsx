@@ -54,6 +54,23 @@ export function VideoCard({ video, onPlay }: { video: YouTubeVideo; onPlay: () =
 }
 
 /** Plays one walkthrough in a native modal dialog: Esc, focus trapping and the backdrop come free. */
+/**
+ * YouTube remembers a mute per browser, so an embed can start silent even though the visitor just pressed play.
+ * The visitor opened this video themselves, so ask the player for sound: unmute and full volume, a few times
+ * while the player gets ready (commands sent before it is ready are dropped).
+ */
+function unmuteWithSound(frame: HTMLIFrameElement) {
+  const send = (func: string, args: unknown[] = []) =>
+    frame.contentWindow?.postMessage(JSON.stringify({ event: "command", func, args }), "https://www.youtube-nocookie.com");
+  frame.contentWindow?.postMessage(JSON.stringify({ event: "listening", id: frame.title }), "https://www.youtube-nocookie.com");
+  for (const delay of [250, 800, 1600, 3000]) {
+    window.setTimeout(() => {
+      send("unMute");
+      send("setVolume", [100]);
+    }, delay);
+  }
+}
+
 export function VideoModal({ video, onClose }: { video: YouTubeVideo | null; onClose: () => void }) {
   const dialogRef = useRef<HTMLDialogElement | null>(null);
 
@@ -99,8 +116,9 @@ export function VideoModal({ video, onClose }: { video: YouTubeVideo | null; onC
           </div>
           <div className={styles.player} data-vertical={video.vertical || undefined}>
             <iframe
-              src={`https://www.youtube-nocookie.com/embed/${video.id}?autoplay=1&rel=0&modestbranding=1&playsinline=1`}
+              src={`https://www.youtube-nocookie.com/embed/${video.id}?autoplay=1&rel=0&modestbranding=1&playsinline=1&enablejsapi=1`}
               title={video.title}
+              onLoad={(event) => unmuteWithSound(event.currentTarget)}
               allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
               allowFullScreen
             />

@@ -1,8 +1,11 @@
-import { ArrowRight, ArrowUpRight, CalendarClock, FolderOpen, KeyRound, Search, type LucideIcon } from "lucide-react";
+import { ArrowRight, ArrowUpRight, BellRing, CalendarClock, FolderCheck, FolderOpen, KeyRound, Network, Search, ShieldCheck, type LucideIcon } from "lucide-react";
 import styles from "./Problem.module.css";
 
 const pairs: {
   icon: LucideIcon;
+  /** The NeuVault side's icon and colour (same colours as the comparison table below). */
+  fix: LucideIcon;
+  tone: string;
   problem: string;
   friction: string;
   solution: string;
@@ -11,6 +14,8 @@ const pairs: {
 }[] = [
   {
     icon: FolderOpen,
+    fix: FolderCheck,
+    tone: "#0a84ff",
     problem: "Saved in too many places.",
     friction: "Notes, files and links end up in different apps.",
     solution: "Keep them in one vault.",
@@ -19,6 +24,8 @@ const pairs: {
   },
   {
     icon: Search,
+    fix: Network,
+    tone: "#bf5af2",
     problem: "Hard to find again.",
     friction: "You remember saving it, but not where.",
     solution: "Find it with its context.",
@@ -27,6 +34,8 @@ const pairs: {
   },
   {
     icon: CalendarClock,
+    fix: BellRing,
+    tone: "#ff9f0a",
     problem: "Easy to miss a date.",
     friction: "Renewals and deadlines stay buried in documents.",
     solution: "Bring dates into view.",
@@ -35,6 +44,8 @@ const pairs: {
   },
   {
     icon: KeyRound,
+    fix: ShieldCheck,
+    tone: "#30d158",
     problem: "You want more control.",
     friction: "Your notes and files should stay available to you.",
     solution: "Keep your files on your device.",
@@ -44,18 +55,29 @@ const pairs: {
 
 export default function Problem() {
   return <div className={styles.problem}>
+    <div className={styles.glow} aria-hidden="true" />
     <header className={styles.head}>
       <p className={styles.kicker}>The problem &amp; the solution</p>
       <h2>Everything you save.<br/><span>Easier to find and use.</span></h2>
       <p>Your work gets scattered across apps. NeuVault keeps the pieces together, with the context and dates you need.</p>
     </header>
     <div id="features" className={styles.comparison} aria-label="Everyday problems and how NeuVault helps">
-      <div className={styles.columnLabels} aria-hidden="true"><span>The problem</span><span/><span>With NeuVault</span></div>
       <ul className={styles.pairs}>
-        {pairs.map(({ icon: Icon, problem, friction, solution, outcome, links }) => <li className={styles.pair} key={problem}>
-          <div className={styles.friction}><span className={styles.icon} aria-hidden="true"><Icon size={20}/></span><div><span className={styles.mobileLabel}>The problem</span><h3>{problem}</h3><p>{friction}</p></div></div>
-          <ArrowRight className={styles.arrow} aria-hidden="true" size={20}/>
-          <div className={styles.solution}><span className={styles.mobileLabel}>With NeuVault</span><h3>{solution}</h3><p>{outcome}</p>{links && <div className={styles.links}>{links.map(({ label, href }) => <a key={href} href={href}>{label}<ArrowUpRight size={14} aria-hidden="true"/></a>)}</div>}</div>
+        {pairs.map(({ icon: Icon, fix: Fix, tone, problem, friction, solution, outcome, links }) => <li className={styles.pair} key={problem} style={{ "--tone": tone } as React.CSSProperties}>
+          <div className={styles.friction}>
+            <span className={styles.icon} aria-hidden="true"><Icon size={20}/></span>
+            <div><span className={styles.label}>The problem</span><h3>{problem}</h3><p>{friction}</p></div>
+          </div>
+          <span className={styles.arrow} aria-hidden="true"><ArrowRight size={18} strokeWidth={2.4}/></span>
+          <div className={styles.solution}>
+            <span className={styles.fixIcon} aria-hidden="true"><Fix size={20}/></span>
+            <div>
+              <span className={`${styles.label} ${styles.labelFix}`}>With NeuVault</span>
+              <h3>{solution}</h3>
+              <p>{outcome}</p>
+              {links && <div className={styles.links}>{links.map(({ label, href }) => <a key={href} href={href}>{label}<ArrowUpRight size={14} aria-hidden="true"/></a>)}</div>}
+            </div>
+          </div>
         </li>)}
       </ul>
     </div>
