@@ -127,7 +127,16 @@ export default function RootLayout({
 }>) {
   // Site-wide entities only. Pages add their own (SoftwareApplication on the home
   // and solution pages, Article on guides) so no entity is emitted twice on one page.
-  const jsonLd = [buildOrganizationJsonLd(), buildWebSiteJsonLd()];
+  // One object with @graph, not a bare array: some readers (Safari's among them) expect "@context" at the top
+  // of every JSON-LD block and throw on an array.
+  const jsonLd = {
+    "@context": "https://schema.org",
+    "@graph": [buildOrganizationJsonLd(), buildWebSiteJsonLd()].map((node) => {
+      const { ["@context"]: omitted, ...rest } = node;
+      void omitted;
+      return rest;
+    }),
+  };
 
   return (
     <html lang="en" data-theme="dark" style={{ colorScheme: "dark" }} suppressHydrationWarning>
