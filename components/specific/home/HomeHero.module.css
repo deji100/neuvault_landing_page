@@ -1,28 +1,28 @@
 /* Inherits the Apple-system tokens from LandingPage .page. */
-.hero{position:relative;overflow:hidden;padding:76px 0 56px}
+.hero{position:relative;overflow:hidden;padding:76px 0 104px}
 .glow{position:absolute;inset:0;z-index:0;pointer-events:none;background:radial-gradient(40rem 30rem at 78% 30%,rgba(0,122,255,.16),transparent 70%),radial-gradient(28rem 22rem at 96% 88%,rgba(94,92,230,.12),transparent 70%),radial-gradient(30rem 20rem at 0% 0%,rgba(52,199,89,.07),transparent 70%)}
-.inner{position:relative;z-index:1;width:min(1040px,100%);margin:0 auto;padding-inline:24px;text-align:center}
+.inner{position:relative;z-index:1;width:min(1100px,100%);margin:0 auto;padding-inline:24px;text-align:center}
 
 .text h1{font-family:var(--font-bricolage),system-ui,sans-serif;font-size:clamp(2.35rem,4.5vw,3.75rem);font-weight:700;letter-spacing:-.04em;line-height:1.06;text-wrap:balance}
 .accent{display:block;margin-top:.12em;background:linear-gradient(100deg,#007aff 10%,#5e5ce6 80%);-webkit-background-clip:text;background-clip:text;color:transparent}
-.lede{max-width:72ch;margin:26px auto 0;color:var(--soft);font-size:1.14rem;line-height:1.62;text-wrap:pretty}
+.lede{max-width:58ch;margin:24px auto 0;color:var(--soft);font-size:1.14rem;line-height:1.62;text-wrap:pretty}
 .lede + .lede{margin-top:12px}
 
 .actions{display:flex;justify-content:center;flex-wrap:wrap;align-items:center;gap:12px;margin-top:34px}
 .primary,.secondary{display:inline-flex;align-items:center;gap:10px;min-height:50px;border-radius:999px;font-weight:600;transition:transform .18s ease,background-color .18s ease,border-color .18s ease,box-shadow .18s ease}
 .primary{background:var(--teal);padding:0 28px;color:#fff;box-shadow:0 14px 30px -16px rgba(0,122,255,.8)}
 .primary:hover{background:var(--deep);transform:translateY(-1px);box-shadow:0 18px 36px -16px rgba(0,122,255,.85)}
-.secondary{border:1px solid var(--line);background:var(--surface);padding:0 22px 0 8px;color:var(--ink)}
+.secondary{border:1px solid var(--line);background:var(--surface);padding:0 22px 0 8px;color:var(--ink);font:inherit;font-weight:600;cursor:pointer}
 .secondary:hover{border-color:var(--teal);transform:translateY(-1px)}
 .playDot{display:grid;width:34px;height:34px;place-items:center;border-radius:50%;background:rgba(0,122,255,.12);padding-left:2px;color:var(--teal)}
 .primary:focus-visible,.secondary:focus-visible{outline:2px solid var(--teal);outline-offset:3px}
 
-.trust{display:flex;justify-content:center;flex-wrap:wrap;gap:10px 22px;margin-top:30px;list-style:none}
+.trust{display:flex;justify-content:center;flex-wrap:wrap;gap:10px 22px;margin-top:28px;list-style:none}
 .trust li{display:inline-flex;align-items:center;gap:8px;color:var(--soft);font-size:.87rem;font-weight:500}
 .trust svg{flex:none;color:var(--teal)}
 
 @media(max-width:700px){
-  .hero{padding:48px 0 36px}
+  .hero{padding:48px 0 64px}
   .inner{padding-inline:20px}
   .lede{font-size:1.04rem;line-height:1.65;margin-top:22px}
   .lede + .lede{margin-top:10px}
@@ -40,13 +40,12 @@
 :global(html[data-theme="dark"]) .playDot{background:rgba(10,132,255,.2)}
 
 .eyebrow{margin-bottom:18px;color:var(--teal);font-size:11px;font-weight:700;letter-spacing:.16em;text-transform:uppercase}
-.syncNote{max-width:72ch;margin:12px auto 0;color:var(--soft);font-size:.85rem;line-height:1.6;text-wrap:pretty}
+.syncNote{max-width:72ch;margin:10px auto 0;color:var(--soft);font-size:.85rem;line-height:1.6;text-wrap:pretty}
 
-.privacyNote{max-width:76ch;margin:18px auto 0;color:var(--ink);font-size:.86rem;line-height:1.5;text-wrap:pretty}.privacyNote strong{font-weight:600}
 .syncNote a{color:var(--deep);text-decoration:underline;text-underline-offset:3px}
 .syncNote a:focus-visible{outline:2px solid var(--teal);outline-offset:3px}
 
-.assistants{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin:18px auto 0;padding:0;list-style:none}
+.assistants{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin:0;padding:0;list-style:none}
 .assistants li{padding:6px 14px;border-radius:999px;font-size:.84rem;font-weight:600;line-height:1.3}
 .assistants li[data-tone=blue]{background:rgba(0,122,255,.1);color:#0a5fd6}
 .assistants li[data-tone=purple]{background:rgba(124,92,252,.12);color:#5b3fd1}
@@ -55,9 +54,27 @@
 :global(.dark) .assistants li[data-tone=purple],:global([data-theme=dark]) .assistants li[data-tone=purple]{background:rgba(124,92,252,.22);color:#b7a6ff}
 :global(.dark) .assistants li[data-tone=green],:global([data-theme=dark]) .assistants li[data-tone=green]{background:rgba(52,168,83,.22);color:#7fd99a}
 
-.aiVideo{display:inline-flex;align-items:center;gap:9px;margin:14px auto 0;border:0;background:none;padding:6px 4px;color:var(--deep);font:inherit;font-size:.95rem;font-weight:650;cursor:pointer}
-.aiVideo span{display:grid;flex:none;width:24px;height:24px;place-items:center;border-radius:50%;background:var(--teal);padding-left:2px;color:#fff;transition:transform .2s ease}
-.aiVideo:hover{text-decoration:underline;text-underline-offset:3px}
-.aiVideo:hover span{transform:scale(1.1)}
-.aiVideo:focus-visible{outline:2px solid var(--teal);outline-offset:3px;border-radius:8px}
-@media(prefers-reduced-motion:reduce){.aiVideo span{transition:none}}
+
+.worksWith{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:10px;margin-top:22px;color:var(--soft);font-size:.84rem;font-weight:500}
+
+/* The product picture: a frame from the ChatGPT and Claude video that plays it. */
+.shot{position:relative;display:block;width:100%;margin:48px auto 0;border:1px solid var(--line);border-radius:18px;background:#0b0d12;padding:0;overflow:hidden;cursor:pointer;box-shadow:0 40px 80px -40px rgba(0,40,120,.45),0 0 0 6px rgba(127,127,127,.06)}
+.shot img{display:block;width:100%;height:auto;transition:transform .5s ease,filter .3s ease}
+.shotPlay{position:absolute;left:50%;top:50%;z-index:1;isolation:isolate;display:grid;width:76px;height:76px;place-items:center;border-radius:50%;background:var(--teal);padding-left:5px;color:#fff;transform:translate(-50%,-50%);box-shadow:0 18px 40px -12px rgba(0,0,0,.6);transition:transform .25s ease}
+.shotCaption{position:absolute;left:50%;bottom:18px;transform:translateX(-50%);white-space:nowrap;border-radius:999px;background:rgba(10,12,18,.72);padding:8px 16px;color:#fff;font-size:.86rem;font-weight:600;backdrop-filter:blur(8px)}
+.shot:hover img{transform:scale(1.015);filter:brightness(.92)}
+.shot:hover .shotPlay{transform:translate(-50%,-50%) scale(1.08)}
+/* Two rings that keep spreading out from the play button, so it reads as "press me". */
+.shotPlay::before,.shotPlay::after{content:"";position:absolute;inset:0;z-index:-1;border-radius:50%;background:var(--teal);animation:shotPulse 2.4s cubic-bezier(.2,.6,.35,1) infinite}
+.shotPlay::after{animation-delay:1.2s}
+@keyframes shotPulse{0%{transform:scale(1);opacity:.55}100%{transform:scale(2.1);opacity:0}}
+.shot:hover .shotPlay::before,.shot:hover .shotPlay::after{animation-duration:1.4s}
+.shot:focus-visible{outline:3px solid var(--teal);outline-offset:4px}
+@media(max-width:700px){
+  .shot{margin-top:34px;border-radius:12px}
+  .shotPlay{width:58px;height:58px}
+  .shotCaption{bottom:10px;font-size:.74rem;padding:6px 12px}
+  .worksWith{margin-top:18px}
+}
+@media(max-width:520px){.shotCaption{display:none}}
+@media(prefers-reduced-motion:reduce){.shot img,.shotPlay{transition:none}.shot:hover img{transform:none}.shotPlay::before,.shotPlay::after{animation:none;opacity:0}}
