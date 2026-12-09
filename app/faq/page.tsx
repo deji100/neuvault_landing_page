@@ -12,9 +12,9 @@ import local from "./Faq.module.css";
 import PrivacyExplainerLink from "@/components/specific/solutions/PrivacyExplainerLink";
 
 export const metadata: Metadata = buildMetadata({
-  title: "FAQ: Privacy, AI, Sync, Credits and How NeuVault Compares",
+  title: "FAQ: Privacy, AI, Sync and Credits",
   description:
-    "Short answers about NeuVault: is it private, what goes to AI, what syncs, how credits work, why not Notion or Obsidian, and whether it works without ChatGPT or Claude.",
+    "Short answers about NeuVault: is it private, what goes to AI, what syncs, how credits work, why not Notion or Obsidian, and if it needs ChatGPT or Claude.",
   path: "/faq",
 });
 

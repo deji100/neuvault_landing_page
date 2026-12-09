@@ -20,7 +20,7 @@ const siteLinks = [
   { label: "Compare", href: "/compare" },
   { label: "Pricing", href: "/pricing" },
   { label: "For business", href: "/business" },
-  { label: "Help", href: "/guides" },
+  { label: "About", href: "/about" },
   { label: "FAQ", href: "/faq" },
 ];
 

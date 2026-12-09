@@ -11,7 +11,7 @@ import { buildBreadcrumbJsonLd, buildMetadata } from "@/lib/seo";
 export const metadata: Metadata = buildMetadata({
   title: "Privacy, Backups and Imports",
   description:
-    "How NeuVault keeps your files on your device: encrypted backups you store where you choose, a Recovery Key to restore, offline access, and every way to save files, notes and links.",
+    "How NeuVault keeps your files on your device, with encrypted backups saved where you choose, a Recovery Key to restore, offline access and every way to save.",
   path: "/privacy-and-backups",
 });
 

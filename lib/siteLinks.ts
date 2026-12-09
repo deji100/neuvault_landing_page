@@ -44,6 +44,7 @@ export const siteLinkGroups: SiteLinkGroup[] = [
 ];
 
 export const companyLinks: SiteLink[] = [
+  { href: "/about", label: "About" },
   { href: "/pricing", label: "Pricing" },
   { href: "/business", label: "Business" },
   { href: "/guides", label: "Help" },

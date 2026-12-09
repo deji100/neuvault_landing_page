@@ -6,8 +6,32 @@
 .privacy dd{margin:8px 0 0;color:var(--soft);font-size:.94rem}
 .section a{color:var(--deep);font-weight:600;text-decoration:underline;text-underline-offset:4px}
 .section a:focus-visible{outline:2px solid var(--teal);outline-offset:4px}
-.start{max-width:680px;text-align:center;margin:70px auto 0}
+.start{max-width:760px;text-align:center;margin:70px auto 0}
 .eyebrow{margin-bottom:12px;color:var(--deep);font-size:.75rem;font-weight:700;text-transform:uppercase;letter-spacing:.08em}
 .start>p:not(.eyebrow){margin:18px 0;color:var(--soft)}
 .allowance{font-size:.9rem}
 @media(max-width:600px){.privacy{padding:24px}.privacy dl{grid-template-columns:1fr;gap:22px}.start{margin-top:50px}.section{margin-bottom:50px}}
+
+/* The two offers: what you get free, and the cheapest plan. Full list on /pricing. */
+.offers{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:30px 0 0;text-align:left}
+.offer{position:relative;overflow:hidden;padding:24px 24px 22px;border:1px solid color-mix(in srgb,var(--tone) 40%,var(--line));border-radius:22px;background:linear-gradient(135deg,color-mix(in srgb,var(--tone) 15%,var(--surface)),var(--surface) 72%);box-shadow:0 22px 44px -34px var(--tone)}
+.offer[data-tone=free]{--tone:#30d158}
+.offer[data-tone=paid]{--tone:#0a84ff}
+.offerTag{display:inline-block;padding:5px 11px;border-radius:999px;background:var(--tone);color:#fff;font-size:.7rem;font-weight:750;letter-spacing:.08em;text-transform:uppercase}
+.start .offerBig{margin:16px 0 0;color:var(--ink);font-family:var(--font-bricolage),system-ui,sans-serif;font-size:clamp(2.2rem,4.4vw,2.9rem);font-weight:700;letter-spacing:-.04em;line-height:1}
+.offerBig span{margin-left:6px;color:var(--soft);font-family:var(--font-instrument),system-ui,sans-serif;font-size:1rem;font-weight:500;letter-spacing:0}
+.start .offerText{margin:12px 0 0;color:var(--soft);font-size:.92rem;line-height:1.55}
+.section a.plansLink{display:inline-flex;align-items:center;gap:8px;margin-top:24px;padding:12px 24px;border-radius:999px;background:linear-gradient(100deg,#0a84ff,#30b35a);color:#fff;text-decoration:none;box-shadow:0 14px 30px -16px rgba(10,132,255,.8);transition:transform .18s ease,gap .18s ease}
+.section a.plansLink:hover{transform:translateY(-1px);gap:12px}
+@media(max-width:640px){.offers{grid-template-columns:1fr}}
+@media(prefers-reduced-motion:reduce){.section a.plansLink{transition:none}.section a.plansLink:hover{transform:none}}
+
+/* Local-first, explained: four one-line points in a row. */
+.points{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin:24px 0 20px;padding:0;list-style:none}
+.points li{display:flex;flex-direction:column;gap:6px;padding:16px;border-radius:16px;background:color-mix(in srgb,var(--tone) 9%,transparent);box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--tone) 25%,transparent)}
+.points span{display:grid;place-items:center;width:34px;height:34px;margin-bottom:4px;border-radius:10px;background:var(--tone);color:#fff}
+.points strong{color:var(--ink);font-size:.95rem;font-weight:650}
+.points p{color:var(--soft);font-size:.86rem;line-height:1.5}
+.privacy>a{display:inline-flex;align-items:center;gap:6px}
+@media(max-width:900px){.points{grid-template-columns:1fr 1fr}}
+@media(max-width:480px){.points{grid-template-columns:1fr}}

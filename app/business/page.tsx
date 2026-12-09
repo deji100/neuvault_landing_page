@@ -11,7 +11,7 @@ import local from "./BusinessPage.module.css";
 export const metadata: Metadata = buildMetadata({
   title: "NeuVault Enterprise: Coming Soon",
   absoluteTitle: true,
-  description: "NeuVault Enterprise is a separate product for organizations, built to run on your own servers. Coming soon. Tell us about your organization and we will let you know when it is ready.",
+  description: "NeuVault Enterprise is a separate product for organizations, built to run on your own servers. Coming soon: tell us about your organization to hear first.",
   path: "/business",
 });
 

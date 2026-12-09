@@ -705,8 +705,17 @@ export function buildOrganizationJsonLd() {
     "@id": `${SITE_URL}/#organization`,
     name: SITE_NAME,
     url: SITE_URL,
+    legalName: "NeuVault Technologies Limited",
     logo: absoluteUrl("/logo.png"),
     email: SUPPORT_EMAIL,
+    founder: {
+      "@type": "Person",
+      name: "Adeyemi Faruq",
+      jobTitle: "Founder",
+      image: absoluteUrl("/about/founder.jpg"),
+      url: absoluteUrl("/about"),
+      sameAs: ["https://www.linkedin.com/in/faruq-adeyemi-5b7a0a1a0/"],
+    },
     // NeuVault's official pages elsewhere, so search engines tie them to this site.
     sameAs: [
       IOS_APP_STORE_URL,

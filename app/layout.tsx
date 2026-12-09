@@ -6,6 +6,7 @@ import Navbar from "@/components/general/Navbar";
 import Footer from "@/components/general/Footer";
 import ThemeModeToggle from "@/components/general/ThemeModeToggle";
 import ReferralTracker from "@/components/general/ReferralTracker";
+import DownloadDialog from "@/components/general/DownloadDialog";
 import ExtensionFab from "@/components/general/ExtensionFab";
 import MarketingEvents from "@/components/general/MarketingEvents";
 import GoogleAnalytics from "@/components/general/GoogleAnalytics";
@@ -144,7 +145,7 @@ export default function RootLayout({
         {/* Dark is the default; only a visitor's own choice of light (from the switch) overrides it. */}
         <script
           dangerouslySetInnerHTML={{
-            __html: `(function(){try{var saved=localStorage.getItem('neuvault-theme');var mode=saved==='light'?'light':'dark';document.documentElement.dataset.theme=mode;document.documentElement.style.colorScheme=mode;}catch(e){document.documentElement.dataset.theme='dark';}})();`,
+            __html: `(function(){var mode='dark';try{var saved=localStorage.getItem('neuvault-theme');if(saved==='light'||saved==='dark'){mode=saved;}else if(window.matchMedia&&window.matchMedia('(prefers-color-scheme: light)').matches){mode='light';}}catch(e){}document.documentElement.dataset.theme=mode;document.documentElement.style.colorScheme=mode;})();`,
           }}
         />
       </head>
@@ -158,6 +159,7 @@ export default function RootLayout({
         <MarketingEvents />
         <GoogleAnalytics publicPaths={publicAnalyticsPaths} />
         <ExtensionFab />
+        <DownloadDialog />
       </body>
     </html>
   );

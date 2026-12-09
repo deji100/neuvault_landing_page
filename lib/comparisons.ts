@@ -1323,9 +1323,9 @@ export const comparisonPages: ComparisonPage[] = [
     competitor: "DEVONthink",
     competitorSummary: "A powerful Mac document manager for people who like to build their own system.",
     tone: "#2f6f4f",
-    metaTitle: "NeuVault vs DEVONthink: A DEVONthink Alternative for Mac and Windows",
+    metaTitle: "NeuVault vs DEVONthink: A DEVONthink Alternative",
     description:
-      "DEVONthink is a deep, scriptable document manager for Mac and iPhone. NeuVault organizes what you save automatically, finds the dates inside, and runs on Mac, Windows, iPhone and Android.",
+      "DEVONthink is a deep, scriptable document manager for Mac. NeuVault organizes what you save, finds the dates inside, and runs on Windows and Android too.",
     headline: "NeuVault vs DEVONthink",
     subheadline:
       "DEVONthink gives power users a toolkit to build their own document system on a Mac. NeuVault organizes your files for you, on Mac, Windows, iPhone and Android.",
@@ -1833,7 +1833,7 @@ export const comparisonPages: ComparisonPage[] = [
     tone: "#1d1d1f",
     metaTitle: "NeuVault vs Apple Notes: Smarter Notes on Any Device",
     description:
-      "Apple Notes is great for quick notes on Apple devices. NeuVault organizes your notes and files automatically, finds the dates inside, and works on Windows and Android too.",
+      "Apple Notes is great for quick notes on Apple devices. NeuVault organizes notes and files automatically, finds the dates inside and works on Windows and Android.",
     headline: "NeuVault vs Apple Notes",
     subheadline:
       "Apple Notes is the easiest place to jot something down on an iPhone. NeuVault is where your notes, files and deadlines get organized automatically, on any device.",

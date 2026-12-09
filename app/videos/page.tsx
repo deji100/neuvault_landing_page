@@ -14,7 +14,7 @@ export const metadata: Metadata = buildMetadata({
   title: "NeuVault Videos: Every Feature, Shown in the Real App",
   absoluteTitle: true,
   description:
-    "Watch NeuVault work: files organized automatically, reminders from the dates inside your documents, meeting notes without a bot, the Planner, Vault Map, encrypted backup, and ChatGPT and Claude.",
+    "Watch NeuVault work: files organized automatically, reminders from dates inside documents, meeting notes without a bot, Vault Map, and ChatGPT and Claude.",
   path: "/videos",
 });
 

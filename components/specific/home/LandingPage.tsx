@@ -6,7 +6,6 @@ import CaptureDemo from "./CaptureDemo";
 import PlannerDemo from "./PlannerDemo";
 import VaultMapDemo from "./VaultMapDemo";
 import RemindersDemo from "./RemindersDemo";
-import Closing from "./Closing";
 import Comparison from "./Comparison";
 import HomeHero from "./HomeHero";
 import UseCases from "./UseCases";
@@ -59,11 +58,6 @@ export default function LandingPage() {
         <GettingStarted />
       </div>
 
-      <section id="download" className={styles.final}>
-        <div className={styles.wrap}>
-          <Closing />
-        </div>
-      </section>
 
       <Signoff />
     </div>
