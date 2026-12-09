@@ -2,8 +2,10 @@
 
 import { FileCheck2, Laptop, LockKeyhole, Play, ServerOff, WifiOff, type LucideIcon } from "lucide-react";
 import Image from "next/image";
+import Link from "next/link";
 import { useState } from "react";
 
+import { pricingPlans } from "@/lib/pricing";
 import { getYouTubeVideo, shortOf, type YouTubeVideo } from "@/lib/youtube-videos";
 
 import { VideoModal } from "./VideoCarousel";
@@ -23,6 +25,9 @@ const ASSISTANTS = [
   { name: "Claude", tone: "purple" },
   { name: "Nova AI", tone: "green" },
 ] as const;
+
+/** The free start, from the pricing page's own numbers. */
+const FREE_CREDITS = pricingPlans.find((plan) => plan.id === "explorer")?.allowance ?? "500";
 
 /** The ChatGPT and Claude video. */
 const AI_VIDEO = getYouTubeVideo("367egfKjapM");
@@ -70,6 +75,10 @@ export default function HomeHero() {
               </button>
             )}
           </div>
+          <p className={styles.freeLine}>
+            <strong>Free to start:</strong> {FREE_CREDITS} AI credits for 14 days. Your vault keeps working after that.{" "}
+            <Link href="/pricing">See plans</Link>
+          </p>
 
           {/* Plain-text names only, in NeuVault's own tints: no logos (SHOW_AI_APP_LOGOS is off), no partner styling. */}
           <div className={styles.worksWith}>

@@ -78,3 +78,8 @@
 }
 @media(max-width:520px){.shotCaption{display:none}}
 @media(prefers-reduced-motion:reduce){.shot img,.shotPlay{transition:none}.shot:hover img{transform:none}.shotPlay::before,.shotPlay::after{animation:none;opacity:0}}
+
+.freeLine{margin:14px auto 0;color:var(--soft);font-size:.86rem;line-height:1.5}
+.freeLine strong{color:var(--ink);font-weight:600}
+.freeLine a{color:var(--deep);font-weight:600;text-decoration:underline;text-underline-offset:3px}
+.freeLine a:focus-visible{outline:2px solid var(--teal);outline-offset:3px;border-radius:3px}
