@@ -23,7 +23,7 @@ export const youtubeVideos: YouTubeVideo[] = [
   {
     // The full tour by voice: 24 requests, from finding a file to a split screen on a Vault Map.
     id: "367egfKjapM",
-    title: "Connect ChatGPT & Claude to your files, reminders, and canvas maps in NeuVault",
+    title: "Stop clicking. Talk to a smarter Finder & File Explorer with ChatGPT or Claude",
     summary: "Just talk to ChatGPT or Claude: find a file, save a link, set a reminder, plan a task and build on a Vault Map, and watch NeuVault do each one.",
     uploadDate: "2026-12-03T11:51:54-08:00",
     duration: "3:23",
@@ -82,6 +82,14 @@ export const youtubeVideos: YouTubeVideo[] = [
 
 /** The vertical Shorts, shown in their own section on /videos. Titles match the ones on YouTube. */
 export const youtubeShorts: YouTubeVideo[] = [
+  {
+    // The ChatGPT and Claude voice tour in tall format (replaces ntqX_OJDheI, removed 2026-12-09).
+    id: "WTgRmM7BYMY",
+    title: "Connect ChatGPT & Claude to your files, reminders, and canvas maps in NeuVault",
+    summary: "Ask by voice or by text and watch NeuVault do it.",
+    uploadDate: "2026-12-09T07:51:33+00:00",
+    vertical: true,
+  },
   {
     id: "PGIi3iMUZ7Q",
     title: "A smarter Finder for macOS and File Explorer for Windows that organizes itself",
@@ -171,7 +179,7 @@ export const videoJsonLd = (video: YouTubeVideo) => ({
 /** Each wide video's tall twin, for phones. */
 const SHORT_OF: Record<string, string> = {
   iuNZ5rGjYvw: "PGIi3iMUZ7Q",
-  // 367egfKjapM (ChatGPT and Claude) has no tall copy: ntqX_OJDheI was removed from YouTube on 2026-12-09, so phones play the wide one.
+  "367egfKjapM": "WTgRmM7BYMY",   // ChatGPT and Claude: the same tour in tall format
   _r7QQmXf6j4: "8nsuUAQiPbk",
   dyi3jaXQOms: "UyHw3bDOLls",
   MxJNm5h2Gls: "I66ZEWssS-8",

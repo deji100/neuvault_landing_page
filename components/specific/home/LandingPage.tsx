@@ -7,6 +7,7 @@ import PlannerDemo from "./PlannerDemo";
 import VaultMapDemo from "./VaultMapDemo";
 import RemindersDemo from "./RemindersDemo";
 import Closing from "./Closing";
+import Comparison from "./Comparison";
 import HomeHero from "./HomeHero";
 import UseCases from "./UseCases";
 import GettingStarted from "./GettingStarted";
@@ -30,6 +31,7 @@ export default function LandingPage() {
       <section id="problem" className={styles.problemSection}>
         <div className={styles.wrap}>
           <Problem />
+          <Comparison />
           <Link id="product-details" href="/privacy-and-backups" className={styles.productDetails}>
             <span className={styles.pdIcon} aria-hidden="true"><ShieldCheck size={22} /></span>
             <span className={styles.pdText}>
