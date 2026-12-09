@@ -9,6 +9,7 @@ import { allFaqs, faqGroups } from "@/lib/faq";
 import { buildBreadcrumbJsonLd, buildFaqJsonLd, buildMetadata } from "@/lib/seo";
 
 import local from "./Faq.module.css";
+import PrivacyExplainerLink from "@/components/specific/solutions/PrivacyExplainerLink";
 
 export const metadata: Metadata = buildMetadata({
   title: "FAQ: Privacy, AI, Sync, Credits and How NeuVault Compares",
@@ -35,6 +36,7 @@ export default function FaqPage() {
           <p className={styles.eyebrow}>Questions</p>
           <h1>Short answers to what people ask.</h1>
           <p className={styles.lede}>Privacy, AI, sync, credits and how NeuVault compares. Each answer is a few lines, with a link where there is more to read.</p>
+          <PrivacyExplainerLink />
           <nav className={local.jump} aria-label="Sections">
             {faqGroups.map((group) => <a key={group.id} href={`#${group.id}`}>{group.title}</a>)}
           </nav>

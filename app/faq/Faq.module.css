@@ -8,3 +8,4 @@
 .more{display:inline-flex;align-items:center;gap:4px;color:var(--teal);font-weight:600;white-space:nowrap}
 .more:hover{text-decoration:underline}
 @media(prefers-reduced-motion:reduce){.jump a{transition:none}}
+

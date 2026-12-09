@@ -93,7 +93,14 @@
 
 /* A short problem/solution overview, with optional product detail below. */
 .problemSection{padding:60px 0 70px;border-top:0;scroll-margin-top:100px}
-.productDetails{margin-top:25px;border-top:1px solid var(--line);scroll-margin-top:110px}
-.productDetails{display:flex;align-items:center;justify-content:space-between;gap:20px;padding:20px 0;color:var(--ink);font-size:14px;font-weight:600}
-.productDetails svg{color:var(--soft);flex-shrink:0;transition:transform .2s,color .2s}.productDetails:hover svg{color:var(--teal);transform:translateX(3px)}.productDetails:focus-visible{outline:2px solid var(--teal);outline-offset:4px;border-radius:4px}
-@media(max-width:760px){.problemSection{padding:35px 0 50px}.productDetails{font-size:13px}}
+.productDetails{display:flex;align-items:center;gap:20px;margin-top:32px;padding:22px 24px;border:1px solid color-mix(in srgb,var(--teal) 35%,var(--line));border-radius:20px;background:linear-gradient(135deg,color-mix(in srgb,var(--teal) 10%,var(--surface)),var(--surface) 60%);color:var(--ink);scroll-margin-top:110px;transition:transform .2s ease,border-color .2s ease,box-shadow .2s ease}
+.productDetails:hover{transform:translateY(-2px);border-color:var(--teal);box-shadow:0 22px 44px -28px rgba(0,100,255,.6)}
+.productDetails:focus-visible{outline:2px solid var(--teal);outline-offset:4px}
+.pdIcon{flex:none;display:grid;place-items:center;width:48px;height:48px;border-radius:14px;background:var(--teal);color:#fff}
+.pdText{display:flex;flex-direction:column;gap:4px;flex:1}
+.pdText strong{font-size:1.06rem;font-weight:650;letter-spacing:-.01em}
+.pdText span{color:var(--soft);font-size:.9rem;line-height:1.5}
+.pdButton{flex:none;display:inline-flex;align-items:center;gap:8px;padding:11px 20px;border-radius:999px;background:var(--teal);color:#fff;font-size:.9rem;font-weight:600;transition:gap .2s ease}
+.productDetails:hover .pdButton{gap:12px}
+@media(prefers-reduced-motion:reduce){.productDetails,.pdButton{transition:none}.productDetails:hover{transform:none}}
+@media(max-width:760px){.problemSection{padding:35px 0 50px}.productDetails{flex-wrap:wrap;gap:14px;padding:18px}.pdText{flex-basis:calc(100% - 62px)}.pdButton{width:100%;justify-content:center}}

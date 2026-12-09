@@ -1,7 +1,7 @@
 import AiApps from "./AiApps";
 import AppTour from "./AppTour";
 import Link from "next/link";
-import { ArrowRight } from "lucide-react";
+import { ArrowRight, ShieldCheck } from "lucide-react";
 import CaptureDemo from "./CaptureDemo";
 import PlannerDemo from "./PlannerDemo";
 import VaultMapDemo from "./VaultMapDemo";
@@ -31,7 +31,12 @@ export default function LandingPage() {
         <div className={styles.wrap}>
           <Problem />
           <Link id="product-details" href="/privacy-and-backups" className={styles.productDetails}>
-            <span>More about privacy, backups and imports</span><ArrowRight size={18} aria-hidden="true" />
+            <span className={styles.pdIcon} aria-hidden="true"><ShieldCheck size={22} /></span>
+            <span className={styles.pdText}>
+              <strong>More about privacy, backups and imports</strong>
+              <span>How your files stay on your device, encrypted backups you restore with your Recovery Key, offline access, and every way to save.</span>
+            </span>
+            <span className={styles.pdButton}>Read more <ArrowRight size={16} aria-hidden="true" /></span>
           </Link>
         </div>
       </section>

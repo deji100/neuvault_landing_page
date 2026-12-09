@@ -5,6 +5,7 @@ import { ChevronRight } from "lucide-react";
 import JsonLd from "@/components/seo/JsonLd";
 import Features from "@/components/specific/home/Features";
 import styles from "@/components/specific/solutions/Solution.module.css";
+import WatchVideoButton from "@/components/specific/videos/WatchVideoButton";
 import { buildBreadcrumbJsonLd, buildMetadata } from "@/lib/seo";
 
 export const metadata: Metadata = buildMetadata({
@@ -40,6 +41,11 @@ export default function PrivacyAndBackupsPage() {
             Your files stay on your device, your backups go where you choose, and everything you save lands in one
             place.
           </p>
+          <div className={styles.actions}>
+            <WatchVideoButton videoId="DeWQHZFZkf8" className={styles.primary}>
+              Watch how backup and restore work
+            </WatchVideoButton>
+          </div>
         </header>
 
         <div style={{ marginTop: 88 }}>

@@ -58,6 +58,7 @@ export default function PrivacyPolicyPage() {
   return (
     <LegalPage
       title="Privacy Policy"
+      action={{ href: "/privacy-and-backups", label: "Privacy, backups and imports, in plain words" }}
       lede={
         <>
           NeuVault keeps your documents, notes and recordings on your device. This policy explains exactly

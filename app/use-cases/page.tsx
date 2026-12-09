@@ -7,6 +7,7 @@ import { useCaseIcons } from "@/components/specific/use-cases/icons";
 import styles from "@/components/specific/solutions/Solution.module.css";
 import { buildBreadcrumbJsonLd, buildMetadata } from "@/lib/seo";
 import { workflows } from "@/lib/workflows";
+import PrivacyExplainerLink from "@/components/specific/solutions/PrivacyExplainerLink";
 
 export const metadata: Metadata = buildMetadata({
   title: "Use Cases: Expiry Dates, Paperwork and Meetings",
@@ -32,6 +33,7 @@ export default function UseCasesPage() {
           <p className={styles.eyebrow}>What people use it for</p>
           <h1>The things you can&apos;t afford to lose track of.</h1>
           <p className={styles.lede}>Pick what you need to keep on top of, and see what you save and what you get back.</p>
+          <PrivacyExplainerLink />
         </header>
         <section className={styles.section} aria-label="Use cases">
           <ul className={styles.grid2}>

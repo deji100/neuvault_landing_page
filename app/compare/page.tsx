@@ -5,6 +5,7 @@ import { ArrowRight, ChevronRight } from "lucide-react";
 import { buildBreadcrumbJsonLd, buildMetadata } from "@/lib/seo";
 import { comparisonPages, comparisonPath } from "@/lib/comparisons";
 import styles from "@/components/specific/compare/Compare.module.css";
+import PrivacyExplainerLink from "@/components/specific/solutions/PrivacyExplainerLink";
 
 export const metadata: Metadata = buildMetadata({
   title: "Compare NeuVault With Notion, Evernote and Obsidian",
@@ -45,6 +46,7 @@ export default function ComparePage() {
             One honest page per app: where it shines, where NeuVault is different, what each costs, and which one fits
             how you work. The difference you will see on every page: NeuVault organizes what you save and finds the dates inside it automatically, with nothing to set up.
           </p>
+          <PrivacyExplainerLink />
         </header>
 
         <ul className={styles.grid}>

@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { ArrowLeft, type LucideIcon } from "lucide-react";
+import { ArrowLeft, ArrowRight, type LucideIcon } from "lucide-react";
 import { useEffect, useState, type ReactNode } from "react";
 
 import styles from "./Legal.module.css";
@@ -45,8 +45,11 @@ export function LegalPage({
   footnote,
   children,
   kicker = "NeuVault Legal",
+  action,
 }: {
   kicker?: string;
+  /** An optional button under the intro, such as a link to the plain-language page. */
+  action?: { href: string; label: string };
   title: string;
   lede: ReactNode;
   meta: ReactNode;
@@ -68,6 +71,11 @@ export function LegalPage({
         <p className={styles.kicker}>{kicker}</p>
         <h1>{title}</h1>
         <p className={styles.lede}>{lede}</p>
+        {action ? (
+          <Link href={action.href} className={styles.action}>
+            {action.label} <ArrowRight size={16} aria-hidden="true" />
+          </Link>
+        ) : null}
         <div className={styles.meta}>{meta}</div>
         <ul className={styles.highlights}>
           {highlights.map(({ icon: Icon, label }) => (

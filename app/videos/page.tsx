@@ -8,6 +8,7 @@ import VideoLibrary from "@/components/specific/videos/VideoLibrary";
 import library from "@/components/specific/videos/VideoLibrary.module.css";
 import { buildBreadcrumbJsonLd, buildMetadata, YOUTUBE_CHANNEL_URL } from "@/lib/seo";
 import { SHOW_VIDEOS, videoJsonLd, visibleYouTubeShorts, visibleYouTubeVideos } from "@/lib/youtube-videos";
+import PrivacyExplainerLink from "@/components/specific/solutions/PrivacyExplainerLink";
 
 export const metadata: Metadata = buildMetadata({
   title: "NeuVault Videos: Every Feature, Shown in the Real App",
@@ -55,6 +56,7 @@ export default function VideosPage() {
             A smarter Finder for macOS and File Explorer for Windows, shown one feature at a time. Every video is the
             real app, and most are under a minute.
           </p>
+          <PrivacyExplainerLink />
         </header>
 
         <VideoLibrary videos={videos} shorts={visibleYouTubeShorts} />

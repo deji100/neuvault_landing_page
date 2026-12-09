@@ -1,0 +1,5 @@
+.link{display:inline-flex;align-items:center;gap:8px;margin-top:26px;padding:12px 22px;border-radius:999px;background:var(--teal);color:#fff;font-size:.95rem;font-weight:600;box-shadow:0 14px 30px -16px rgba(0,122,255,.8);transition:transform .18s ease,gap .18s ease}
+.link:hover{transform:translateY(-1px);gap:12px}
+.link:focus-visible{outline:2px solid var(--teal);outline-offset:3px}
+@media(max-width:420px){.link{font-size:.88rem;padding:11px 18px}}
+@media(prefers-reduced-motion:reduce){.link{transition:none}.link:hover{transform:none}}

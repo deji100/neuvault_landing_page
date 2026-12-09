@@ -12,6 +12,10 @@
 .hero h1{font-family:var(--font-bricolage),system-ui,sans-serif;font-size:clamp(2.5rem,6vw,4.2rem);font-weight:700;letter-spacing:-.04em;line-height:1.03}
 .lede{max-width:44rem;margin-top:20px;color:var(--soft);font-size:1.14rem;line-height:1.62}
 .meta{display:flex;flex-wrap:wrap;gap:8px;margin-top:26px}
+.action{display:inline-flex;align-items:center;gap:8px;margin-top:24px;padding:12px 22px;border-radius:999px;background:var(--teal);color:#fff;font-size:.95rem;font-weight:600;box-shadow:0 14px 30px -16px rgba(0,122,255,.8);transition:transform .18s ease,gap .18s ease}
+.action:hover{transform:translateY(-1px);gap:12px}
+.action:focus-visible{outline:2px solid var(--teal);outline-offset:3px}
+@media(prefers-reduced-motion:reduce){.action{transition:none}.action:hover{transform:none}}
 .pill{display:inline-flex;align-items:center;gap:7px;border:1px solid var(--line);border-radius:999px;background:var(--surface);padding:6px 13px;color:var(--soft);font-size:.84rem;font-weight:600}
 .pill svg{color:var(--teal)}
 a.pill:hover{border-color:var(--teal);color:var(--ink)}
