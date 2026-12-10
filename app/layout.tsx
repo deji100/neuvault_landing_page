@@ -112,6 +112,10 @@ export const metadata: Metadata = {
       "max-video-preview": -1,
     },
   },
+  verification: {
+    // Pinterest website claim (Settings → Claimed accounts → Websites).
+    other: { "p:domain_verify": "d7c50fb920f6b9ee648e3baf3e271d81" },
+  },
   manifest: "/manifest.webmanifest",
   icons: {
     icon: "/favicon.ico",
