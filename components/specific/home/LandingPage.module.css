@@ -92,7 +92,8 @@
 @media(max-width:860px){.featuresSection{padding-bottom:90px}}
 
 /* A short problem/solution overview, with optional product detail below. */
-.problemSection{padding:60px 0 70px;border-top:0;scroll-margin-top:100px}
+/* Bottom padding + the tour's 24px top = the 128px gap between the feature demos above (76px on phones). */
+.problemSection{padding:60px 0 104px;border-top:0;scroll-margin-top:100px}
 .productDetails{display:flex;align-items:center;gap:20px;margin-top:32px;padding:22px 24px;border:1px solid color-mix(in srgb,var(--teal) 35%,var(--line));border-radius:20px;background:linear-gradient(135deg,color-mix(in srgb,var(--teal) 10%,var(--surface)),var(--surface) 60%);color:var(--ink);scroll-margin-top:110px;transition:transform .2s ease,border-color .2s ease,box-shadow .2s ease}
 .productDetails:hover{transform:translateY(-2px);border-color:var(--teal);box-shadow:0 22px 44px -28px rgba(0,100,255,.6)}
 .productDetails:focus-visible{outline:2px solid var(--teal);outline-offset:4px}
@@ -103,4 +104,4 @@
 .pdButton{flex:none;display:inline-flex;align-items:center;gap:8px;padding:11px 20px;border-radius:999px;background:var(--teal);color:#fff;font-size:.9rem;font-weight:600;transition:gap .2s ease}
 .productDetails:hover .pdButton{gap:12px}
 @media(prefers-reduced-motion:reduce){.productDetails,.pdButton{transition:none}.productDetails:hover{transform:none}}
-@media(max-width:760px){.problemSection{padding:35px 0 50px}.productDetails{flex-wrap:wrap;gap:14px;padding:18px}.pdText{flex-basis:calc(100% - 62px)}.pdButton{width:100%;justify-content:center}}
+@media(max-width:760px){.problemSection{padding:35px 0 52px}.productDetails{flex-wrap:wrap;gap:14px;padding:18px}.pdText{flex-basis:calc(100% - 62px)}.pdButton{width:100%;justify-content:center}}
