@@ -24,6 +24,15 @@ export const FIREFOX_EXTENSION_URL = "https://addons.mozilla.org/en-US/firefox/a
 
 export const YOUTUBE_CHANNEL_URL = "https://www.youtube.com/@neuvaultapp";
 
+/** NeuVault's official social accounts: the footer icons and the Organization sameAs list. */
+export const SOCIAL_LINKS = [
+  { name: "Instagram", url: "https://www.instagram.com/neuvaultapp/" },
+  { name: "X", url: "https://x.com/neuvaultapp" },
+  { name: "Threads", url: "https://www.threads.com/@neuvaultapp" },
+  { name: "YouTube", url: YOUTUBE_CHANNEL_URL },
+  { name: "LinkedIn", url: "https://www.linkedin.com/company/neuvault" },
+] as const;
+
 export const WINDOWS_MICROSOFT_STORE_URL =
   "https://apps.microsoft.com/detail/9PNM0GXZPT8T";
 
@@ -725,7 +734,9 @@ export function buildOrganizationJsonLd() {
       CHROME_EXTENSION_URL,
       EDGE_EXTENSION_URL,
       FIREFOX_EXTENSION_URL,
-      YOUTUBE_CHANNEL_URL,
+      ...SOCIAL_LINKS.map((link) => link.url),
+      // The channel's permanent address, alongside the @handle.
+      "https://www.youtube.com/channel/UC1KqvG9u-HyLEBJoV2aa4oQ",
     ],
     contactPoint: [
       {

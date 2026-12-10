@@ -1,11 +1,12 @@
 import Link from "next/link";
+import type { IconType } from "react-icons";
+import { FaInstagram, FaLinkedin, FaThreads, FaXTwitter, FaYoutube } from "react-icons/fa6";
 
 import AppLogo from "./AppLogo";
 import { AnalyticsPreferencesButton, FooterGate } from "./FooterClient";
 import DownloadLink from "@/components/specific/compare/DownloadLink";
-import { YOUTUBE_CHANNEL_URL } from "@/lib/seo";
+import { SOCIAL_LINKS } from "@/lib/seo";
 import { companyLinks, legalLinks, siteLinkGroups, type SiteLinkGroup } from "@/lib/siteLinks";
-import { SHOW_VIDEOS } from "@/lib/youtube-videos";
 
 import styles from "./Footer.module.css";
 
@@ -13,6 +14,14 @@ import styles from "./Footer.module.css";
  * The site footer. The root layout renders it once, so every page gets it; it needs no props.
  * Pass `groups` only to show a different set of link columns (lib/siteLinks.ts holds the default).
  */
+const SOCIAL_ICONS: Record<(typeof SOCIAL_LINKS)[number]["name"], IconType> = {
+  Instagram: FaInstagram,
+  X: FaXTwitter,
+  Threads: FaThreads,
+  YouTube: FaYoutube,
+  LinkedIn: FaLinkedin,
+};
+
 const PRODUCT_HUNT_URL = "https://www.producthunt.com/products/neuvault?embed=true&utm_source=badge-featured&utm_medium=badge&utm_campaign=badge-neuvault";
 
 export default function Footer({ groups = siteLinkGroups }: { groups?: SiteLinkGroup[] }) {
@@ -36,6 +45,18 @@ export default function Footer({ groups = siteLinkGroups }: { groups?: SiteLinkG
                 {companyLinks.map((link) => (
                   <li key={link.href}><Link href={link.href}>{link.label}</Link></li>
                 ))}
+              </ul>
+              <ul className={styles.social} aria-label="NeuVault on social media">
+                {SOCIAL_LINKS.map(({ name, url }) => {
+                  const Icon = SOCIAL_ICONS[name];
+                  return (
+                    <li key={name}>
+                      <a href={url} target="_blank" rel="noopener noreferrer me" aria-label={`NeuVault on ${name}`} title={name}>
+                        <Icon aria-hidden="true" />
+                      </a>
+                    </li>
+                  );
+                })}
               </ul>
               {/* Product Hunt's own badge, at a smaller size so the column stays quiet; one picture per theme. */}
               <a className={styles.hunt} href={PRODUCT_HUNT_URL} target="_blank" rel="noopener noreferrer">
@@ -68,8 +89,6 @@ export default function Footer({ groups = siteLinkGroups }: { groups?: SiteLinkG
               {legalLinks.map((link) => (
                 <li key={link.href}><Link href={link.href}>{link.label}</Link></li>
               ))}
-              {/* Shown with the video section, once the new videos are up. */}
-              {SHOW_VIDEOS && <li><a href={YOUTUBE_CHANNEL_URL} target="_blank" rel="noopener noreferrer">YouTube</a></li>}
               <li><AnalyticsPreferencesButton /></li>
             </ul>
           </div>
