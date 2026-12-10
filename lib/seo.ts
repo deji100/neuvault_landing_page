@@ -33,6 +33,9 @@ export const SOCIAL_LINKS = [
   { name: "LinkedIn", url: "https://www.linkedin.com/company/neuvault" },
 ] as const;
 
+/** The X account, for twitter:site and twitter:creator on every page. */
+export const X_HANDLE = "@neuvaultapp";
+
 export const WINDOWS_MICROSOFT_STORE_URL =
   "https://apps.microsoft.com/detail/9PNM0GXZPT8T";
 
@@ -700,6 +703,8 @@ export function buildMetadata({
     },
     twitter: {
       card: "summary_large_image",
+      site: X_HANDLE,
+      creator: X_HANDLE,
       title,
       description,
       images: imageAlt ? [{ url: image, alt: imageAlt }] : [image],

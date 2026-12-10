@@ -21,6 +21,8 @@ import {
   DEFAULT_TITLE,
   SITE_NAME,
   SITE_URL,
+  SOCIAL_LINKS,
+  X_HANDLE,
   buildOrganizationJsonLd,
   buildWebSiteJsonLd,
   solutionPages,
@@ -93,6 +95,8 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
+    site: X_HANDLE,
+    creator: X_HANDLE,
     title: DEFAULT_TITLE,
     description: DEFAULT_DESCRIPTION,
     images: [DEFAULT_OG_IMAGE_PATH],
@@ -148,6 +152,10 @@ export default function RootLayout({
             __html: `(function(){var mode='dark';try{var saved=localStorage.getItem('neuvault-theme');if(saved==='light'||saved==='dark'){mode=saved;}else if(window.matchMedia&&window.matchMedia('(prefers-color-scheme: light)').matches){mode='light';}}catch(e){}document.documentElement.dataset.theme=mode;document.documentElement.style.colorScheme=mode;})();`,
           }}
         />
+        {/* NeuVault's own accounts, marked as the same owner as this site. */}
+        {SOCIAL_LINKS.map((link) => (
+          <link key={link.name} rel="me" href={link.url} />
+        ))}
       </head>
       <body className={`${inter.variable} ${bricolage.variable} ${instrument.variable} antialiased`}>
         <JsonLd data={jsonLd} />
