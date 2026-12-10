@@ -63,6 +63,11 @@ async function readPage(id: string): Promise<PageState> {
   }
 }
 
+/** True only when YouTube is serving the video publicly right now (unknown counts as no). */
+export async function isPublicVideo(id: string) {
+  return (await readPage(id)).status === "public";
+}
+
 /** A listed Short stays unless YouTube says it is not public; if YouTube can't be reached it stays. */
 async function keepIfPublic(video: YouTubeVideo) {
   const page = await readPage(video.id);
