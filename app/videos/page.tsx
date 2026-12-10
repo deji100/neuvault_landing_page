@@ -7,7 +7,8 @@ import styles from "@/components/specific/compare/Compare.module.css";
 import VideoLibrary from "@/components/specific/videos/VideoLibrary";
 import library from "@/components/specific/videos/VideoLibrary.module.css";
 import { buildBreadcrumbJsonLd, buildMetadata, YOUTUBE_CHANNEL_URL } from "@/lib/seo";
-import { SHOW_VIDEOS, videoJsonLd, visibleYouTubeShorts, visibleYouTubeVideos } from "@/lib/youtube-videos";
+import { scheduledShorts, SHOW_VIDEOS, videoJsonLd, visibleYouTubeShorts, visibleYouTubeVideos } from "@/lib/youtube-videos";
+import { liveShorts } from "@/lib/youtube-live";
 import PrivacyExplainerLink from "@/components/specific/solutions/PrivacyExplainerLink";
 
 export const metadata: Metadata = buildMetadata({
@@ -24,15 +25,20 @@ function jsonLdScript(data: Record<string, unknown>) {
   };
 }
 
-export default function VideosPage() {
+/** Rebuilt at most every 15 minutes, so a Short shows up soon after it goes public. */
+export const revalidate = 900;
+
+export default async function VideosPage() {
   if (!SHOW_VIDEOS) notFound();
+
+  const shorts = await liveShorts(visibleYouTubeShorts, scheduledShorts);
 
   const videos = visibleYouTubeVideos.filter((video) => video.id);
   const breadcrumbJsonLd = buildBreadcrumbJsonLd([
     { name: "Home", path: "/" },
     { name: "Videos", path: "/videos" },
   ]);
-  const structured = [...videos, ...visibleYouTubeShorts].filter((video) => video.uploadDate).map(videoJsonLd);
+  const structured = [...videos, ...shorts].filter((video) => video.uploadDate).map(videoJsonLd);
 
   return (
     <main className={styles.page}>
@@ -59,7 +65,7 @@ export default function VideosPage() {
           <PrivacyExplainerLink />
         </header>
 
-        <VideoLibrary videos={videos} shorts={visibleYouTubeShorts} />
+        <VideoLibrary videos={videos} shorts={shorts} />
 
         <div className={library.channel}>
           <p>

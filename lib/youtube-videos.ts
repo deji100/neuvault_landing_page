@@ -158,6 +158,20 @@ export const youtubeShorts: YouTubeVideo[] = [
 ];
 
 /**
+ * Shorts uploaded as private and released one at a time. /videos lists each one as soon as
+ * YouTube serves it publicly (checked every 15 minutes), with its title, date and length from
+ * YouTube. Once one is public, it can move into youtubeShorts above with a written summary.
+ */
+export const scheduledShorts: { id: string; summary?: string }[] = [
+  { id: "Ux2xrmWntzI" },
+  { id: "2rn0IZgpw7A" },
+  { id: "YYgPMzRJ0VQ" },
+  { id: "nwssiUdlChM" },
+  { id: "mu-rflQOihA" },
+  { id: "3-fwY7RJzSI" },
+];
+
+/**
  * The video section on the home page, the /videos page, their search-engine video data and
  * the "Watch the tour" links. Back on 2026-12-03 with the new feature videos; false hides all of it.
  */
