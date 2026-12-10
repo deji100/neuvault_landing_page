@@ -107,6 +107,15 @@ export const youtubeShorts: YouTubeVideo[] = [
     vertical: true,
   },
   {
+    // The text-and-music story reel (no voice).
+    id: "pbGm0yZ6YWk",
+    title: "Your Mac Finder and Windows File Explorer forget what's inside your files",
+    summary: "The story in 46 seconds: what Finder and File Explorer miss, and how NeuVault fixes it.",
+    uploadDate: "2026-12-09T19:08:37-08:00",
+    duration: "0:46",
+    vertical: true,
+  },
+  {
     id: "UyHw3bDOLls",
     title: "Keep everything for one project in one place: notes, PDFs, photos, videos and webpages",
     summary: "A project's notes, files and links on one canvas.",
