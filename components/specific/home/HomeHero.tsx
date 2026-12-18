@@ -8,6 +8,7 @@ import { useState } from "react";
 import { pricingPlans } from "@/lib/pricing";
 import { getYouTubeVideo, shortOf, type YouTubeVideo } from "@/lib/youtube-videos";
 
+import HomeHeadlineRotator from "./HomeHeadlineRotator";
 import { VideoModal } from "./VideoCarousel";
 import styles from "./HomeHero.module.css";
 import { useStoreUrl } from "./useStoreUrl";
@@ -51,6 +52,8 @@ export default function HomeHero() {
             From scattered information{" "}
             <span className={styles.accent}>to a clear next step.</span>
           </h1>
+
+          <HomeHeadlineRotator />
 
           <p className={styles.lede}>
             NeuVault organizes your files by itself and reminds you before the dates inside them pass. Ask ChatGPT or
