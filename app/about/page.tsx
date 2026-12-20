@@ -125,7 +125,7 @@ export default function AboutPage() {
             <p>
               A renewal date sits on page three of a PDF until it has already passed. The contract you need is in
               Downloads under a name nobody chose. The video that explains your project is lost in yesterday&apos;s browser
-              tabs. I built NeuVault to close that gap: save something once, and it gets a clear name, lands in the right
+              tabs. The research ChatGPT or Claude did for you sits in a chat you&apos;ll never scroll back to. I built NeuVault to close that gap: save something once, and it gets a clear name, lands in the right
               folder, and reminds you before the date inside it matters.
             </p>
             <p>
