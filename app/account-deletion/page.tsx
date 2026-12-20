@@ -46,6 +46,10 @@ export default function AccountDeletionPage() {
               <li>Tap Delete Account.</li>
               <li>Confirm the deletion prompt.</li>
             </ol>
+            <p>
+              Before you confirm, you can tell us why you&apos;re leaving. It&apos;s optional. We use your answer
+              only to improve NeuVault, and we don&apos;t save your name or email with it.
+            </p>
           </section>
 
           <section>
@@ -86,7 +90,9 @@ export default function AccountDeletionPage() {
             <p>
               Account deletion is processed as soon as the request is confirmed. NeuVault does
               not keep active account records after deletion, except where retention is required
-              by law or for legitimate security/compliance obligations.
+              by law or for legitimate security/compliance obligations. A minimal record that an account was
+              deleted, including its email address, is kept in our security logs for 30 days to protect against
+              fraud and abuse. After that, the email address and account identifiers are removed.
             </p>
           </section>
         </div>

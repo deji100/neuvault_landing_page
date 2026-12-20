@@ -25,7 +25,7 @@ import {
 
 import { Bullets, Callout, Chip, Chips, LegalPage, MetaPill, Section, type TocItem } from "@/components/specific/legal/Legal";
 
-const EFFECTIVE_DATE = "November 28, 2026";
+const EFFECTIVE_DATE = "December 20, 2026";
 const PRIVACY_EMAIL = "support@neuvault.app";
 
 const toc: TocItem[] = [
@@ -603,7 +603,12 @@ export default function PrivacyPolicyPage() {
           </li>
           <li>
             We keep a minimal record that an account was deleted, including its email address, in our internal
-            security and audit logs, to protect against fraud and abuse.
+            security logs for 30 days, to protect against fraud and abuse. After 30 days, the email address and
+            account identifiers are removed from that record.
+          </li>
+          <li>
+            If you delete your account, you can tell us why. We use your answer only to improve NeuVault, and we
+            don&apos;t save your name or email with it.
           </li>
           <li>Purchase records held by Apple, Google and RevenueCat are kept under their own policies.</li>
           <li>
