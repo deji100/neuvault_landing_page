@@ -4,6 +4,8 @@
 .founder{position:relative;isolation:isolate;display:grid;grid-template-columns:260px minmax(0,1fr);gap:48px;align-items:start;margin-top:72px;padding:44px;overflow:hidden;border:1px solid var(--line);border-radius:32px;background:var(--surface)}
 .founder::before{content:"";position:absolute;inset:-30%;z-index:-1;background:radial-gradient(24rem 16rem at 10% 10%,rgba(10,132,255,.16),transparent 70%),radial-gradient(24rem 16rem at 95% 90%,rgba(125,92,255,.14),transparent 70%)}
 .photoWrap{text-align:center}
+/* The letter on its own, signed by the team (no photo). */
+.letterOnly{grid-template-columns:minmax(0,1fr);max-width:820px;margin-inline:auto}
 .photo{display:block;width:100%;height:auto;border-radius:28px;box-shadow:0 0 0 6px color-mix(in srgb,#0a84ff 22%,transparent),0 30px 60px -30px rgba(0,40,120,.6)}
 .name{margin-top:20px;font-family:var(--font-bricolage),system-ui,sans-serif;font-size:1.25rem;font-weight:700;letter-spacing:-.02em;color:var(--ink)}
 .role{margin-top:2px;color:var(--teal);font-size:.86rem;font-weight:650}

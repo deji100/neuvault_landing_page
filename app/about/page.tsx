@@ -1,5 +1,4 @@
 import type { Metadata } from "next";
-import Image from "next/image";
 import Link from "next/link";
 import { ArrowRight, ChevronRight, Globe2, HardDrive, Mail, ShieldCheck, Sparkles, type LucideIcon } from "lucide-react";
 
@@ -13,7 +12,7 @@ import local from "./About.module.css";
 export const metadata: Metadata = buildMetadata({
   title: "About NeuVault",
   description:
-    "NeuVault is built by Adeyemi Faruq: a smarter Finder and File Explorer that organizes your files, finds the dates inside them, and keeps them on your own device.",
+    "NeuVault is a smarter Finder and File Explorer that organizes your files, finds the dates inside them, and keeps them on your own device.",
   path: "/about",
 });
 
@@ -31,7 +30,7 @@ const beliefs: { icon: LucideIcon; tone: string; title: string; body: string; hr
     icon: ShieldCheck,
     tone: "#30d158",
     title: "Honest about AI",
-    body: "When you ask AI to work on something, I tell you exactly what is sent, where it goes and that it isn't kept or used for training. No ads, no tracking, nothing sold.",
+    body: "When you ask AI to work on something, we tell you exactly what is sent, where it goes and that it isn't kept or used for training. No ads, no tracking, nothing sold.",
     href: "/faq#privacy",
     link: "What goes to AI",
   },
@@ -75,7 +74,6 @@ export default function AboutPage() {
           url: `${SITE_URL}/about`,
           name: "About NeuVault",
           about: { "@id": `${SITE_URL}/#organization` },
-          primaryImageOfPage: `${SITE_URL}/about/founder.jpg`,
         }}
       />
       <div className={styles.glow} aria-hidden="true" />
@@ -98,26 +96,9 @@ export default function AboutPage() {
           </p>
         </header>
 
-        <section className={local.founder} aria-labelledby="founder-title">
-          <div className={local.photoWrap}>
-            <Image
-              src="/about/founder.jpg"
-              alt="Adeyemi Faruq, founder of NeuVault"
-              width={433}
-              height={433}
-              className={local.photo}
-              priority
-            />
-            <p className={local.name} id="founder-title">Adeyemi Faruq</p>
-            <p className={local.role}>Founder</p>
-            <a className={local.linkedin} href="https://www.linkedin.com/in/faruq-adeyemi-5b7a0a1a0/" target="_blank" rel="noopener noreferrer me">
-              <svg viewBox="0 0 24 24" width="15" height="15" aria-hidden="true" fill="currentColor"><path d="M20.45 20.45h-3.56v-5.57c0-1.33-.02-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.34V9h3.42v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.07 2.07 0 1 1 0-4.14 2.07 2.07 0 0 1 0 4.14zM7.12 20.45H3.56V9h3.56v11.45zM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0z"/></svg>
-              Connect on LinkedIn
-            </a>
-          </div>
-
+        <section className={`${local.founder} ${local.letterOnly}`} aria-labelledby="founder-title">
           <div className={local.story}>
-            <p className={local.kicker}>Why I built NeuVault</p>
+            <p className={local.kicker} id="founder-title">Why we built NeuVault</p>
             <p className={local.big}>
               Our files are kept in more places than ever, yet the tools that hold them only store them. They don&apos;t look
               after them.
@@ -125,7 +106,7 @@ export default function AboutPage() {
             <p>
               A renewal date sits on page three of a PDF until it has already passed. The contract you need is in
               Downloads under a name nobody chose. The video that explains your project is lost in yesterday&apos;s browser
-              tabs. The research ChatGPT or Claude did for you sits in a chat you&apos;ll never scroll back to. I built NeuVault to close that gap: save something once, and it gets a clear name, lands in the right
+              tabs. The research ChatGPT or Claude did for you sits in a chat you&apos;ll never scroll back to. We built NeuVault to close that gap: save something once, and it gets a clear name, lands in the right
               folder, and reminds you before the date inside it matters.
             </p>
             <p>
@@ -135,10 +116,10 @@ export default function AboutPage() {
               time you see it.
             </p>
             <p>
-              NeuVault is independent, and I build it myself. That means when you write in, the person who built the
-              app reads your message, and what you tell me shapes what comes next.
+              NeuVault is independent and built by a small team. That means when you write in, the people who build
+              the app read your message, and what you tell us shapes what comes next.
             </p>
-            <p className={local.sign}>— Faruq</p>
+            <p className={local.sign}>— The NeuVault team</p>
           </div>
         </section>
 
@@ -170,7 +151,7 @@ export default function AboutPage() {
             <h2 id="company-title">The company</h2>
             <p>
               NeuVault is made by NeuVault Technologies Limited. Questions, ideas or problems: write to{" "}
-              <a href="mailto:support@neuvault.app">support@neuvault.app</a>, and you&apos;ll hear back from me.
+              <a href="mailto:support@neuvault.app">support@neuvault.app</a>, and you&apos;ll hear back from us.
             </p>
           </div>
           <Link href="/contact" className={local.contact}>
