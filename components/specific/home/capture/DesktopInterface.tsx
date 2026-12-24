@@ -1,7 +1,7 @@
 import dynamic from "next/dynamic";
 import { useEffect, useRef, useState } from "react";
 import Image from "next/image";
-import { AudioLines, Bell, CalendarDays, Check, ChevronDown, ChevronLeft, ChevronRight, CircleHelp, Clock3, Coins, FileText, Folder, FolderOpen, Globe2, History, Images, Inbox, Info, Link2, LogOut, Mail, MoreHorizontal, Pin, Play, Pause, LoaderCircle, RotateCw, Search, Settings2, Share2, Sparkles, Sun, Upload, X, LockKeyhole, Lightbulb, House, type LucideIcon } from "lucide-react";
+import { AudioLines, Bell, CalendarDays, Check, ChevronDown, ChevronLeft, ChevronRight, Clock3, FileText, Folder, FolderOpen, Globe2, History, Inbox, Info, LogOut, Mail, MoreHorizontal, Pin, Play, Pause, LoaderCircle, RotateCw, Search, Settings2, Share2, Sparkles, Sun, Upload, X, LockKeyhole, Lightbulb, House, type LucideIcon } from "lucide-react";
 import { CAPTURE_TIMELINE as T, TRANSCRIPT_TITLE, RECORDING_FILE, POLICY_FILE, POLICY_GROUP, POLICY_SUBGROUP } from "./captureTimeline";
 import "./DesktopApp.css";
 import "./SidebarMotion.css";
@@ -62,9 +62,10 @@ const SECTIONS: {
         DemoPage?
     ][];
 }[] = [
-    { title: "Vault", items: [["Home", House, "home"], ["Vault", Folder, "vault"], ["Vault Map", Link2], ["Note & Voice", FileText, "notes"]] },
-    { title: "Intelligence", items: [["Nova", Sparkles], ["Planner", CalendarDays], ["Reminders", Clock3], ["Queue", Upload, "queue"], ["Media Review", Images]] },
-    { title: "System", items: [["Alerts", Bell], ["Plans", Coins], ["Settings", Settings2]] },
+    // The desktop app's sidebar as of 0.8.7 (updv-desktop AppSidebar.tsx): Vault Map, Media Review, Alerts and
+    // Plans moved off the sidebar, and Settings sits in the footer.
+    { title: "Vault", items: [["Home", House, "home"], ["Vault", Folder, "vault"], ["Note & Voice", FileText, "notes"]] },
+    { title: "Intelligence", items: [["Nova", Sparkles], ["Planner", CalendarDays], ["Reminders", Clock3], ["Queue", Upload, "queue"]] },
 ];
 function SidebarRow({ label, Icon, navKey, count = 0, selected = false, onClick, cursor }: {
     label: string; Icon: LucideIcon; navKey?: string; count?: number;
@@ -89,18 +90,18 @@ export function DesktopSidebar({ page, onNavigate, queueCount = 0, onOpenPlanner
     useEffect(() => { installIconAnimationSync(); }, []);
     return <aside data-demo-active={active} className={`desktop-sidebar-layout nv-finder-sidebar ${styles.sidebar}`}><div className="nv-finder-sidebar-scroll">
         <div className="nv-finder-brand-row"><div className="nv-finder-brand"><span className="nv-finder-brand-icon"><Image src="/desktop-images/app-logo.png" alt="" width={29} height={29}/></span><span className="nv-finder-brand-copy"><small>NEUVAULT</small><strong>Alex</strong></span></div><span className={styles.themeButton}><Sun size={19}/></span></div>
-        <SidebarRow label="Recent Activity" Icon={History}/>
-        <SidebarRow label="Pinned docs" Icon={Pin} navKey="pinned-docs" count={1}/>
-        <SidebarRow label="Search" Icon={Search}/>
-        <SidebarRow label="Share" Icon={Share2}/>
+        <div className="nv-finder-search"><span className="nv-finder-icon"><Search/></span><input className="nv-finder-search-input" placeholder="Search documents" readOnly tabIndex={-1} aria-label="Search documents"/></div>
+        <SidebarRow label="Recent activity" Icon={History}/>
+        <SidebarRow label="Pinned documents" Icon={Pin} navKey="pinned-docs" count={1}/>
+        <SidebarRow label="Share documents" Icon={Share2}/>
         <nav className="nv-finder-navigation" aria-label="Desktop tour navigation">{SECTIONS.map(section => <section className="nv-finder-section" key={section.title}><nv-h data-h="2">{section.title}</nv-h><div className="nv-finder-list">{section.items.map(([label, Icon, target]) => {
-            const navKey = ({ "Reminders": "smart-suggestions", "Queue": "vault-queue", "Alerts": "notifications", "Planner": "planner", "Media Review": "media-review" } as Record<string,string>)[label] ?? target;
-            const count = label === "Queue" ? queueCount : label === "Reminders" ? 4 : label === "Alerts" ? 2 : label === "Planner" ? 1 : 0;
+            const navKey = ({ "Reminders": "smart-suggestions", "Queue": "vault-queue", "Planner": "planner" } as Record<string,string>)[label] ?? target;
+            const count = label === "Queue" ? queueCount : label === "Reminders" ? 4 : label === "Planner" ? 1 : 0;
             const selected = label === "Planner" ? page === "planner" : page === target;
             const onClick = label === "Planner" ? onOpenPlanner : target && onNavigate ? () => onNavigate(target) : undefined;
             return <SidebarRow key={label} label={label} Icon={Icon} navKey={navKey} count={count} selected={selected} onClick={onClick} cursor={label === "Planner" && onOpenPlanner ? "nav-planner" : target && onNavigate ? `nav-${target}` : undefined}/>;
         })}</div></section>)}</nav>
-        <div className="nv-finder-footer"><SidebarRow label="Help" Icon={CircleHelp}/><SidebarRow label="Build with us" Icon={Lightbulb}/><SidebarRow label="Sign out" Icon={LogOut}/></div>
+        <div className="nv-finder-footer"><SidebarRow label="Settings" Icon={Settings2}/><SidebarRow label="Build with us" Icon={Lightbulb}/><SidebarRow label="Sign out" Icon={LogOut}/></div>
     </div></aside>;
 }
 function HomePage({ time }: {

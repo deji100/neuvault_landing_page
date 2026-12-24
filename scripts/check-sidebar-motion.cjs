@@ -17,7 +17,7 @@ const wait=ms=>new Promise(resolve=>setTimeout(resolve,ms));
   await center('capture');
   for(let n=0;n<30;n++){await ev(`document.querySelector('[aria-label="Pause capture tour"]')?.click()`);await wait(150);if(await ev(`!!document.querySelector('[aria-label="Play capture tour"]')`))break}
   await seek(0);
-  for(const [key,count] of [['pinned-docs',1],['smart-suggestions',4],['notifications',2]]){
+  for(const [key,count] of [['pinned-docs',1],['smart-suggestions',4]]){
     assert.equal(await icon('capture',key,'row.dataset.alerting'),'true');
     assert.equal(await icon('capture',key,'Number(row.querySelector(".nv-finder-count").textContent)'),count);
     assert.equal(await icon('capture',key,'getComputedStyle(svg).animationName'),'nv-sidebar-ring');
@@ -34,9 +34,10 @@ const wait=ms=>new Promise(resolve=>setTimeout(resolve,ms));
   assert.equal(await icon('planner-demo','smart-suggestions','getComputedStyle(svg).animationName'),'nv-sidebar-ring');
   assert.equal(await icon('planner-demo','smart-suggestions','svg.getAnimations()[0].playState'),'running');
   await center('reminders-demo');
-  for(let n=0;n<60;n++){if(await ev('!!document.querySelector("#reminders-demo iframe").contentDocument?.querySelector(".nv-finder-row[data-nav-key=notifications]")'))break;await wait(200)}
-  assert.equal(await icon('reminders-demo','notifications','row.dataset.alerting'),'true');
-  assert.equal(await icon('reminders-demo','notifications','getComputedStyle(svg).animationName'),'nv-sidebar-ring');
+  for(let n=0;n<60;n++){if(await ev('!!document.querySelector("#reminders-demo iframe").contentDocument?.querySelector(".nv-finder-row[data-nav-key=smart-suggestions]")'))break;await wait(200)}
+  // Alerts left the desktop sidebar in 0.8.7, so the Reminders row carries the attention check here.
+  assert.equal(await icon('reminders-demo','smart-suggestions','row.dataset.alerting'),'true');
+  assert.equal(await icon('reminders-demo','smart-suggestions','getComputedStyle(svg).animationName'),'nv-sidebar-ring');
   assert.equal(await icon('reminders-demo','smart-suggestions','svg.getAnimations()[0].playState'),'running');
   await ev('window.scrollTo({top:0,behavior:"instant"})');await wait(350);
   for(const id of ['capture','planner-demo','reminders-demo'])assert.equal(await icon(id,'smart-suggestions','svg.getAnimations()[0].playState'),'paused','Off-focus icons pause');

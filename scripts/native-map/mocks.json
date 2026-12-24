@@ -4,7 +4,7 @@
   "/lib/vaultAssets": "export const getResolvedPreferredVaultAsset=async()=>null;",
   "/features/linked-document-map/youtubeThumbnailCache": "export const cacheYouTubeThumbnail=async()=>null;",
   "/lib/plannerWriteBack": "export const syncMapChecklistTickToPlanner=async()=>{}; export const syncNoteChecklistTickToPlanner=async()=>{};",
-  "/database/actions/plannerItemActions": "export const listPlannerItemsForMapNode=async()=>[];export const createPlannerItem=async()=>({id:\"demo\"}); export const listPlannerItemsForDocument=async()=>[];",
+  "/database/actions/plannerItemActions": "export const listPlannerItemsForMapNode=async()=>[];export const createPlannerItem=async()=>({id:\"demo\"}); export const listPlannerItemsForDocument=async()=>[]; const emptyPlanner={subscribe(callback){if(typeof callback==='function')callback([]);else callback?.next?.([]);return {unsubscribe(){}}}};export const observePlannerItems=()=>({observe:()=>emptyPlanner,observeWithColumns:()=>emptyPlanner,observeCount:()=>({subscribe(callback){if(typeof callback==='function')callback(0);else callback?.next?.(0);return {unsubscribe(){}}}})});",
   "/lib/credits": "export const checkAiCredits=async()=>({ok:true});",
   "/database": "export const database={write:async f=>f(),get:()=>({find:async()=>({update:async()=>{}})})};",
   "/database/models/Intake": "export default class Intake {}",

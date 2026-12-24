@@ -1,17 +1,17 @@
 {
-  "version": "67ac454a18b8470e",
+  "version": "73f9363151af4218",
   "jsxUnchanged": true,
   "sources": {
     "src/lib/noteImageAssets.ts": "a93a5a7a06c7b332945d33a50bc97b6b89c60409466848668a103bf5d0bf8cca",
     "src/lib/documentThumbnails.ts": "6a357f7b0937eb6eb37c974e1921cc2ae25cda7466af8f513457bce2b1b5a06e",
-    "src/features/linked-document-map/LinkedDocumentMapView.tsx": "a133f6db54d421f55b52d3580feaa9b6b39f194b0c349a248d0e6838de71cdc5",
+    "src/features/linked-document-map/LinkedDocumentMapView.tsx": "f6703f94306f0962a2d6d83b568ae11f67ee71495a1e0c846f5549fa84b76e2a",
     "src/features/linked-document-map/LinkedDocumentMapPreview.tsx": "1e18548ff19a3b761a817b010680808273a4e5a754fdea5c59718edd0610351e",
     "src/features/linked-document-map/map-ai/MapAIDrawer.tsx": "daa1aa67d083f1f252409f85a39e36ebf6abcba371d9afc4434a0ff461c8f0dd",
-    "src/styles.css": "7c3d121f6055763e5d19d93e4955145eb9b1f2fadd1c21a7a9a2be3a2d812771",
+    "src/styles.css": "0c8d799af75929e0a5ba636868733a9ad204ebd2ba9c06f792414af1a0fe360e",
     "src/document-preview.css": "33823fc8da44884df2058676930d8ffe83c82191c2c2882fcce7216419cdad05",
     "src/linked-share-help.css": "7ac00bf6da442b4247399c21f977496ac70fa855d17fb7e8f5c33bc296d18208",
     "src/isolated-controls.css": "890c90352eb5d867f65d56234f766a22f0cec70ebf49cffeb947150bd7ae0f20",
-    "src/notes-voice-workspace.css": "d11898eaf81533560b7e39e7144d9dd8615db9d1f008f8a85f1f5820e47a5bf5",
+    "src/notes-voice-workspace.css": "656274e603aadde6ea06e41ed3c8b7853eb6ddc07987669b24bb629137c9caa6",
     "src/build-with-us.css": "4381155ec667a419801eacf9c9dfe7b0c50dbfcf20453f09ff0b2a8ed342bb83",
     "src/nova-assistant-workspace.css": "b33b6b33686926ca99d02bf75b8fa4be548320f19d7ba600eea1dad66a06ba23"
   }
